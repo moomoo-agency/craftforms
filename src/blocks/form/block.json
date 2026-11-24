@@ -1,0 +1,78 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "craftforms/form",
+	"title": "Form (CraftForms)",
+	"description": "A block to add a form.",
+	"icon": "feedback",
+	"category": "craftforms",
+	"attributes": {
+		"ref": {
+			"type": "number"
+		},
+		"action": {
+			"type": "string",
+			"default": ""
+		},
+		"method": {
+			"type": "string",
+			"default": "POST"
+		},
+		"debug": {
+			"type": "boolean",
+			"default": false
+		},
+		"styleVars": {
+			"type": "object",
+			"default": {}
+		},
+		"instanceId": {
+			"type": "string",
+			"default": ""
+		},
+		"errorMessagesStyle": {
+			"type": "string",
+			"default": "modern"
+		},
+		"disableValidState": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"providesContext": {
+		"craftforms/formInstanceId": "instanceId",
+		"craftforms/formRef": "ref",
+		"craftforms/errorMessagesStyle": "errorMessagesStyle",
+		"craftforms/formClassName": "className"
+	},
+	"example": {},
+	"supports": {
+		"align": ["wide", "full"],
+		"html": false,
+		"innerBlocks": true,
+		"layout": true,
+		"inserter": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalLetterSpacing": true
+		}
+	},
+	"styles": [
+		{ "name": "default", "label": "Default", "isDefault": true }
+	],
+	"editorScript": "craftforms-blocks",
+	"textdomain": "craftforms"
+}

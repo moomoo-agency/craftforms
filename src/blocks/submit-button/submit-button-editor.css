@@ -1,0 +1,66 @@
+@import "../../shared/cf-tokens.css";
+
+/* Editor twin of submit-button-style.css — same :where() skin scoping. */
+.wp-block-craftforms-submit-button {
+    display: inline-block;
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* Fill style (default) */
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-fill {
+    background-color: var(--cf-accent);
+    color: var(--cf-on-accent);
+    border: 2px solid var(--cf-accent);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-fill:hover:not(:disabled) {
+    background-color: var(--cf-accent-strong);
+    border-color: var(--cf-accent-strong);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-fill:focus:not(:disabled) {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: 2px;
+}
+
+/* Outline style */
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-outline {
+    background-color: transparent;
+    color: var(--cf-accent);
+    border: 2px solid var(--cf-accent);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-outline:hover:not(:disabled) {
+    background-color: var(--cf-accent);
+    color: var(--cf-on-accent);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-outline:focus:not(:disabled) {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: 2px;
+}
+
+/* Disabled state */
+.wp-block-craftforms-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive styles */
+@media (max-width: 600px) {
+    :where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button {
+        width: 100%;
+        padding: 14px 24px;
+    }
+}

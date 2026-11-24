@@ -1,0 +1,219 @@
+@import "./cf-tokens.css";
+
+/**
+ * Starter library — shared by every "start from a starter" picker: the form editor
+ * modal, the email and PDF template modals, and the Catalog screen. Plain elements
+ * only (no wp-components), so the same markup renders inside block-editor modals and
+ * the admin React apps.
+ */
+
+.cf-starter-modal {
+    width: min(960px, calc(100vw - 32px));
+    max-width: none;
+}
+
+.cf-starter-modal .components-modal__content {
+    padding-bottom: 24px;
+}
+
+/* Toolbar: search + goal / industry filters */
+.cf-starter-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.cf-starter-toolbar__search,
+.cf-starter-toolbar__select {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--cf-border-strong);
+    border-radius: 2px;
+    background: var(--cf-surface);
+    color: var(--cf-text);
+    font-size: 13px;
+    line-height: 1;
+    box-shadow: none;
+}
+
+.cf-starter-toolbar__search {
+    flex: 1 1 240px;
+    min-width: 180px;
+}
+
+.cf-starter-toolbar__select {
+    flex: 0 1 220px;
+    max-width: 260px;
+}
+
+.cf-starter-toolbar__search:focus,
+.cf-starter-toolbar__select:focus {
+    border-color: var(--cf-accent);
+    box-shadow: 0 0 0 1px var(--cf-accent);
+    outline: 2px solid transparent;
+}
+
+.cf-starter-empty {
+    color: var(--cf-text-subtle);
+    font-size: 13px;
+}
+
+.cf-starter-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cf-accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Cards */
+.cf-starter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+.cf-starter-card,
+.components-button.cf-starter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 8px;
+    height: 100%;
+    padding: 16px;
+    border: 1px solid var(--cf-border);
+    border-radius: 8px;
+    background: var(--cf-surface);
+    color: var(--cf-text);
+    font: inherit;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cf-starter-card:hover:not(:disabled),
+.components-button.cf-starter-card:hover:not(:disabled) {
+    border-color: var(--cf-accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    color: var(--cf-text);
+}
+
+.cf-starter-card:focus-visible {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: 2px;
+}
+
+.cf-starter-card__thumb {
+    display: block;
+    margin: -14px -14px 4px;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    background: var(--cf-surface-sunken);
+}
+
+.cf-starter-card__thumb img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+}
+
+.cf-starter-card__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cf-starter-card__head svg {
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+.cf-starter-card__title {
+    flex: 1;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.cf-starter-card__desc {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--cf-text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cf-starter-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.cf-starter-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: var(--cf-font-xs);
+    line-height: 1.6;
+    background: var(--cf-surface-sunken);
+    color: var(--cf-text-muted);
+}
+
+.cf-starter-badge--blue {
+    background: var(--cf-accent-tint);
+    color: var(--cf-accent);
+}
+
+.cf-starter-badge--green {
+    background: var(--cf-success-tint);
+    color: var(--cf-success);
+}
+
+.cf-starter-card__pro {
+    flex-shrink: 0;
+    background: var(--cf-pro-bg);
+    color: var(--cf-pro-text);
+    font-size: var(--cf-font-xs);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.cf-starter-card--locked,
+.components-button.cf-starter-card--locked {
+    border-color: var(--cf-border);
+    background: var(--cf-surface-subtle);
+}
+
+.cf-starter-card:disabled,
+.components-button.cf-starter-card:disabled {
+    opacity: 0.6;
+}
+
+/* Footer: blank starter, import, links */
+.cf-starter-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cf-border);
+}
+
+.cf-starter-footer__guide {
+    margin-left: auto;
+    font-size: 13px;
+}

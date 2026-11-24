@@ -1,0 +1,190 @@
+/* craftforms-product-image web component styles */
+
+craftforms-product-image {
+    display: block;
+    box-sizing: border-box;
+}
+
+craftforms-product-image *,
+craftforms-product-image *::before,
+craftforms-product-image *::after {
+    box-sizing: border-box;
+}
+
+/* ── Main image area ──────────────────────────────────────────────────────── */
+
+.cfpi-main {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--cfpi-radius, 4px);
+    background: var(--cfpi-bg, #f5f5f5);
+    cursor: zoom-in;
+    line-height: 0;
+}
+
+.cfpi-main-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: opacity 0.15s ease;
+    aspect-ratio: var(--cfpi-aspect, 1 / 1);
+}
+
+/* Zoom button (hover reveal) */
+.cfpi-zoom-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    color: #333;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 2;
+    line-height: 1;
+}
+
+.cfpi-main:hover .cfpi-zoom-btn {
+    opacity: 1;
+}
+
+.cfpi-zoom-btn:focus-visible {
+    opacity: 1;
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+
+/* ── Thumbnail strip ──────────────────────────────────────────────────────── */
+
+.cfpi-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cfpi-thumb-gap, 6px);
+    margin-top: var(--cfpi-thumb-gap, 6px);
+    padding: 0;
+    list-style: none;
+}
+
+.cfpi-thumb {
+    flex: 0 0 auto;
+    width: var(--cfpi-thumb-size, 64px);
+    height: var(--cfpi-thumb-size, 64px);
+    padding: 0;
+    background: var(--cfpi-bg, #f5f5f5);
+    border: 2px solid transparent;
+    border-radius: var(--cfpi-radius, 4px);
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.12s ease, opacity 0.12s ease;
+    line-height: 0;
+    opacity: 0.65;
+}
+
+/* .cfpi-thumbs prefix: outranks WooCommerce's `.woocommerce img { height: auto }`. */
+.cfpi-thumbs .cfpi-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cfpi-thumb:hover {
+    opacity: 1;
+    border-color: var(--cfpi-thumb-hover-border, #b0b0b0);
+}
+
+.cfpi-thumb.is-active {
+    border-color: var(--cfpi-thumb-active-border, #007cba);
+    opacity: 1;
+}
+
+.cfpi-thumb:focus-visible {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+
+/* ── Lightbox ─────────────────────────────────────────────────────────────── */
+
+.cfpi-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 20px;
+    animation: cfpi-lb-in 0.18s ease;
+}
+
+.cfpi-lightbox[hidden] {
+    display: none;
+}
+
+@keyframes cfpi-lb-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.cfpi-lb-img {
+    display: block;
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: var(--cfpi-lb-radius, 4px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+    animation: cfpi-lb-img-in 0.2s ease;
+}
+
+@keyframes cfpi-lb-img-in {
+    from { transform: scale(0.95); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.cfpi-lb-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.12s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cfpi-lb-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.cfpi-lb-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+    .cfpi-thumb {
+        width: var(--cfpi-thumb-size-mobile, 54px);
+        height: var(--cfpi-thumb-size-mobile, 54px);
+    }
+}

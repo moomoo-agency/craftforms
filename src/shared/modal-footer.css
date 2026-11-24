@@ -1,0 +1,54 @@
+@import "./cf-tokens.css";
+
+/* Shared editor modal footer (CfModalFooter). Pinned to the bottom of the
+   modal's scrolling content so Save is never below the fold. */
+.cf-modal-sticky-footer {
+    /* Bleed over .components-modal__content's 24px inline/bottom padding so
+       scrolled content can't show below or beside the pinned footer. */
+    position: sticky;
+    bottom: -24px;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 16px;
+    margin: 24px -24px -24px;
+    padding: 16px 24px 24px;
+    background: var(--cf-surface);
+    border-top: 1px solid var(--cf-border);
+}
+
+.cf-modal-sticky-footer__start {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-right: auto;
+}
+
+.cf-modal-sticky-footer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.cf-modal-sticky-footer__message {
+    margin: 0;
+    font-size: 13px;
+    color: var(--cf-text-muted);
+}
+
+.cf-modal-sticky-footer.is-confirming {
+    justify-content: space-between;
+}
+
+.cf-modal-sticky-footer.is-confirming .cf-modal-sticky-footer__message {
+    font-weight: 600;
+    color: var(--cf-text);
+}
+
+.cf-modal-sticky-footer .components-button .components-spinner {
+    margin: 0 8px 0 0;
+}

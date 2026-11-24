@@ -1,0 +1,203 @@
+{
+  "apiVersion": 3,
+  "name": "craftforms/booking-datepicker-field",
+  "title": "Booking Datepicker Field",
+  "description": "A booking date-range picker field powered by HotelDatepicker for CraftForms",
+  "category": "craftforms",
+  "icon": "calendar-alt",
+  "keywords": [
+    "datepicker",
+    "booking",
+    "date",
+    "checkin",
+    "checkout",
+    "range"
+  ],
+  "providesContext": {
+    "craftforms/fieldName": "name",
+    "craftforms/fieldRequired": "required"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "role": "content",
+      "type": "string",
+      "default": "Label"
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "inline": {
+      "type": "boolean",
+      "default": false
+    },
+    "clearButton": {
+      "type": "boolean",
+      "default": true
+    },
+    "submitButton": {
+      "type": "boolean",
+      "default": false
+    },
+    "submitButtonName": {
+      "type": "string",
+      "default": ""
+    },
+    "topbarPosition": {
+      "type": "string",
+      "default": "top"
+    },
+    "showTopbar": {
+      "type": "boolean",
+      "default": true
+    },
+    "minNights": {
+      "type": "number",
+      "default": 1
+    },
+    "maxNights": {
+      "type": "number",
+      "default": 0
+    },
+    "startDate": {
+      "type": "string",
+      "default": ""
+    },
+    "endDate": {
+      "type": "string",
+      "default": ""
+    },
+    "disabledDaysOfWeek": {
+      "type": "array",
+      "default": []
+    },
+    "noCheckinDays": {
+      "type": "array",
+      "default": []
+    },
+    "noCheckoutDays": {
+      "type": "array",
+      "default": []
+    },
+    "enableCheckout": {
+      "type": "boolean",
+      "default": false
+    },
+    "selectForward": {
+      "type": "boolean",
+      "default": false
+    },
+    "autoClose": {
+      "type": "boolean",
+      "default": true
+    },
+    "moveBothMonths": {
+      "type": "boolean",
+      "default": false
+    },
+    "animationSpeed": {
+      "type": "string",
+      "default": ".5s"
+    },
+    "startOfWeek": {
+      "type": "string",
+      "default": "monday"
+    },
+    "format": {
+      "type": "string",
+      "default": "YYYY-MM-DD"
+    },
+    "datetimeFormat": {
+      "type": "string",
+      "default": "YYYY-MM-DD HH:mm"
+    },
+    "separator": {
+      "type": "string",
+      "default": " - "
+    },
+    "lang": {
+      "type": "string",
+      "default": "auto"
+    },
+    "bookingType": {
+      "type": "string",
+      "default": "day-based"
+    },
+    "formFieldType": {
+      "type": "string",
+      "default": "dates-range"
+    },
+    "weeklySchedule": {
+      "type": "array",
+      "default": []
+    },
+    "seasons": {
+      "type": "array",
+      "default": []
+    },
+    "slotInterval": {
+      "type": "number",
+      "default": 60
+    },
+    "advanceNotice": {
+      "type": "number",
+      "default": 0
+    },
+    "requiredMessage": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "placeholder": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "slotGranularity": {
+      "type": "string",
+      "default": "times"
+    },
+    "showRemaining": {
+      "type": "string",
+      "default": "off"
+    },
+    "remainingThreshold": {
+      "type": "number",
+      "default": 5
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": true,
+    "layout": {
+      "default": {
+        "type": "flex",
+        "orientation": "vertical"
+      },
+      "allowSwitching": false,
+      "allowOrientation": true,
+      "allowJustification": true,
+      "allowVerticalAlignment": true,
+      "allowWrap": true,
+      "allowSizingOnChildren": true,
+      "allowInheriting": false
+    },
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "typography": {
+      "fontSize": true
+    }
+  },
+  "textdomain": "craftforms"
+}

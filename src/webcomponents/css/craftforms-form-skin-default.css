@@ -1,0 +1,189 @@
+/* CraftForms — Default Form Skin */
+
+.wp-block-craftforms-form:not([class*="is-style-"]),
+.wp-block-craftforms-form.is-style-default {
+
+    /* ========================================
+       Skin Variables
+       ======================================== */
+
+    --cf-color-invalid: var(--cf-form-error, #c44d4d);
+    --cf-color-valid: var(--cf-form-success, #51a88a);
+    --cf-color-error-text: var(--cf-color-invalid);
+    --cf-input-padding: var(--cf-form-input-padding, max(var(--wp--preset--spacing--20, 0.5rem), 8px));
+    --cf-field-gap: var(--cf-form-field-gap, max(var(--wp--preset--spacing--20, 0.5rem), 8px));
+    --cf-options-gap: var(--cf-form-options-gap, max(var(--wp--preset--spacing--20, 0.5rem), 8px));
+
+    /* ========================================
+       Shared Border Tokens
+       ======================================== */
+
+    --cf-input-border-color: var(--cf-form-border, #c0c4c9);
+    --cf-input-border-radius: var(--cf-form-radius, 4px);
+
+    /* Text swatch defaults inherit the input tokens */
+    --cf-ts-border-color: var(--cf-input-border-color);
+    --cf-ts-font-size: var(--cf-form-option-size, 0.8em);
+    --cf-option-font-size: var(--cf-form-option-size, 0.8em);
+    --cf-focus-color: var(--cf-form-focus, var(--cf-form-accent, #1a1a1a));
+    --cf-input-font-size: var(--cf-form-font-size, max(1rem, 16px)); /* 16px where a framework sets the root to 62.5% */
+
+    /* Card options — flat/minimal variant for the default skin */
+    --cf-card-radius: var(--cf-form-card-radius, var(--cf-input-border-radius));   /* 4px, matches inputs */
+    --cf-card-border-width: var(--cf-form-border-width, 1px);
+    --cf-card-accent: var(--cf-form-accent, var(--cf-focus-color));           /* #1a1a1a (price color) */
+
+    /* Payment gateway chooser — flat, matches inputs */
+    --cf-gw-accent: var(--cf-form-accent, var(--cf-focus-color));             /* #1a1a1a */
+    --cf-gw-radius: var(--cf-form-card-radius, var(--cf-input-border-radius));     /* 4px */
+    --cf-gw-border: var(--cf-input-border-color);      /* #c0c4c9 */
+    --cf-gw-bg: #fff;
+    --cf-gw-bg-active: #fafafa;
+
+    /* ========================================
+       Field Wrapper Gap (label / input / error)
+       ======================================== */
+
+    .wp-block-craftforms-text-input-field,
+    .wp-block-craftforms-textarea-field,
+    .wp-block-craftforms-select-field,
+    .wp-block-craftforms-radio-field,
+    .wp-block-craftforms-checkboxes-field,
+    .wp-block-craftforms-booking-datepicker-field,
+    .wp-block-craftforms-file-field,
+    .wp-block-craftforms-range-slider-field,
+    .wp-block-craftforms-color-picker-field,
+    .wp-block-craftforms-repeater-field {
+        gap: var(--cf-field-gap);
+    }
+
+    /* ========================================
+       Input / Select / Textarea — Border + Padding
+       ======================================== */
+
+    .wp-block-craftforms-text-input,
+    .wp-block-craftforms-textarea,
+    .wp-block-craftforms-select {
+        padding: var(--cf-input-padding);
+        margin: 0;
+        border: var(--cf-form-border-width, 1px) solid var(--cf-input-border-color);
+        border-radius: var(--cf-input-border-radius);
+        font-size: var(--cf-input-font-size);
+        /* The field's height is its padding: a theme's fixed input line-height (Bricks: 40px) would add to it. */
+        line-height: 1.5;
+    }
+
+    /* ========================================
+       Datepicker & Color Picker — Border + Padding
+       ======================================== */
+
+    .craftforms-datepicker-input,
+    .cf-cp-input {
+        padding: var(--cf-input-padding);
+        border: var(--cf-form-border-width, 1px) solid var(--cf-input-border-color);
+        border-radius: var(--cf-input-border-radius);
+        line-height: 1.5;
+    }
+
+    /* ========================================
+       Options Group Gap
+       ======================================== */
+
+    .craftforms-options-group {
+        gap: var(--cf-options-gap);
+    }
+
+    /* ========================================
+       Card Options — flat selected state
+       ======================================== */
+
+    /* Flat selected state: 2px dark border, no colored ring */
+    .cf-field-card .wp-block-craftforms-radio-option:has(> input:checked),
+    .cf-field-card .wp-block-craftforms-checkbox-option:has(> input:checked) {
+        border-color: var(--cf-focus-color);
+        border-width: 2px;
+        box-shadow: none;
+    }
+
+    /* Remove the checkmark badge */
+    .cf-field-card .wp-block-craftforms-radio-option:has(> input:checked)::after,
+    .cf-field-card .wp-block-craftforms-checkbox-option:has(> input:checked)::after {
+        content: none;
+    }
+
+    /* ========================================
+       InfoBlock — reset constrained layout margin
+       ======================================== */
+
+    .wp-block-craftforms-infoblock.is-layout-constrained > * {
+        margin-block-start: 0;
+    }
+
+    .wp-block-craftforms-infoblock.is-layout-flow > * {
+        margin-block-start: 0;
+        margin-block-end: 0;
+    }
+
+    /* ========================================
+       Form Error Color
+       ======================================== */
+
+    .wp-block-craftforms-form-error {
+        color: var(--cf-color-error-text);
+        font-size: var(--cf-error-font-size, var(--cf-form-error-size, 0.8em));
+    }
+
+    /* ========================================
+       Repeater Buttons
+       ======================================== */
+
+    .cf-repeater-add {
+        padding: 0.35em 0.9em;
+        border: var(--cf-form-border-width, 1px) solid var(--cf-input-border-color);
+        border-radius: var(--cf-input-border-radius);
+        background: transparent;
+        color: inherit;
+        font-size: 0.875em;
+        line-height: 1.4;
+        transition: background 0.15s, border-color 0.15s;
+
+        &:hover:not(:disabled) {
+            background: color-mix(in srgb, currentColor 6%, transparent);
+        }
+
+        &:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    }
+
+    .cf-repeater-remove {
+        padding: 0.2em 0.6em;
+        border: 1px solid transparent;
+        border-radius: var(--cf-input-border-radius);
+        background: transparent;
+        color: var(--cf-color-invalid);
+        font-size: 0.8em;
+        line-height: 1.4;
+        align-self: flex-end;
+        transition: background 0.15s;
+
+        &:hover:not(:disabled) {
+            background: color-mix(in srgb, var(--cf-color-invalid) 10%, transparent);
+        }
+
+        &:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    }
+}
+
+/* The default accent is near-black ink. A form given its own text colour (the
+   Form block's Colour panel, e.g. white on a dark background) takes that colour
+   as its accent instead, so selected cards, letter keys and the step progress
+   stay visible. Inputs keep their own focus colour. */
+.wp-block-craftforms-form.is-style-default.has-text-color,
+.wp-block-craftforms-form:not([class*="is-style-"]).has-text-color {
+    --cf-card-accent: var(--cf-form-accent, currentColor);
+}

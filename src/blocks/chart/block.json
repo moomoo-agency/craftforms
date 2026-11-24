@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/chart",
+  "title": "Chart",
+  "description": "Live pie / donut chart driven by the connected form's field values and smart variables. Purely presentational. PRO.",
+  "category": "craftforms",
+  "attributes": {
+    "connectedForm": {
+      "type": "number"
+    },
+    "chartType": {
+      "type": "string",
+      "default": "pie"
+    },
+    "donutWidth": {
+      "type": "number",
+      "default": 60
+    },
+    "dataPoints": {
+      "type": "array",
+      "default": []
+    },
+    "showLegend": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLabels": {
+      "type": "boolean",
+      "default": true
+    },
+    "labelMode": {
+      "type": "string",
+      "default": "value"
+    },
+    "chartTitle": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "axisXTitle": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "axisYTitle": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": {
+      "background": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

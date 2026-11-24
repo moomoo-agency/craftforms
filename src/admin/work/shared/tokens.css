@@ -1,0 +1,103 @@
+/**
+ * The work pages' tokens, scoped to .craftforms-work. A value that means
+ * something lives here; a rule never carries its own hex, spacing or timing.
+ * The accent follows the admin's colour scheme, like every CraftForms screen.
+ *
+ * One documented exception to tokens-only colour: booking sources use the
+ * platforms' own colours, because hosts read Airbnb coral and Booking.com navy
+ * at a glance. Airbnb is deepened to pass
+ * 4.5:1 with white text; Vrbo is teal because its brand blue collides with
+ * Direct and Booking.com; booked by you is violet, apart from all of them.
+ */
+.craftforms-work {
+	/* Colour */
+	--craftforms-work-accent: var(--craftforms-primary-600, var(--wp-admin-theme-color, #2f5fdb));
+	--craftforms-work-accent-deep: var(--craftforms-primary-700, var(--wp-admin-theme-color-darker-10, #2650bd));
+	--craftforms-work-accent-soft: var(--craftforms-primary-100, color-mix(in srgb, var(--craftforms-work-accent) 10%, #fff));
+	--craftforms-work-canvas: #f0f0f1;          /* WordPress's own admin background: these are WordPress screens */
+	--craftforms-work-surface: #fff;
+	--craftforms-work-surface-quiet: #f7f8fa;   /* weekends and past days in a grid */
+	--craftforms-work-field-bg: #fafbfc;
+	--craftforms-work-neutral-soft: #eef0f3;
+	--craftforms-work-border: #e2e5ec;
+	--craftforms-work-rule-faint: #f0f2f5;      /* day lines inside a grid */
+	--craftforms-work-rule-strong: #c9ced8;     /* scrollbars, the edge of a hatched swatch */
+	--craftforms-work-text: #12151c;
+	--craftforms-work-text-muted: #5f6672;
+	--craftforms-work-on-fill: #fff;            /* text on Cobalt, a platform colour or Ink */
+	--craftforms-work-success: #157f3d;
+	--craftforms-work-success-soft: #e7f7ed;
+	--craftforms-work-warning: #9a6414;
+	--craftforms-work-warning-soft: #fcf3e0;
+	--craftforms-work-danger: #c0292b;
+	--craftforms-work-danger-soft: #fbeaea;
+	--craftforms-work-scrim: rgba(16, 20, 29, .38);
+	/* Blocked and closed time, the same stripe everywhere. */
+	--craftforms-work-hatch: repeating-linear-gradient(135deg, var(--craftforms-work-neutral-soft) 0 6px, #e4e7ed 6px 12px);
+
+	--src-direct: var(--craftforms-work-accent);
+	--src-airbnb: #d3304a;
+	--src-booking: #003580;
+	--src-vrbo: #0f6e8c;
+	--src-manual: #6a48c8;
+	--src-other: var(--craftforms-work-text-muted);
+
+	/* Shape and depth */
+	--craftforms-work-radius-xs: 4px;
+	--craftforms-work-radius-sm: 4px;
+	--craftforms-work-radius: 6px;
+	--craftforms-work-radius-lg: 8px;
+	--craftforms-work-radius-pill: 999px;
+	--craftforms-work-shadow-card: none;         /* a page section sits on the page; only what floats casts a shadow */
+	--craftforms-work-shadow-bar: 0 1px 2px rgba(16, 20, 29, .12);
+	--craftforms-work-shadow-bar-hover: 0 4px 10px rgba(16, 20, 29, .18);
+	--craftforms-work-shadow-menu: 0 8px 24px rgba(16, 20, 29, .12);
+	--craftforms-work-shadow-drawer: -8px 0 32px rgba(16, 20, 29, .12);
+	--craftforms-work-shadow-dialog: 0 12px 48px rgba(16, 20, 29, .25);
+
+	/* Spacing: every padding, margin and gap is a step of this scale (1–2px optical nudges aside). */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-10: 40px;
+	--gap: var(--space-6);        /* between cards */
+	--pad-card: var(--space-6);   /* inside a card */
+
+	/* Controls: a row of buttons, fields and filters lines up, whatever its variants. */
+	--control-h: 40px;
+	--control-h-sm: 36px;
+	--touch: 44px;
+
+	/* Type roles. Larger than the cabinet's dense scale on purpose: hosts read
+	   this between guests, often on a laptop or phone (owner, 2026-10-27). */
+	--t-h1: 24px;               /* CraftForms' own page titles (general.css, text-2xl): one heading across the admin */
+	--t-fig: 30px;
+	--t-h2: 22px;
+	--t-title: 18px;
+	--t-body: 16px;
+	--t-ui: 15px;
+	--t-meta: 14px;
+	--t-label: 12px;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* Motion */
+	--dur: .15s;
+	--dur-slow: .22s;
+	--ease: cubic-bezier(.2, .8, .2, 1);
+
+	/* Above wp-admin's own bars */
+	--z-scrim: 100000;
+	--z-drawer: 100001;
+	--z-toast: 100002;
+	--z-pop: 100003;
+
+	max-width: 1480px;
+	margin: var(--space-5) var(--space-5) 64px 0;
+	color: var(--craftforms-work-text);
+	font-size: var(--t-body);
+	line-height: 1.5;
+}

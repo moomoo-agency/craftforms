@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/infoblock",
+  "title": "InfoBlock",
+  "description": "A container block for interactive content connected to a CraftForms form.",
+  "category": "craftforms",
+  "attributes": {
+    "connectedForm": {
+      "type": "number"
+    }
+  },
+  "supports": {
+    "html": false,
+    "innerBlocks": true,
+    "layout": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

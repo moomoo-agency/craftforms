@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/value-presets",
+  "title": "Value Presets",
+  "description": "Clickable preset buttons that set one or more field values at once — a true configuration preset (e.g. \"Weekend Package\"). PRO.",
+  "category": "craftforms",
+  "attributes": {
+    "label": { "role": "content", "type": "string", "default": "" },
+    "presets": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "label":   { "type": "string" },
+          "badge":   { "type": "string" },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": { "type": "string" },
+                "value": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": { "text": true, "background": true },
+    "spacing": { "margin": true, "padding": true },
+    "__experimentalBorder": { "color": true, "radius": true, "style": true, "width": true }
+  },
+  "style": "file:../../webcomponents/css/craftforms-value-presets.css",
+  "editorStyle": "file:../../webcomponents/css/craftforms-value-presets.css",
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

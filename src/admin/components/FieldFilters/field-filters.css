@@ -1,0 +1,101 @@
+/*
+ * The field filters, on Enquiries (work pages' tokens) and on Submissions (admin's).
+ * Each value falls back to the admin's own look where the work tokens don't exist.
+ */
+.cf-ff {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	font-size: var(--t-ui, 13px);
+}
+.cf-ff-note {
+	color: var(--craftforms-work-text-muted, #50575e);
+}
+.cf-ff-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 32px;
+	padding: 0 4px 0 12px;
+	border: 1px solid var(--craftforms-work-border, #c3c4c7);
+	border-radius: var(--craftforms-work-radius-pill, 999px);
+	background: var(--craftforms-work-field-bg, #fff);
+	color: var(--craftforms-work-text, #1d2327);
+}
+.cf-ff-x {
+	display: inline-grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border: 0;
+	border-radius: var(--craftforms-work-radius-pill, 999px);
+	background: none;
+	color: inherit;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+.cf-ff-x:hover {
+	background: var(--craftforms-work-surface-quiet, #f0f0f1);
+}
+.cf-ff-new {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.cf-ff-input {
+	min-height: 32px;
+	max-width: 100%;
+	padding: 0 8px;
+	border: 1px solid var(--craftforms-work-border, #8c8f94);
+	border-radius: var(--craftforms-work-radius, 4px);
+	background: var(--craftforms-work-field-bg, #fff);
+	color: var(--craftforms-work-text, #1d2327);
+	font: inherit;
+}
+.cf-ff-btn {
+	min-height: 32px;
+	padding: 0 12px;
+	border: 1px solid var(--craftforms-work-border, #c3c4c7);
+	border-radius: var(--craftforms-work-radius, 4px);
+	background: var(--craftforms-work-field-bg, #fff);
+	color: var(--craftforms-work-text, #1d2327);
+	font: inherit;
+	cursor: pointer;
+}
+.cf-ff-btn:hover {
+	background: var(--craftforms-work-surface-quiet, #f6f7f7);
+}
+.cf-ff-btn-primary {
+	border-color: var(--craftforms-work-accent, #2271b1);
+	background: var(--craftforms-work-accent, #2271b1);
+	color: var(--craftforms-work-on-fill, #fff);
+}
+.cf-ff-btn-primary:hover {
+	background: var(--craftforms-work-accent-deep, #135e96);
+}
+.cf-ff-btn:disabled {
+	opacity: .5;
+	cursor: default;
+}
+.cf-ff-link {
+	border: 0;
+	background: none;
+	padding: 0;
+	color: var(--craftforms-work-accent, #2271b1);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+.cf-ff :focus-visible {
+	outline: 2px solid var(--craftforms-work-accent, #2271b1);
+	outline-offset: 2px;
+}
+@media (max-width: 600px) {
+	.cf-ff-new, .cf-ff-new .cf-ff-input {
+		width: 100%;
+	}
+}

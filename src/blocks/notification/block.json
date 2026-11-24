@@ -1,0 +1,53 @@
+{
+    "apiVersion": 3,
+    "name": "craftforms/notification",
+    "version": "1.0.0",
+    "title": "Notification",
+    "category": "craftforms",
+    "description": "Display form submission notifications in classic (toast) or inline mode.",
+    "keywords": ["notification", "toast", "alert", "message", "craftforms"],
+    "attributes": {
+        "mode": {
+            "type": "string",
+            "default": "classic",
+            "enum": ["classic", "inline"]
+        },
+        "position": {
+            "type": "string",
+            "default": "top-right",
+            "enum": ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"]
+        },
+        "duration": {
+            "type": "number",
+            "default": 8000
+        },
+        "stopOnFocus": {
+            "type": "boolean",
+            "default": true
+        },
+        "close": {
+            "type": "boolean",
+            "default": true
+        },
+        "successMessage": {
+            "role": "content",
+            "type": "string",
+            "default": ""
+        },
+        "failMessage": {
+            "role": "content",
+            "type": "string",
+            "default": ""
+        }
+    },
+    "supports": {
+        "html": false,
+        "anchor": false,
+        "className": false
+    },
+    "textdomain": "craftforms",
+    "editorScript": "craftforms-blocks",
+    "script": "craftforms-notification",
+    "editorStyle": "craftforms-notification-style",
+    "style": "craftforms-notification-style"
+}

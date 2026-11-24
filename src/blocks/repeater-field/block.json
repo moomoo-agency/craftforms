@@ -1,0 +1,182 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/repeater-field",
+  "title": "Repeater Field",
+  "description": "A repeatable group of form fields",
+  "category": "craftforms",
+  "usesContext": ["craftforms/formInstanceId"],
+  "providesContext": {
+    "craftforms/fieldName": "name",
+    "craftforms/fieldRequired": "required",
+    "craftforms/repeaterName": "name",
+    "craftforms/removeButtonText": "removeButtonText",
+    "craftforms/removeButtonIcon": "removeButtonIcon",
+    "craftforms/removeButtonSvg": "removeButtonSvg",
+    "craftforms/removeButtonColor": "removeButtonColor",
+    "craftforms/removeButtonBackground": "removeButtonBackground",
+    "craftforms/removeButtonBorderColor": "removeButtonBorderColor",
+    "craftforms/removeButtonBorderRadius": "removeButtonBorderRadius",
+    "craftforms/repeaterMin": "minItems",
+    "craftforms/repeaterMax": "maxItems",
+    "craftforms/addButtonText": "addButtonText",
+    "craftforms/addButtonIcon": "addButtonIcon",
+    "craftforms/addButtonSvg": "addButtonSvg",
+    "craftforms/addButtonPosition": "addButtonPosition",
+    "craftforms/addButtonColor": "addButtonColor",
+    "craftforms/addButtonBackground": "addButtonBackground",
+    "craftforms/addButtonBorderColor": "addButtonBorderColor",
+    "craftforms/addButtonBorderStyle": "addButtonBorderStyle",
+    "craftforms/addButtonBorderWidth": "addButtonBorderWidth",
+    "craftforms/addButtonBorderRadius": "addButtonBorderRadius",
+    "craftforms/removeButtonBorderStyle": "removeButtonBorderStyle",
+    "craftforms/removeButtonBorderWidth": "removeButtonBorderWidth"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "role": "content",
+      "type": "string",
+      "default": "Label"
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "addButtonText": {
+      "role": "content",
+      "type": "string",
+      "default": "Add item"
+    },
+    "addButtonPosition": {
+      "type": "string",
+      "default": "below"
+    },
+    "addButtonIcon": {
+      "type": "string",
+      "default": "plus"
+    },
+    "addButtonSvg": {
+      "type": "string",
+      "default": ""
+    },
+    "removeButtonText": {
+      "role": "content",
+      "type": "string",
+      "default": "Remove"
+    },
+    "removeButtonIcon": {
+      "type": "string",
+      "default": ""
+    },
+    "removeButtonSvg": {
+      "type": "string",
+      "default": ""
+    },
+    "minItems": {
+      "type": "number",
+      "default": 1
+    },
+    "maxItems": {
+      "type": "number",
+      "default": 0
+    },
+    "startEmpty": {
+      "type": "boolean",
+      "default": false
+    },
+    "itemTitle": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "addButtonColor": {
+      "type": "string",
+      "default": ""
+    },
+    "addButtonBackground": {
+      "type": "string",
+      "default": ""
+    },
+    "addButtonBorderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "addButtonBorderStyle": {
+      "type": "string",
+      "default": ""
+    },
+    "addButtonBorderWidth": {
+      "type": "string",
+      "default": ""
+    },
+    "addButtonBorderRadius": {
+      "type": "string",
+      "default": ""
+    },
+    "removeButtonColor": {
+      "type": "string",
+      "default": ""
+    },
+    "removeButtonBackground": {
+      "type": "string",
+      "default": ""
+    },
+    "removeButtonBorderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "removeButtonBorderStyle": {
+      "type": "string",
+      "default": ""
+    },
+    "removeButtonBorderWidth": {
+      "type": "string",
+      "default": ""
+    },
+    "removeButtonBorderRadius": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": true,
+    "layout": {
+      "default": { "type": "flex", "orientation": "vertical" },
+      "allowSwitching": false,
+      "allowOrientation": true,
+      "allowJustification": true,
+      "allowVerticalAlignment": true,
+      "allowWrap": true,
+      "allowSizingOnChildren": true,
+      "allowInheriting": false
+    },
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

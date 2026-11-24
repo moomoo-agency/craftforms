@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/signature-field",
+  "title": "Signature Field",
+  "description": "A draw-to-sign pad. The signature is saved as an image with the submission and can be placed in PDFs and emails.",
+  "category": "craftforms",
+  "keywords": ["signature", "sign", "e-signature", "consent", "contract"],
+  "providesContext": {
+    "craftforms/fieldName": "name",
+    "craftforms/fieldRequired": "required"
+  },
+  "attributes": {
+    "name": { "type": "string", "default": "" },
+    "label": { "role": "content", "type": "string", "default": "Signature" },
+    "required": { "type": "boolean", "default": false },
+    "requiredMessage": { "role": "content", "type": "string" },
+    "height": { "type": "number", "default": 180 },
+    "penColor": { "type": "string", "default": "#1e1e1e" },
+    "placeholder": { "role": "content", "type": "string", "default": "" },
+    "clearLabel": { "role": "content", "type": "string", "default": "" }
+  },
+  "supports": {
+    "html": false,
+    "align": true,
+    "spacing": { "margin": true, "padding": true, "blockGap": true },
+    "typography": { "fontSize": true }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

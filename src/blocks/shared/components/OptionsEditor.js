@@ -1,0 +1,516 @@
+import { useState, useRef } from '@wordpress/element';
+import {
+    TextControl,
+    ToggleControl,
+    Button,
+    ColorPicker,
+    DropdownMenu,
+    MenuGroup,
+    MenuItem,
+    __experimentalNumberControl as NumberControl,
+} from '@wordpress/components';
+import { MediaUpload } from '@wordpress/block-editor';
+import { moreVertical, chevronUp, chevronDown, copy, trash, pencil, table } from '@wordpress/icons';
+import { __, _n, sprintf } from '@wordpress/i18n';
+import slugify from '../../../helpers/slugify';
+import { PostChoicesGenerator } from '../pro-slots';
+import OptionsTableModal from './OptionsTableModal';
+import { fieldLabelWithPicker } from './DynamicDataPicker';
+import { getServerTokenGroups, CUSTOM_NAMESPACE_OPTIONS } from '../utils/dynamic-data-tokens';
+import { formatPriceNumber } from '../utils/format-card-price';
+
+import './options-editor.css';
+
+// Resolved server-side by Merge_Tags::apply() over the assembled form HTML —
+// same mechanism as a field's Default Value, since an option's `value`
+// attribute ends up as a literal HTML attribute too. See class-merge-tags.php.
+const FORM_RENDER_TOKEN_GROUPS = getServerTokenGroups(['post', 'term', 'custom_fields', 'site', 'user', 'date']);
+const FORM_RENDER_CUSTOM_NAMESPACES = CUSTOM_NAMESPACE_OPTIONS.formRender;
+
+let rowKeySeed = 0;
+const nextRowKey = () => `cf-opt-${++rowKeySeed}`;
+
+const hasPrice = (price) => price !== undefined && price !== null && price !== '';
+
+/**
+ * Editor-only row identity. Options carry no id of their own (and adding one
+ * would change saved markup), so rows get transient keys that follow them
+ * through the editor's own add/move/duplicate/delete operations. Changes from
+ * outside (generator, table modal, undo) re-key every row.
+ */
+function useRowKeys(options) {
+    const keysRef = useRef([]);
+    const lastRef = useRef(options);
+    if (lastRef.current !== options && keysRef.current.length !== options.length) {
+        keysRef.current = options.map(() => nextRowKey());
+    }
+    while (keysRef.current.length < options.length) {
+        keysRef.current.push(nextRowKey());
+    }
+    lastRef.current = options;
+    return keysRef;
+}
+
+/**
+ * The one-line summary shown for every option: swatch or thumbnail, label,
+ * price, and a menu. Clicking the line opens the option for editing.
+ */
+const OptionSummary = ({ option, index, isOpen, optionStyle, withChecked, onToggle, buttonRef }) => {
+    const title = option.label || option.value || __('(no label)', 'craftforms');
+    const showImage = (optionStyle === 'image' || optionStyle === 'card') && option.image?.url;
+    const showColor = optionStyle === 'color';
+
+    return (
+        <button
+            type="button"
+            ref={buttonRef}
+            className="cf-opt-row__summary"
+            aria-expanded={isOpen}
+            onClick={onToggle}
+        >
+            {showImage && <img className="cf-opt-row__thumb" src={option.image.url} alt="" />}
+            {showColor && (
+                <span
+                    className="cf-opt-row__swatch"
+                    style={{ backgroundColor: option.color || 'transparent' }}
+                    aria-hidden="true"
+                />
+            )}
+            <span className="cf-opt-row__label">
+                <span className="screen-reader-text">
+                    {/* translators: %d: position of the option in the list, starting at 1. */}
+                    {sprintf(__('Option %d:', 'craftforms'), index + 1)}{' '}
+                </span>
+                {title}
+            </span>
+            {withChecked && option.checked && (
+                <span className="cf-opt-row__tag">{__('Checked', 'craftforms')}</span>
+            )}
+            {hasPrice(option.price) && (
+                <span className="cf-opt-row__price">{formatPriceNumber(option.price)}</span>
+            )}
+        </button>
+    );
+};
+
+const ColorField = ({ option, index, onChange }) => {
+    const [open, setOpen] = useState(false);
+    return (
+        <div className="cf-opt-row__field">
+            <span className="cf-opt-row__field-label">{__('Color', 'craftforms')}</span>
+            <div className="cf-opt-row__inline">
+                <Button
+                    className="cf-opt-row__swatch-button"
+                    onClick={() => setOpen((o) => !o)}
+                    aria-expanded={open}
+                    label={option.color
+                        /* translators: %s: hex colour value. */
+                        ? sprintf(__('Change colour (%s)', 'craftforms'), option.color)
+                        : __('Choose colour', 'craftforms')}
+                >
+                    <span
+                        className="cf-opt-row__swatch"
+                        style={{ backgroundColor: option.color || 'transparent' }}
+                        aria-hidden="true"
+                    />
+                </Button>
+                {option.color && (
+                    <Button variant="tertiary" size="small" onClick={() => onChange(index, 'color', '')}>
+                        {__('Clear', 'craftforms')}
+                    </Button>
+                )}
+            </div>
+            {open && (
+                <ColorPicker
+                    color={option.color || '#cccccc'}
+                    onChangeComplete={({ hex }) => onChange(index, 'color', hex)}
+                    disableAlpha
+                />
+            )}
+        </div>
+    );
+};
+
+const ImageField = ({ option, index, onChange }) => (
+    <div className="cf-opt-row__field">
+        <span className="cf-opt-row__field-label">{__('Image', 'craftforms')}</span>
+        {option.image?.url && (
+            <img className="cf-opt-row__preview" src={option.image.url} alt={option.image.alt || option.label || ''} />
+        )}
+        <div className="cf-opt-row__inline">
+            <MediaUpload
+                onSelect={(media) => onChange(index, 'image', { id: media.id, url: media.url, alt: media.alt || '' })}
+                allowedTypes={['image']}
+                value={option.image?.id}
+                render={({ open }) => (
+                    <Button variant="secondary" size="small" onClick={open}>
+                        {option.image?.url ? __('Replace Image', 'craftforms') : __('Select Image', 'craftforms')}
+                    </Button>
+                )}
+            />
+            {option.image?.url && (
+                <Button variant="tertiary" isDestructive size="small" onClick={() => onChange(index, 'image', {})}>
+                    {__('Remove image', 'craftforms')}
+                </Button>
+            )}
+        </div>
+    </div>
+);
+
+/**
+ * The expanded editor for one option.
+ */
+const OptionFields = ({ option, index, onChange, onLabelChange, onValueChange, onLabelBlur, withChecked, optionStyle, facets, onDelete }) => (
+    <div className="cf-opt-row__body">
+        <TextControl
+            label={__('Label', 'craftforms')}
+            value={option.label || ''}
+            onChange={(value) => onLabelChange(index, value)}
+            onBlur={() => onLabelBlur(index)}
+            __nextHasNoMarginBottom
+        />
+        <TextControl
+            label={fieldLabelWithPicker(__('Value', 'craftforms'), option.value, (value) => onValueChange(index, value), {
+                groups: FORM_RENDER_TOKEN_GROUPS,
+                customNamespaces: FORM_RENDER_CUSTOM_NAMESPACES,
+            })}
+            value={option.value || ''}
+            onChange={(value) => onValueChange(index, value)}
+            help={__('Saved with the submission. Filled in from the label until you change it.', 'craftforms')}
+            __nextHasNoMarginBottom
+        />
+        {withChecked && (
+            <ToggleControl
+                label={__('Checked by default', 'craftforms')}
+                checked={option.checked || false}
+                onChange={(value) => onChange(index, 'checked', value)}
+                __nextHasNoMarginBottom
+            />
+        )}
+        <NumberControl
+            label={__('Price', 'craftforms')}
+            value={option.price ?? ''}
+            onChange={(value) => onChange(index, 'price', value !== '' && value !== undefined ? parseFloat(value) : undefined)}
+            min={0}
+            step={0.01}
+            help={__('Optional price for formula calculations', 'craftforms')}
+        />
+        <TextControl
+            label={__('Annotation', 'craftforms')}
+            value={option.annotation || ''}
+            onChange={(value) => onChange(index, 'annotation', value)}
+            help={__('Optional text or {{template}} shown beside label', 'craftforms')}
+            __nextHasNoMarginBottom
+        />
+        {facets.map((facet) => (
+            <TextControl
+                key={facet.key}
+                label={facet.label || facet.key}
+                value={option.facets?.[facet.key] || ''}
+                onChange={(value) => onChange(index, 'facets', { ...(option.facets || {}), [facet.key]: value })}
+                help={__('Filter value. Separate several with commas.', 'craftforms')}
+                __nextHasNoMarginBottom
+            />
+        ))}
+        {optionStyle === 'card' && (
+            <TextControl
+                label={__('Description', 'craftforms')}
+                value={option.description || ''}
+                onChange={(value) => onChange(index, 'description', value)}
+                help={__('Short line shown under the title on the card', 'craftforms')}
+                __nextHasNoMarginBottom
+            />
+        )}
+        {optionStyle === 'color' && <ColorField option={option} index={index} onChange={onChange} />}
+        {(optionStyle === 'image' || optionStyle === 'card') && <ImageField option={option} index={index} onChange={onChange} />}
+        <div className="cf-opt-row__body-actions">
+            <Button variant="tertiary" isDestructive size="small" icon={trash} onClick={() => onDelete(index)}>
+                {__('Delete option', 'craftforms')}
+            </Button>
+        </div>
+    </div>
+);
+
+/**
+ * OptionsEditor — the options of a choice field (radio, checkboxes, select).
+ *
+ * Every option is one compact row (thumbnail · label · price · menu); clicking
+ * a row opens it for editing, one at a time. "Edit as table" opens the whole
+ * list in a modal for bulk work. The saved `options` array keeps exactly the
+ * same shape as before — only the editing UI changed.
+ *
+ * @param {Array}    options      Current options array
+ * @param {Function} onChange     Called with the updated options array
+ * @param {boolean}  withChecked  Show "Checked by default" toggle (for checkboxes field)
+ * @param {string}   optionStyle  Current option style ('default' | 'card' | 'color' | 'image' | 'text')
+ * @param {Array}    facets       Filter & Search facets [{key, label}] — one value input per option each
+ * @param {Function} onGenerate   Optional: receives {options, facets, optionStyle, sync} from "Generate from
+ *                                products…" (shown only on PRO + WooCommerce)
+ */
+const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyle = 'default', facets = [], onGenerate, plainList = false }) => {
+    const canGenerate = !!onGenerate && !!window.craftformsBlocksData?.features;
+    const keysRef = useRowKeys(options);
+    const freshRef = useRef(new Set());
+    const summaryRefs = useRef({});
+    const [openKey, setOpenKey] = useState(null);
+    const [tableOpen, setTableOpen] = useState(false);
+    const tableButtonRef = useRef(null);
+
+    const keys = keysRef.current;
+
+    const focusRow = (key) => {
+        // After a move/duplicate the row re-renders; focus on the next frame.
+        window.requestAnimationFrame(() => summaryRefs.current[key]?.focus());
+    };
+
+    const handleOptionChange = (index, field, value) => {
+        if (!options[index]) return;
+        const next = [...options];
+        next[index] = { ...next[index], [field]: value };
+        onChange(next);
+    };
+
+    // While an option is new and its value still mirrors its label, typing a
+    // label keeps the value in step. An existing option's value is never
+    // rewritten here: conditions, prices and past submissions may refer to it.
+    const handleLabelChange = (index, label) => {
+        const option = options[index];
+        if (!option) return;
+        const key = keys[index];
+        const next = [...options];
+        const mirrors = !option.value || option.value === slugify(option.label || '');
+        next[index] = freshRef.current.has(key) && mirrors
+            ? { ...option, label, value: slugify(label) }
+            : { ...option, label };
+        onChange(next);
+    };
+
+    const handleValueChange = (index, value) => {
+        freshRef.current.delete(keys[index]);
+        handleOptionChange(index, 'value', value);
+    };
+
+    const handleLabelBlur = (index) => {
+        const option = options[index];
+        if (option && option.label && !option.value) {
+            const next = [...options];
+            next[index] = { ...option, value: slugify(option.label) };
+            onChange(next);
+        }
+    };
+
+    const addOption = () => {
+        const blank = withChecked
+            ? { label: '', value: '', checked: false }
+            : { label: '', value: '' };
+        const key = nextRowKey();
+        keysRef.current = [...keys, key];
+        freshRef.current.add(key);
+        setOpenKey(key);
+        onChange([...options, blank]);
+    };
+
+    const deleteOption = (index) => {
+        const key = keys[index];
+        const neighbour = keys[index + 1] || keys[index - 1] || null;
+        keysRef.current = keys.filter((_, i) => i !== index);
+        freshRef.current.delete(key);
+        if (openKey === key) setOpenKey(null);
+        onChange(options.filter((_, i) => i !== index));
+        if (neighbour) focusRow(neighbour);
+    };
+
+    const duplicateOption = (index) => {
+        const source = options[index];
+        if (!source) return;
+        const used = new Set(options.map((o) => o.value));
+        let value = source.value ? `${source.value}-copy` : '';
+        let n = 2;
+        while (value && used.has(value)) value = `${source.value}-copy-${n++}`;
+        // A copy of a "checked by default" option starts unchecked.
+        const copyOption = source.checked ? { ...source, value, checked: false } : { ...source, value };
+        const key = nextRowKey();
+        const nextKeys = [...keys];
+        nextKeys.splice(index + 1, 0, key);
+        keysRef.current = nextKeys;
+        const next = [...options];
+        next.splice(index + 1, 0, copyOption);
+        setOpenKey(key);
+        onChange(next);
+        focusRow(key);
+    };
+
+    const moveOption = (index, dir) => {
+        const target = index + dir;
+        if (target < 0 || target >= options.length) return;
+        const next = [...options];
+        const nextKeys = [...keys];
+        [next[index], next[target]] = [next[target], next[index]];
+        [nextKeys[index], nextKeys[target]] = [nextKeys[target], nextKeys[index]];
+        keysRef.current = nextKeys;
+        onChange(next);
+        focusRow(nextKeys[target]);
+    };
+
+    // Bulk-add: pick several Media Library images at once and turn each into an
+    // Image Swatch option, instead of adding options one at a time and picking
+    // an image for each. Skips images already used by an existing option.
+    const addImagesFromLibrary = (mediaItems) => {
+        const existingIds = new Set(options.map(o => o.image?.id).filter(Boolean));
+        const usedValues = new Set(options.map(o => o.value));
+        const uniqueValue = (base) => {
+            let value = base, n = 2;
+            while (usedValues.has(value)) value = `${base}-${n++}`;
+            usedValues.add(value);
+            return value;
+        };
+        const additions = (Array.isArray(mediaItems) ? mediaItems : [mediaItems])
+            .filter(media => media && !existingIds.has(media.id))
+            .map(media => {
+                const label = media.title || media.alt || media.filename || '';
+                return {
+                    label,
+                    value: uniqueValue(slugify(label) || `image-${media.id}`),
+                    image: { id: media.id, url: media.url, alt: media.alt || '' },
+                };
+            });
+        if (additions.length) onChange([...options, ...additions]);
+    };
+
+    const closeTable = () => {
+        setTableOpen(false);
+        window.requestAnimationFrame(() => tableButtonRef.current?.focus());
+    };
+
+    return (
+        <div className="cf-opt-editor">
+            {options.length > 0 && (
+                <p className="cf-opt-editor__count">
+                    {/* translators: %d: number of options. */}
+                    {sprintf(_n('%d option', '%d options', options.length, 'craftforms'), options.length)}
+                </p>
+            )}
+            {options.length === 0 ? (
+                <p className="cf-opt-editor__empty">{__('No options yet. Add the first one below.', 'craftforms')}</p>
+            ) : (
+                <ul className="cf-opt-editor__list" aria-label={__('Options', 'craftforms')}>
+                    {options.map((option, index) => {
+                        const key = keys[index];
+                        const isOpen = openKey === key;
+                        const title = option.label || option.value || __('(no label)', 'craftforms');
+                        return (
+                            <li key={key} className={`cf-opt-row${isOpen ? ' is-open' : ''}`}>
+                                <div className="cf-opt-row__head">
+                                    <OptionSummary
+                                        option={option}
+                                        index={index}
+                                        isOpen={isOpen}
+                                        optionStyle={optionStyle}
+                                        withChecked={withChecked}
+                                        onToggle={() => setOpenKey(isOpen ? null : key)}
+                                        buttonRef={(el) => { summaryRefs.current[key] = el; }}
+                                    />
+                                    <DropdownMenu
+                                        icon={moreVertical}
+                                        /* translators: %s: option label. */
+                                        label={sprintf(__('Actions for option “%s”', 'craftforms'), title)}
+                                        className="cf-opt-row__menu"
+                                        popoverProps={{ placement: 'bottom-end' }}
+                                    >
+                                        {({ onClose }) => (
+                                            <>
+                                                <MenuGroup>
+                                                    <MenuItem icon={pencil} onClick={() => { setOpenKey(key); onClose(); }}>
+                                                        {__('Edit', 'craftforms')}
+                                                    </MenuItem>
+                                                    <MenuItem icon={copy} onClick={() => { duplicateOption(index); onClose(); }}>
+                                                        {__('Duplicate', 'craftforms')}
+                                                    </MenuItem>
+                                                    <MenuItem icon={chevronUp} disabled={index === 0} onClick={() => { moveOption(index, -1); onClose(); }}>
+                                                        {__('Move up', 'craftforms')}
+                                                    </MenuItem>
+                                                    <MenuItem icon={chevronDown} disabled={index === options.length - 1} onClick={() => { moveOption(index, 1); onClose(); }}>
+                                                        {__('Move down', 'craftforms')}
+                                                    </MenuItem>
+                                                </MenuGroup>
+                                                <MenuGroup>
+                                                    <MenuItem icon={trash} isDestructive onClick={() => { onClose(); deleteOption(index); }}>
+                                                        {__('Delete option', 'craftforms')}
+                                                    </MenuItem>
+                                                </MenuGroup>
+                                            </>
+                                        )}
+                                    </DropdownMenu>
+                                </div>
+                                {isOpen && (
+                                    <OptionFields
+                                        option={option}
+                                        index={index}
+                                        onChange={handleOptionChange}
+                                        onLabelChange={handleLabelChange}
+                                        onValueChange={handleValueChange}
+                                        onLabelBlur={handleLabelBlur}
+                                        withChecked={withChecked}
+                                        optionStyle={optionStyle}
+                                        facets={facets}
+                                        onDelete={deleteOption}
+                                    />
+                                )}
+                            </li>
+                        );
+                    })}
+                </ul>
+            )}
+
+            <div className="cf-opt-editor__actions">
+                <Button variant="secondary" className="cf-opt-editor__action" onClick={addOption}>
+                    {__('+ Add option', 'craftforms')}
+                </Button>
+                <Button
+                    variant="tertiary"
+                    icon={table}
+                    className="cf-opt-editor__action"
+                    onClick={() => setTableOpen(true)}
+                    ref={tableButtonRef}
+                >
+                    {__('Edit as table', 'craftforms')}
+                </Button>
+                {canGenerate && (
+                    <PostChoicesGenerator options={options} optionStyle={optionStyle} onApply={onGenerate} plainList={plainList} />
+                )}
+                {optionStyle === 'image' && (
+                    <MediaUpload
+                        multiple="add"
+                        gallery={false}
+                        allowedTypes={['image']}
+                        onSelect={addImagesFromLibrary}
+                        render={({ open }) => (
+                            <Button variant="tertiary" className="cf-opt-editor__action" onClick={open}>
+                                {__('Add images from Media Library', 'craftforms')}
+                            </Button>
+                        )}
+                    />
+                )}
+            </div>
+
+            {tableOpen && (
+                <OptionsTableModal
+                    options={options}
+                    withChecked={withChecked}
+                    optionStyle={optionStyle}
+                    facets={facets}
+                    onClose={closeTable}
+                    onSave={(next) => {
+                        keysRef.current = next.map(() => nextRowKey());
+                        freshRef.current = new Set();
+                        setOpenKey(null);
+                        onChange(next);
+                        closeTable();
+                    }}
+                />
+            )}
+        </div>
+    );
+};
+
+export default OptionsEditor;

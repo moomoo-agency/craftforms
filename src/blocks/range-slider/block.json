@@ -1,0 +1,108 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "craftforms/range-slider",
+    "title": "Range Slider",
+    "description": "The range slider input for a Range Slider Field",
+    "category": "craftforms",
+    "parent": ["craftforms/range-slider-field"],
+    "usesContext": ["craftforms/fieldName", "craftforms/fieldRequired", "craftforms/formInstanceId"],
+    "attributes": {
+        "name": {
+            "type": "string",
+            "default": ""
+        },
+        "required": {
+            "type": "boolean",
+            "default": false
+        },
+        "min": {
+            "type": "number",
+            "default": 0
+        },
+        "max": {
+            "type": "number",
+            "default": 100
+        },
+        "step": {
+            "type": "number",
+            "default": 1
+        },
+        "round": {
+            "type": "number",
+            "default": 0
+        },
+        "doubleHandles": {
+            "type": "boolean",
+            "default": false
+        },
+        "defaultValue": {
+            "type": "number",
+            "default": 50
+        },
+        "defaultValueFrom": {
+            "type": "number",
+            "default": 25
+        },
+        "defaultValueTo": {
+            "type": "number",
+            "default": 75
+        },
+        "showTooltip": {
+            "type": "boolean",
+            "default": true
+        },
+        "tooltipUnits": {
+            "role": "content",
+            "type": "string",
+            "default": ""
+        },
+        "showMarks": {
+            "type": "boolean",
+            "default": false
+        },
+        "trackFillColor": {
+            "type": "string",
+            "default": ""
+        },
+        "trackBgColor": {
+            "type": "string",
+            "default": ""
+        },
+        "handleColor": {
+            "type": "string",
+            "default": ""
+        },
+        "handleSize": {
+            "type": "number",
+            "default": 0
+        },
+        "marksColor": {
+            "type": "string",
+            "default": ""
+        },
+        "marksFontSize": {
+            "type": "number",
+            "default": 0
+        },
+        "cfRequired": {
+            "type": "string",
+            "default": ""
+        },
+        "cfMin": {
+            "type": "string",
+            "default": ""
+        },
+        "cfMax": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "viewScript": "file:../../webcomponents/craftforms-range-slider.js",
+    "viewStyle": "file:../../webcomponents/css/craftforms-range-slider.css",
+    "editorStyle": "file:../../webcomponents/css/craftforms-range-slider.css",
+    "supports": {
+        "html": false
+    },
+    "textdomain": "craftforms"
+}

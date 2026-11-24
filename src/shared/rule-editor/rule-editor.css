@@ -1,0 +1,551 @@
+@import "../cf-tokens.css";
+
+/*
+ * Shared Field Conditions rule editor (form editor modal, WooCommerce product panel,
+ * Flows condition step). Plain controls styled to sit beside Gutenberg's own:
+ * the accent follows the admin colour scheme; neutrals are WordPress/Gutenberg greys;
+ * spacing on a 4px grid.
+ */
+.cf-rules,
+.cf-rules-conditions,
+.cf-rules-standalone,
+.cf-rules-wc,
+.cf-rules-empty {
+    --cf-rules-accent: var(--cf-accent);
+    --cf-rules-accent-darker: var(--cf-accent-strong);
+    --cf-rules-text: var(--cf-text);      /* Gutenberg gray-900 */
+    --cf-rules-muted: var(--cf-text-muted);     /* WP gray-60, 7.1:1 on white */
+    --cf-rules-line: var(--cf-border);      /* WP gray-5 */
+    --cf-rules-control: var(--cf-border-strong);   /* Gutenberg control border */
+    --cf-rules-subtle: var(--cf-surface-subtle);    /* WP gray-0 */
+    --cf-rules-danger: var(--cf-danger);    /* Gutenberg alert red, 5.6:1 on white */
+    --cf-rules-warning: var(--cf-warning-border);   /* Gutenberg alert yellow (borders/fills only) */
+    --cf-rules-warning-fill: var(--cf-warning-tint);
+    --cf-rules-radius: 2px;
+    color: var(--cf-rules-text);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.cf-rules-sr {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.cf-rules-icon {
+    flex: none;
+    display: block;
+}
+
+/* ── List ─────────────────────────────────────────────────────────────── */
+
+.cf-rules-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cf-rules-item {
+    margin: 0;
+    border: 1px solid var(--cf-rules-line);
+    border-radius: var(--cf-rules-radius);
+    background: var(--cf-surface);
+}
+
+.cf-rules-item.is-open {
+    border-color: var(--cf-rules-control);
+}
+
+.cf-rules-item.is-invalid {
+    border-color: var(--cf-rules-danger);
+}
+
+.cf-rules-item__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 8px 8px 12px;
+}
+
+.cf-rules-item__num {
+    flex: none;
+    min-width: 20px;
+    color: var(--cf-rules-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.cf-rules-item__sentence {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.cf-rules-item__sentence strong {
+    font-weight: 600;
+}
+
+.cf-rules-sentence__code {
+    padding: 0 4px;
+    border-radius: var(--cf-rules-radius);
+    background: var(--cf-rules-subtle);
+    font-size: 12px;
+}
+
+.cf-rules-item__body {
+    padding: 16px 12px 16px 40px;
+    border-top: 1px solid var(--cf-rules-line);
+    background: var(--cf-rules-subtle);
+}
+
+.cf-rules-badge {
+    flex: none;
+    padding: 0 8px;
+    border: 1px solid var(--cf-rules-danger);
+    border-radius: 12px;
+    color: var(--cf-rules-danger);
+    font-size: 12px;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.cf-rules-empty {
+    margin: 0;
+    padding: 16px;
+    border: 1px dashed var(--cf-rules-control);
+    border-radius: var(--cf-rules-radius);
+    color: var(--cf-rules-muted);
+    text-align: center;
+}
+
+/* ── Body ─────────────────────────────────────────────────────────────── */
+
+.cf-rules-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cf-rules-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.cf-rules-line > span:not(.cf-rules-control) {
+    color: var(--cf-rules-text);
+}
+
+.cf-rules-control {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 100%;
+}
+
+.cf-rules-control--grow {
+    flex: 1 1 240px;
+}
+
+.cf-rules .cf-rules-select,
+.cf-rules .cf-rules-input,
+.cf-rules-conditions .cf-rules-select,
+.cf-rules-conditions .cf-rules-input {
+    box-sizing: border-box;
+    height: 32px;
+    min-height: 32px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid var(--cf-rules-control);
+    border-radius: var(--cf-rules-radius);
+    background-color: var(--cf-surface);
+    color: var(--cf-rules-text);
+    font-size: 13px;
+    line-height: 30px;
+    box-shadow: none;
+}
+
+.cf-rules .cf-rules-select,
+.cf-rules-conditions .cf-rules-select {
+    padding-right: 28px;
+    min-width: 120px;
+}
+
+.cf-rules .cf-rules-input,
+.cf-rules-conditions .cf-rules-input {
+    min-width: 160px;
+}
+
+.cf-rules-control--grow .cf-rules-input {
+    width: 100%;
+}
+
+.cf-rules .cf-rules-select:focus,
+.cf-rules .cf-rules-input:focus,
+.cf-rules-conditions .cf-rules-select:focus,
+.cf-rules-conditions .cf-rules-input:focus {
+    border-color: var(--cf-rules-accent);
+    box-shadow: 0 0 0 1px var(--cf-rules-accent);
+    outline: 2px solid transparent;
+}
+
+.cf-rules [aria-invalid="true"],
+.cf-rules-conditions [aria-invalid="true"] {
+    border-color: var(--cf-rules-danger) !important;
+}
+
+.cf-rules-hint {
+    color: var(--cf-rules-muted);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.cf-rules-empty-note {
+    margin: 0;
+    color: var(--cf-rules-muted);
+}
+
+/* ── Chips ───────────────────────────────────────────────────────────── */
+
+.cf-rules-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cf-rules-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--cf-rules-control);
+    border-radius: 16px;
+    background: var(--cf-surface);
+    color: var(--cf-rules-text);
+    font-size: 13px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.cf-rules-chip.is-selected {
+    padding-left: 8px;
+    border-color: var(--cf-rules-accent);
+    background: var(--cf-rules-accent);
+    color: var(--cf-on-accent);
+}
+
+.cf-rules-chip:hover:not(.is-selected) {
+    border-color: var(--cf-rules-accent);
+    color: var(--cf-rules-accent);
+}
+
+.cf-rules-chips.is-invalid .cf-rules-chip:not(.is-selected) {
+    border-color: var(--cf-rules-danger);
+}
+
+/* ── Segmented switch ───────────────────────────────────────────────── */
+
+.cf-rules-segmented {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--cf-rules-control);
+    border-radius: var(--cf-rules-radius);
+    background: var(--cf-surface);
+    min-width: 0;
+}
+
+.cf-rules-segmented__option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    color: var(--cf-rules-text);
+    cursor: pointer;
+}
+
+.cf-rules-segmented__option + .cf-rules-segmented__option {
+    border-left: 1px solid var(--cf-rules-line);
+}
+
+.cf-rules-segmented__option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.cf-rules-segmented__option.is-checked {
+    background: var(--cf-rules-accent);
+    color: var(--cf-on-accent);
+}
+
+.cf-rules-segmented__option:focus-within {
+    outline: 2px solid var(--cf-rules-accent);
+    outline-offset: 1px;
+    z-index: 1;
+}
+
+/* ── Conditions ─────────────────────────────────────────────────────── */
+
+.cf-rules-conditions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cf-rules-condition-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cf-rules-condition {
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--cf-rules-line);
+    border-radius: var(--cf-rules-radius);
+    background: var(--cf-surface);
+}
+
+.cf-rules-condition.is-invalid {
+    border-color: var(--cf-rules-danger);
+}
+
+.cf-rules-condition__remove {
+    margin-left: auto;
+}
+
+.cf-rules-condition__chips {
+    margin-top: 8px;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────── */
+
+.cf-rules-iconbtn,
+.cf-rules-textbtn,
+.cf-rules-menu__item {
+    font: inherit;
+}
+
+.cf-rules-iconbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--cf-rules-radius);
+    background: transparent;
+    color: var(--cf-rules-text);
+    cursor: pointer;
+}
+
+.cf-rules-iconbtn:hover:not(:disabled) {
+    color: var(--cf-rules-accent);
+}
+
+.cf-rules-iconbtn:disabled {
+    color: var(--cf-rules-control);
+    cursor: default;
+}
+
+.cf-rules-textbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    height: 32px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--cf-rules-radius);
+    background: transparent;
+    color: var(--cf-rules-accent);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.cf-rules-textbtn:hover {
+    color: var(--cf-rules-accent-darker);
+    background: var(--cf-rules-subtle);
+}
+
+.cf-rules-item__edit {
+    flex: none;
+}
+
+.cf-rules-chip:focus-visible,
+.cf-rules-iconbtn:focus-visible,
+.cf-rules-textbtn:focus-visible,
+.cf-rules-menu__item:focus-visible {
+    outline: 2px solid var(--cf-rules-accent);
+    outline-offset: 1px;
+}
+
+/* ── More menu ──────────────────────────────────────────────────────── */
+
+.cf-rules-menu {
+    position: relative;
+    flex: none;
+}
+
+.cf-rules-menu__list {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 100000;
+    min-width: 160px;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    border: 1px solid var(--cf-rules-line);
+    border-radius: var(--cf-rules-radius);
+    background: var(--cf-surface);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.cf-rules-menu__list li {
+    margin: 0;
+}
+
+.cf-rules-menu__item {
+    display: block;
+    width: 100%;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--cf-rules-radius);
+    background: transparent;
+    color: var(--cf-rules-text);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cf-rules-menu__item:hover:not(:disabled),
+.cf-rules-menu__item:focus {
+    background: var(--cf-rules-subtle);
+    color: var(--cf-rules-accent);
+}
+
+.cf-rules-menu__item.is-destructive {
+    color: var(--cf-rules-danger);
+}
+
+.cf-rules-menu__item:disabled {
+    color: var(--cf-rules-control);
+    cursor: default;
+}
+
+/* ── Notes ──────────────────────────────────────────────────────────── */
+
+.cf-rules-note {
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--cf-rules-line);
+    border-radius: var(--cf-rules-radius);
+    background: var(--cf-surface);
+    color: var(--cf-rules-text);
+}
+
+.cf-rules-note--warning {
+    border-color: var(--cf-rules-warning);
+    background: var(--cf-rules-warning-fill);
+}
+
+.cf-rules-problems {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--cf-rules-danger);
+}
+
+.cf-rules-problems li {
+    margin: 0 0 4px;
+}
+
+.cf-rules-standalone {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cf-rules-wc {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cf-rules-wc__help {
+    margin: 0;
+    color: var(--cf-rules-muted);
+}
+
+/* Narrow containers (WooCommerce metabox, small modals): stack the sentence. */
+@media (max-width: 600px) {
+    .cf-rules-item__body {
+        padding-left: 12px;
+    }
+    .cf-rules .cf-rules-select,
+    .cf-rules .cf-rules-input {
+        min-width: 0;
+        width: 100%;
+    }
+    .cf-rules-control {
+        width: 100%;
+    }
+}
+
+/* WooCommerce's product data panel floats and half-widths every input, select and
+   label (`.woocommerce_options_panel input…{ width: 50%; float: left }`). Undo that
+   inside the rule editor. */
+.woocommerce_options_panel .cf-rules-wc .cf-rules-select,
+.woocommerce_options_panel .cf-rules-wc .cf-rules-input {
+    float: none;
+    width: auto;
+    margin: 0;
+}
+
+.woocommerce_options_panel .cf-rules-wc .cf-rules-control--grow .cf-rules-input {
+    width: 100%;
+}
+
+.woocommerce_options_panel .cf-rules-wc label,
+.woocommerce_options_panel .cf-rules-wc legend {
+    float: none;
+    width: auto;
+    margin: 0;
+}
+
+.woocommerce_options_panel .cf-rules-wc .cf-rules-sr {
+    width: 1px;
+    margin: -1px;
+}

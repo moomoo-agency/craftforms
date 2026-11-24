@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/ambient-scene",
+  "title": "Ambient Scene",
+  "description": "Compose a background (solid color or image) with one or more regions, each bound to a form field — whichever option the customer currently has selected for that field is shown live in that region. PRO.",
+  "category": "craftforms",
+  "attributes": {
+    "connectedForm": {
+      "type": "number"
+    },
+    "background": {
+      "type": "object",
+      "default": { "type": "color", "color": "#f0f0f0", "aspectRatio": "16 / 9", "image": {} }
+    },
+    "regions": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

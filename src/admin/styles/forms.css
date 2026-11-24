@@ -1,0 +1,193 @@
+/* CraftForms Admin Forms Page Styles */
+/* Specific styles for forms page - common styles in general.css */
+@import 'general.css';
+
+/* ================================
+   FORMS TABLE SPECIFIC STYLES
+   ================================ */
+
+.craftforms-admin-table--forms {
+    /* Inherits all base table styles from general.css */
+}
+
+/* Column widths specific to forms table */
+.craftforms-admin-table--forms .craftforms-admin-table__col--title {
+    width: 15%;
+}
+
+.craftforms-admin-table--forms .craftforms-admin-table__col--description {
+    width: 20%;
+}
+
+.craftforms-admin-table--forms .craftforms-admin-table__col--status {
+    width: 10%;
+}
+
+.craftforms-admin-table--forms .craftforms-admin-table__col--used_in {
+    width: 10%;
+}
+
+.craftforms-admin-table--forms .craftforms-admin-table__col--actions_used {
+    width: 20%;
+}
+
+.craftforms-admin-table--forms .craftforms-admin-table__col--author {
+    width: 10%;
+}
+
+.craftforms-admin-table--forms .craftforms-admin-table__col--actions {
+    width: 120px;
+    text-align: center;
+}
+
+/* Forms table specific cell styles */
+.craftforms-admin-table--forms .craftforms-admin-table__cell--actions {
+    text-align: center;
+}
+
+/* ================================
+   FORMS STATUS INDICATORS
+   ================================ */
+
+.craftforms-forms-status-badge {
+    display: inline-block;
+    padding: var(--craftforms-space-1) var(--craftforms-space-2);
+    border-radius: var(--craftforms-radius-sm);
+    font-size: var(--craftforms-text-xs);
+    font-weight: var(--craftforms-font-semibold);
+    text-transform: uppercase;
+}
+
+.craftforms-forms-status-badge--published {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.craftforms-forms-status-badge--draft {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* ================================
+   FORMS ACTION BUTTONS
+   ================================ */
+
+.craftforms-forms-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--craftforms-space-2);
+    margin: 0 var(--craftforms-space-1);
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: var(--craftforms-radius-sm);
+    background: var(--craftforms-white);
+    color: var(--craftforms-gray-600);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.craftforms-forms-action-btn:hover {
+    border-color: var(--craftforms-primary-500);
+    color: var(--craftforms-primary-500);
+    text-decoration: none;
+}
+
+.craftforms-forms-action-btn--edit:hover {
+    border-color: var(--craftforms-primary-500);
+    color: var(--craftforms-primary-500);
+    background-color: var(--craftforms-primary-50);
+}
+
+.craftforms-forms-action-btn--delete:hover {
+    border-color: var(--craftforms-danger-500);
+    color: var(--craftforms-danger-500);
+    background-color: var(--craftforms-danger-50, #fef2f2);
+}
+
+.craftforms-forms-action-btn--delete.craftforms-forms-action-btn--warning {
+    border-color: var(--craftforms-warning-500);
+    color: var(--craftforms-warning-500);
+    background-color: var(--craftforms-warning-50, #fffbeb);
+}
+
+/* ================================
+   ACTIONS USED COLUMN
+   ================================ */
+
+/* Container for multiple action items */
+.craftforms-actions-used {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Individual action item card */
+.craftforms-action-item {
+    margin-bottom: 6px;
+    min-width: 200px;
+}
+
+/* Action name/title */
+.craftforms-action-item__title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #374151;
+}
+
+.craftforms-action-item__title--with-settings {
+    margin-bottom: 2px;
+}
+
+/* Action settings */
+.craftforms-action-item__setting {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+    word-break: break-word;
+}
+
+.craftforms-action-item__setting-label {
+    font-weight: 500;
+}
+
+/* Empty state when no actions */
+.craftforms-actions-used__empty {
+    color: var(--craftforms-gray-500, #6b7280);
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+
+/* ================================
+   EMPTY STATE
+   ================================ */
+
+.craftforms-forms-empty-state {
+    text-align: center;
+    padding: var(--craftforms-space-8);
+    color: var(--craftforms-gray-500);
+}
+
+.craftforms-forms-empty-state__icon {
+    margin: 0 auto var(--craftforms-space-4);
+    width: 4rem;
+    height: 4rem;
+    color: var(--craftforms-gray-500, #6b7280);
+}
+
+.craftforms-forms-empty-state__title {
+    font-size: var(--craftforms-text-xl);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-gray-700);
+    margin-bottom: var(--craftforms-space-2);
+}
+
+.craftforms-forms-empty-state__description {
+    font-size: var(--craftforms-text-base);
+    color: var(--craftforms-gray-500);
+    margin-bottom: var(--craftforms-space-4);
+}

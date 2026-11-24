@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/product-image",
+  "title": "Product Image",
+  "description": "Image viewer with thumbnails, zoom, and image conditional logic driven by a connected CraftForms form.",
+  "category": "craftforms",
+  "attributes": {
+    "images": {
+      "type": "array",
+      "default": []
+    },
+    "connectedForm": {
+      "type": "number"
+    },
+    "imageConditionalLogic": {
+      "type": "array",
+      "default": []
+    },
+    "zoomEnabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "thumbnailSize": {
+      "type": "number",
+      "default": 64
+    },
+    "aspectRatio": {
+      "type": "string",
+      "default": "1/1"
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": {
+      "background": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

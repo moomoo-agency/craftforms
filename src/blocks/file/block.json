@@ -1,0 +1,36 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "craftforms/file",
+    "title": "File (Simple)",
+    "description": "A file input for CraftForms file upload field",
+    "category": "craftforms",
+    "parent": ["craftforms/file-field"],
+    "usesContext": ["craftforms/fieldName", "craftforms/fieldRequired", "craftforms/fieldMultiple", "craftforms/formInstanceId"],
+    "attributes": {
+        "name":           { "type": "string",  "default": "" },
+        "required":       { "type": "boolean", "default": false },
+        "multiple":       { "type": "boolean", "default": false },
+        "maxFiles":       { "type": "number",  "default": 1 },
+        "maxSizeMB":      { "type": "number",  "default": 5 },
+        "allowedTypes":   { "type": "array",   "default": ["image/jpeg","image/png","application/pdf"], "items": {"type": "string"} },
+        "placeholder":    { "role": "content", "type": "string",  "default": "" },
+        "errorRequired":  { "role": "content", "type": "string",  "default": "" },
+        "errorMaxSize":   { "role": "content", "type": "string",  "default": "" },
+        "errorFileTypes": { "role": "content", "type": "string",  "default": "" },
+        "errorMaxFiles":  { "role": "content", "type": "string",  "default": "" }
+    },
+    "example": {},
+    "supports": {
+        "html": false,
+        "align": true,
+        "color": { "text": true, "background": true, "gradients": true },
+        "spacing": { "margin": true, "padding": true },
+        "typography": { "fontSize": true, "lineHeight": true, "__experimentalFontFamily": true, "__experimentalFontWeight": true, "__experimentalFontStyle": true, "__experimentalTextTransform": true, "__experimentalLetterSpacing": true },
+        "__experimentalBorder": { "color": true, "radius": true, "style": true, "width": true }
+    },
+    "editorScript": "craftforms-blocks",
+    "viewScript": "file:../../webcomponents/craftforms-file-upload.js",
+    "style": "file:../../webcomponents/css/craftforms-file-upload.css",
+    "textdomain": "craftforms"
+}

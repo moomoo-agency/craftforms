@@ -1,0 +1,74 @@
+/* CraftForms — Unstyled form skin ("is-style-inherit")
+ *
+ * For sites whose theme or page builder already styles form controls. Picked as a
+ * block style ("Unstyled") next to Default, Modern and Builderius CSS, and loaded
+ * only when a form uses it.
+ *
+ * This skin adds no look of its own: no borders, fills, radii or padding on inputs,
+ * selects and textareas, and no colours on the submit button (it renders with
+ * wp-element-button, so theme.json / Site Editor button styles apply). What stays
+ * comes from craftforms-form.css and the component stylesheets — layout, [hidden],
+ * error popovers, valid/invalid states and the parts no theme has markup for
+ * (range slider, file upload, datepicker, option cards).
+ *
+ * Everything below is wrapped in :where(), so any theme or builder rule targeting
+ * input, select, textarea or button wins over it. The only tokens set are spacing
+ * and borders in currentColor, so composite widgets still read on dark themes.
+ */
+
+.wp-block-craftforms-form.is-style-inherit {
+    --cf-field-gap: var(--cf-form-field-gap, var(--wp--preset--spacing--20, 0.5rem));
+    --cf-options-gap: var(--cf-form-options-gap, var(--wp--preset--spacing--20, 0.5rem));
+    --cf-input-padding: var(--cf-form-input-padding, 0.5em);
+    --cf-input-border-color: var(--cf-form-border, color-mix(in srgb, currentColor 35%, transparent));
+    --cf-input-font-size: var(--cf-form-font-size, inherit);
+    --cf-focus-color: var(--cf-form-focus, currentColor);
+    --cf-color-error-text: var(--cf-color-invalid);
+
+    --cf-ts-border-color: var(--cf-input-border-color);
+    --cf-ts-font-size: var(--cf-form-option-size, inherit);
+    --cf-option-font-size: var(--cf-form-option-size, inherit);
+
+    --cf-card-border-width: 1px;
+    --cf-card-accent: var(--cf-form-accent, currentColor);
+
+    --cf-gw-accent: var(--cf-form-accent, currentColor);
+    --cf-gw-border: var(--cf-input-border-color);
+    --cf-gw-bg: transparent;
+    --cf-gw-bg-active: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+/* Controls take the surrounding text: same font, size and colour as the page. */
+:where(.wp-block-craftforms-form.is-style-inherit) :where(
+    .wp-block-craftforms-text-input,
+    .wp-block-craftforms-textarea,
+    .wp-block-craftforms-select,
+    .craftforms-datepicker-input,
+    .cf-cp-input,
+    .cf-repeater-add,
+    .cf-repeater-remove
+) {
+    font: inherit;
+    color: inherit;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* The datepicker library sets Helvetica on its popup. */
+:where(.wp-block-craftforms-form.is-style-inherit) craftforms-booking-datepicker :where(.datepicker) {
+    font-family: inherit;
+}
+
+:where(.wp-block-craftforms-form.is-style-inherit) :where(.craftforms-options-group) {
+    gap: var(--cf-options-gap);
+}
+
+:where(.wp-block-craftforms-form.is-style-inherit) :where(.wp-block-craftforms-form-error) {
+    color: var(--cf-color-error-text);
+    font-size: var(--cf-error-font-size, var(--cf-form-error-size, 0.875em));
+}
+
+/* Layout resets, not looks: InfoBlocks are spaced by the form gap. */
+:where(.wp-block-craftforms-form.is-style-inherit) :where(.wp-block-craftforms-infoblock.is-layout-constrained, .wp-block-craftforms-infoblock.is-layout-flow) > * {
+    margin-block-start: 0;
+}

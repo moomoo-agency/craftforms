@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/add-to-cart",
+  "title": "Add to Cart",
+  "description": "Inserts a Quantity field and an Add to Cart button for WooCommerce product forms.",
+  "category": "craftforms",
+  "keywords": ["woocommerce", "cart", "quantity", "submit"],
+  "supports": {
+    "html": false,
+    "inserter": true,
+    "multiple": true
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

@@ -1,0 +1,136 @@
+/* Translations modal (functionalities/Translations.js) */
+.craftforms-translations-modal .cf-translations__toolbar,
+.craftforms-translations-modal .cf-translations__filters {
+    display: flex;
+    flex-wrap: wrap;
+    /* flex-start: the language combobox's open suggestion list mustn't push its neighbour down */
+    align-items: flex-start;
+    gap: var(--cf-space-3);
+    margin-bottom: var(--cf-space-4);
+}
+.craftforms-translations-modal .cf-translations__toolbar > *,
+.craftforms-translations-modal .cf-translations__filters > * { flex: 1 1 220px; }
+.craftforms-translations-modal .cf-translations__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.craftforms-translations-modal .cf-translations__table th {
+    text-align: start;
+    font-size: var(--cf-font-sm);
+    font-weight: 600;
+    padding: 0 var(--cf-space-2) var(--cf-space-2);
+    border-bottom: 1px solid var(--cf-border);
+}
+.craftforms-translations-modal .cf-translations__table td {
+    vertical-align: top;
+    padding: var(--cf-space-3) var(--cf-space-2);
+    border-bottom: 1px solid var(--cf-border);
+}
+.craftforms-translations-modal .cf-translations__original { overflow-wrap: anywhere; }
+.craftforms-translations-modal .cf-translations__where,
+.craftforms-translations-modal .cf-translations__hint {
+    margin-top: var(--cf-space-1);
+    color: var(--cf-text-subtle);
+    font-size: var(--cf-font-xs);
+}
+.craftforms-translations-modal .cf-translations__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cf-space-2);
+    margin-top: var(--cf-space-1);
+}
+.craftforms-translations-modal .cf-translations__chip {
+    padding: 0 6px;
+    border: 1px solid var(--cf-border);
+    border-radius: 2px;
+    font-size: var(--cf-font-xs);
+    line-height: 18px;
+    background: var(--cf-surface-subtle);
+}
+.craftforms-translations-modal .cf-translations__chip.is-done { color: var(--cf-success); background: var(--cf-success-tint); border-color: var(--cf-success-border); }
+.craftforms-translations-modal .cf-translations__chip.is-outdated { color: var(--cf-warning-text); background: var(--cf-warning-tint); border-color: var(--cf-warning-border); }
+.craftforms-translations-modal .cf-translations__previous {
+    margin-top: var(--cf-space-2);
+    font-size: var(--cf-font-xs);
+    color: var(--cf-text-muted);
+}
+.craftforms-translations-modal .cf-translations__site-wide {
+    margin-top: var(--cf-space-2);
+    padding: var(--cf-space-1) var(--cf-space-2);
+    border-inline-start: 3px solid var(--cf-info-border);
+    background: var(--cf-info-tint);
+    font-size: var(--cf-font-xs);
+}
+.craftforms-translations-modal .cf-translations__warning {
+    margin-top: var(--cf-space-1);
+    color: var(--cf-danger);
+    font-size: var(--cf-font-xs);
+}
+.craftforms-translations-modal .cf-translations__files {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--cf-space-2);
+    margin: calc(-1 * var(--cf-space-2)) 0 var(--cf-space-3);
+}
+
+/* Template per language (LanguageTemplates.js), in the Translations panel */
+.cf-language-templates {
+    margin-top: var(--cf-space-4);
+    padding-top: var(--cf-space-3);
+    border-top: 1px solid var(--cf-border);
+}
+.cf-language-templates__row {
+    display: grid;
+    gap: var(--cf-space-2);
+    margin-bottom: var(--cf-space-3);
+    padding-bottom: var(--cf-space-3);
+    border-bottom: 1px solid var(--cf-border);
+}
+.cf-language-templates__row .components-button.is-link { justify-self: start; }
+
+.cf-translations__on-page.components-button { margin-top: var(--cf-space-2); justify-content: center; }
+
+/* Translate on the page (TranslateOnPage.js) */
+.craftforms-translate-on-page .components-modal__content { display: flex; flex-direction: column; }
+.craftforms-translate-on-page .cf-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: var(--cf-space-4);
+    /* Fixed to the viewport: the page and the side list scroll on their own. */
+    height: calc(100vh - 150px);
+    min-height: 420px;
+}
+.craftforms-translate-on-page .cf-top__page { display: flex; flex-direction: column; min-height: 0; }
+.craftforms-translate-on-page .cf-top__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cf-space-3);
+    margin-bottom: var(--cf-space-3);
+}
+.craftforms-translate-on-page .cf-top__bar .components-base-control { min-width: 220px; }
+.craftforms-translate-on-page .cf-top__count { color: var(--cf-text-muted); font-size: var(--cf-font-sm); font-variant-numeric: tabular-nums; }
+.craftforms-translate-on-page .cf-top__frame {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: 1px solid var(--cf-border);
+    border-radius: 2px;
+    background: var(--cf-surface);
+}
+.craftforms-translate-on-page .cf-top__side {
+    overflow-y: auto;
+    min-height: 0;
+    padding-inline-start: var(--cf-space-4);
+    border-inline-start: 1px solid var(--cf-border);
+}
+.craftforms-translate-on-page .cf-top__side-title { margin: 0 0 var(--cf-space-2); font-size: 14px; }
+.craftforms-translate-on-page .cf-top__item { margin-bottom: var(--cf-space-3); }
+.craftforms-translate-on-page .cf-top__item .components-base-control__label { text-transform: none; font-weight: 500; }
+@media (max-width: 900px) {
+    .craftforms-translate-on-page .cf-top { grid-template-columns: 1fr; grid-template-rows: minmax(420px, 1fr) auto; height: auto; }
+    .craftforms-translate-on-page .cf-top__side { border-inline-start: 0; padding-inline-start: 0; }
+}

@@ -1,0 +1,216 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/radio-field",
+  "title": "Radio Field",
+  "description": "A radio button group field for CraftForms",
+  "category": "craftforms",
+  "usesContext": ["craftforms/resourceId", "craftforms/formInstanceId"],
+  "providesContext": {
+    "craftforms/radioFieldName": "name",
+    "craftforms/radioFieldDisabled": "disabled",
+    "craftforms/radioFieldRequired": "required",
+    "craftforms/fieldName": "name",
+    "craftforms/fieldRequired": "required",
+    "craftforms/textSwatchAnnotationInside": "textSwatchAnnotationInside"
+  },
+  "attributes": {
+    "fieldSource": { "type": "object", "default": {} },
+    "postSource": { "type": "object", "default": {} },
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "role": "content",
+      "type": "string",
+      "default": "Label"
+    },
+    "optionsSource": { "type": "string", "default": "" },
+    "catalogItems": { "type": "array", "default": [], "items": { "type": "integer" } },
+    "catalogShowFree": { "type": "boolean", "default": true },
+    "catalogPriceVar": { "type": "string", "default": "" },
+    "catalogPriceSuffix": { "role": "content", "type": "string", "default": "" },
+    "options": {
+      "type": "array",
+      "default": [
+        { "label": "Option 1", "value": "option1" },
+        { "label": "Option 2", "value": "option2" }
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" },
+          "price": { "type": "number" },
+          "color": { "type": "string" },
+          "image": {
+            "type": "object",
+            "properties": {
+              "id":  { "type": "integer" },
+              "url": { "type": "string" },
+              "alt": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "optionStyle": {
+      "type": "string",
+      "default": "default"
+    },
+    "optionShape": {
+      "type": "string",
+      "default": "square"
+    },
+    "optionSwatchWidth": {
+      "type": "number",
+      "default": 0
+    },
+    "optionSwatchHeight": {
+      "type": "number",
+      "default": 0
+    },
+    "optionCardImgWidth": {
+      "type": "number",
+      "default": 300
+    },
+    "optionCardImgHeight": {
+      "type": "number",
+      "default": 110
+    },
+    "optionFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "textSwatchFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "textSwatchFontWeight": {
+      "type": "string",
+      "default": ""
+    },
+    "textSwatchLineHeight": {
+      "type": "number",
+      "default": 0
+    },
+    "textSwatchColor": {
+      "type": "string",
+      "default": ""
+    },
+    "textSwatchBackground": {
+      "type": "string",
+      "default": ""
+    },
+    "textSwatchColorChecked": {
+      "type": "string",
+      "default": ""
+    },
+    "textSwatchBackgroundChecked": {
+      "type": "string",
+      "default": ""
+    },
+    "textSwatchBorderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "textSwatchBorderWidth": {
+      "type": "number",
+      "default": 0
+    },
+    "textSwatchBorderStyle": {
+      "type": "string",
+      "default": ""
+    },
+    "textSwatchBorderRadius": {
+      "type": "number",
+      "default": 0
+    },
+    "textSwatchPaddingV": {
+      "type": "number",
+      "default": 0
+    },
+    "textSwatchPaddingH": {
+      "type": "number",
+      "default": 0
+    },
+    "textSwatchAnnotationInside": {
+      "type": "boolean",
+      "default": false
+    },
+    "fieldBorderWidth": {
+      "type": "number",
+      "default": 0
+    },
+    "fieldBorderStyle": {
+      "type": "string",
+      "default": "solid"
+    },
+    "fieldBorderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "fieldBorderRadius": {
+      "type": "number",
+      "default": 0
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": ""
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "requiredMessage": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "cfRequired": {
+      "type": "string",
+      "default": ""
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+,
+    "choiceFilter": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": true,
+    "layout": {
+      "default": { "type": "flex", "orientation": "vertical" },
+      "allowSwitching": false,
+      "allowOrientation": true,
+      "allowJustification": true,
+      "allowVerticalAlignment": true,
+      "allowWrap": true,
+      "allowSizingOnChildren": true,
+      "allowInheriting": false
+    },
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

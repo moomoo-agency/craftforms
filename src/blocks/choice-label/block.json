@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/choice-label",
+  "title": "Choice Label",
+  "description": "Rich label content for a checkbox or radio option (supports links, bold, italic).",
+  "category": "craftforms",
+  "parent": ["craftforms/checkbox-option", "craftforms/radio-option"],
+  "attributes": {
+    "content": {
+      "role": "content",
+      "type": "string",
+      "source": "html",
+      "selector": ".cf-choice-label",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

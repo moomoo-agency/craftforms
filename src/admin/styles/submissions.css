@@ -1,0 +1,467 @@
+/* CraftForms Admin Submissions Page Styles */
+/* Specific styles for submissions page - common styles in general.css */
+@import 'general.css';
+
+/* ── Toolbar (status filter) ──────────────────────────────────────────── */
+.craftforms-submissions-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--craftforms-gray-50, #f9fafb);
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+}
+
+/* ================================
+   SUBMISSIONS-SPECIFIC TABLE STYLES
+   ================================ */
+
+/* Fixed layout keeps column widths bounded so a long referer/URL wraps
+   inside its cell instead of stretching the table past its container. */
+.craftforms-admin-table--form-submissions {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* Wide enough for a 4-5 digit ID (plus the 1rem cell padding on each side)
+   to sit on one line under the fixed table layout. */
+.craftforms-admin-table--form-submissions .craftforms-admin-table__col--id,
+.craftforms-admin-table--form-submissions .craftforms-admin-table__cell--id {
+    width: 84px;
+    color: var(--craftforms-gray-500);
+}
+
+.craftforms-admin-table--form-submissions .craftforms-admin-table__col--created,
+.craftforms-admin-table--form-submissions .craftforms-admin-table__cell--created {
+    width: 150px;
+}
+
+.craftforms-admin-table--form-submissions .craftforms-admin-table__col--title,
+.craftforms-admin-table--form-submissions .craftforms-admin-table__cell--title {
+    width: 24%;
+}
+
+.craftforms-admin-table--form-submissions .craftforms-admin-table__col--related_item,
+.craftforms-admin-table--form-submissions .craftforms-admin-table__cell--related_item {
+    width: 14%;
+}
+
+.craftforms-admin-table--form-submissions .craftforms-admin-table__col--actions {
+    width: 120px;
+    text-align: center;
+}
+
+.craftforms-admin-table--form-submissions .craftforms-admin-table__col--select,
+.craftforms-admin-table--form-submissions .craftforms-admin-table__cell--select {
+    width: 40px;
+    text-align: center;
+}
+
+/* Bulk action toolbar */
+.craftforms-admin-table__toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-3);
+    padding: var(--craftforms-space-2) 0 var(--craftforms-space-3);
+}
+
+.craftforms-admin-table__toolbar-count {
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-600);
+    padding-inline-start: 1rem;
+}
+
+/* ================================
+   SUBMISSION DETAILS
+   ================================ */
+
+/* Answer list styles live in general.css (shared with the Orders modal). */
+/* ── Delete confirmation (submissions with uploads) ───────────────────── */
+.craftforms-submissions-toolbar__notice {
+    margin-inline-start: auto;
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-700);
+}
+
+.craftforms-submissions-delete-files {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+    margin-block: var(--craftforms-space-3) var(--craftforms-space-1);
+    font-weight: var(--craftforms-font-medium);
+}
+
+/* Fixed-layout columns need room: narrower than this, the table scrolls
+   inside its card (and below 800px it becomes a list instead). */
+.craftforms-admin-table-scroll > .craftforms-admin-table--form-submissions {
+    min-width: 900px;
+}
+
+.craftforms-admin-table--form-submissions .craftforms-admin-table__col--referer {
+    width: 220px;
+}
+
+/* ── Status as the row's left edge ────────────────────────────────────────
+   Unread = blue, abandoned = amber, read = none, so the rows that need a
+   look stand out. Never colour alone: an unread row's person is bold (read
+   rows are regular, like a mail inbox), abandoned rows say "Not submitted",
+   and the row's open link speaks the status. The tones are the status-badge
+   tones (info, warning), fixed rather than the admin scheme's accent — an
+   orange scheme must not make "unread" look like "abandoned". Both clear 3:1
+   against white. An inset shadow on the first cell, because a <tr> border
+   renders unreliably in a collapsed table and a real border would shift
+   the columns. */
+.craftforms-admin-table-wrapper {
+    --cf-status-unread: #1d4ed8;
+    --cf-status-abandoned: #b45309;
+    --cf-status-abandoned-text: #92400e;
+}
+
+.craftforms-admin-table__row--unread > td:first-child {
+    box-shadow: inset 4px 0 0 var(--cf-status-unread);
+}
+
+.craftforms-admin-table__row--abandoned > td:first-child {
+    box-shadow: inset 4px 0 0 var(--cf-status-abandoned);
+}
+
+.craftforms-admin-table__row--selected,
+.craftforms-admin-table__row--selected:hover {
+    background-color: var(--craftforms-primary-50);
+}
+
+/* ── Hierarchy: the person is the row's strongest text ───────────────────
+   The open link (sender, first field, or the date when there's neither)
+   keeps the shared dark underlined look; weight carries unread. Everything
+   else is quiet metadata, unread or not. */
+.craftforms-admin-table--form-submissions .craftforms-admin-table__link.craftforms-admin-table__link {
+    font-size: var(--craftforms-text-sm);
+    font-weight: var(--craftforms-font-normal, 400);
+    text-decoration: none;
+}
+
+/* No underline at rest; it shows on hover and keyboard focus so the name
+   still reads as the thing that opens the submission. */
+.craftforms-admin-table--form-submissions .craftforms-admin-table__link.craftforms-admin-table__link:hover,
+.craftforms-admin-table--form-submissions .craftforms-admin-table__link.craftforms-admin-table__link:focus-visible {
+    text-decoration: underline;
+}
+
+/* Metadata is one quiet colour on every row; unread shows in the person's
+   weight and the edge, not in darker metadata. */
+.craftforms-admin-table--form-submissions .craftforms-admin-table__cell-meta,
+.craftforms-admin-table--form-submissions .craftforms-admin-table__row--unread .craftforms-admin-table__cell-meta {
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-admin-table--form-submissions .craftforms-admin-table__row--unread .craftforms-admin-table__link.craftforms-admin-table__link {
+    font-weight: var(--craftforms-font-semibold);
+}
+
+.craftforms-admin-table--form-submissions .craftforms-admin-table__row--unread .craftforms-admin-table__cell-meta {
+    font-weight: inherit;
+}
+
+.craftforms-admin-table--form-submissions .craftforms-admin-table__link--muted.craftforms-admin-table__link--muted {
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-admin-table__cell-sub {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--craftforms-gray-500);
+}
+
+.craftforms-admin-table__status-note {
+    display: block;
+    font-size: var(--craftforms-text-xs, 12px);
+    color: var(--cf-status-abandoned-text);
+}
+
+/* Loading over rows already on screen: they dim and can't be clicked until
+   the new page or filter arrives. */
+.craftforms-admin-table-scroll.is-loading tbody {
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.15s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .craftforms-admin-table-scroll.is-loading tbody {
+        transition: none;
+    }
+}
+
+.craftforms-submissions-legend {
+    display: inline-flex;
+    gap: var(--craftforms-space-3);
+    margin-inline-start: auto;
+    font-size: 12px;
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-submissions-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.craftforms-submissions-legend__item::before {
+    content: "";
+    width: 4px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--cf-status-unread);
+}
+
+.craftforms-submissions-legend__item--abandoned::before {
+    background: var(--cf-status-abandoned);
+}
+
+/* The notice takes the right edge when shown; the legend then sits before it. */
+.craftforms-submissions-legend + .craftforms-submissions-toolbar__notice {
+    margin-inline-start: 0;
+}
+
+/* ── Column chips ─────────────────────────────────────────────────────── */
+.craftforms-submissions-columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+}
+
+/* Filters by answer, in the same band as the columns, under them. */
+.craftforms-submissions-filters {
+    padding: 10px 16px 0;
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+}
+.craftforms-submissions-filters .cf-ff {
+    margin-bottom: 10px;
+}
+
+.craftforms-submissions-columns__label {
+    margin-inline-end: 4px;
+    font-size: 12px;
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-gray-600);
+}
+
+/* Meta chips (Page, Related item) aren't form fields: dashed, at a contrast
+   that still reads as a control. */
+.craftforms-column-chip--meta:not([aria-pressed="true"]) {
+    border-style: dashed;
+    border-color: var(--craftforms-gray-500);
+}
+
+.craftforms-submissions-columns__filter {
+    flex: 0 1 200px;
+    min-width: 0;
+    padding-block: 2px;
+}
+
+.craftforms-submissions-columns__more {
+    font-size: 12px;
+}
+
+.craftforms-submissions-columns__hint {
+    flex-basis: 100%;
+    font-size: 12px;
+    color: var(--craftforms-gray-600);
+}
+
+/* ── View modal ───────────────────────────────────────────────────────── */
+.craftforms-admin-modal__loading {
+    color: var(--craftforms-gray-500);
+}
+
+.craftforms-admin__meta--system {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--craftforms-gray-200, #e5e7eb);
+}
+
+.craftforms-admin-submission__document {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+}
+
+.craftforms-admin-submission__document-file {
+    color: var(--craftforms-gray-500);
+}
+
+.craftforms-submissions-read-notice {
+    font-size: 12px;
+    color: var(--craftforms-gray-600);
+}
+
+/* Filters never push the card wider than the screen (a long form title is
+   the select's intrinsic width otherwise). */
+.craftforms-submissions-toolbar .craftforms-admin-select {
+    min-width: 0;
+    max-width: min(100%, 320px);
+}
+
+/* ── List view (below 800px, see general.css "TABLE LIST VIEW") ─────────── */
+@media (max-width: 799.98px) {
+    .craftforms-submissions-toolbar .craftforms-admin-select {
+        flex: 1 1 160px;
+        max-width: 100%;
+    }
+    .craftforms-submissions-toolbar .craftforms-admin-search {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    /* The stripe edges the whole item, not its checkbox cell. */
+    .craftforms-admin-table--form-submissions > tbody > tr > td:first-child {
+        box-shadow: none;
+    }
+    .craftforms-admin-table--form-submissions > tbody > tr.craftforms-admin-table__row--unread {
+        box-shadow: inset 4px 0 0 var(--cf-status-unread);
+    }
+    .craftforms-admin-table--form-submissions > tbody > tr.craftforms-admin-table__row--abandoned {
+        box-shadow: inset 4px 0 0 var(--cf-status-abandoned);
+    }
+
+    /* The heading line: checkbox, the person, then the ID like a reference
+       number. The date gets one unlabelled line under it. */
+    .craftforms-admin-table--form-submissions > tbody > tr > td.craftforms-admin-table__cell--id {
+        order: -1;
+        display: block;
+        flex: 0 0 auto;
+    }
+    .craftforms-admin-table--form-submissions > tbody > tr > td[data-cf-role="primary"] {
+        font-weight: inherit;
+    }
+    .craftforms-admin-table--form-submissions > tbody > tr > td.craftforms-admin-table__cell--created:not([data-cf-role="primary"]) {
+        display: block;
+        color: var(--craftforms-gray-600);
+    }
+    .craftforms-admin-table--form-submissions > tbody > tr > td.craftforms-admin-table__cell--id::before,
+    .craftforms-admin-table--form-submissions > tbody > tr > td.craftforms-admin-table__cell--created::before {
+        content: none;
+    }
+    .craftforms-admin-table--form-submissions .craftforms-admin-table__status-note {
+        display: inline;
+        margin-inline-start: var(--craftforms-space-2);
+    }
+    /* Long field values wrap in a list; there's room. */
+    .craftforms-admin-table--form-submissions .craftforms-admin-table__cell-truncate {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+    }
+
+    /* The lone select-all checkbox at the top gets its words back. */
+    .craftforms-admin-table--form-submissions > thead th:has(input[type="checkbox"])::after {
+        content: attr(data-select-all-label);
+        margin-inline-start: var(--craftforms-space-2);
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--craftforms-gray-600);
+    }
+}
+
+/* ── Search, sort, delete, empty state ────────────────────────────────── */
+.craftforms-submissions-toolbar .craftforms-admin-search {
+    flex: 1 1 220px;
+    max-width: 280px;
+}
+
+.craftforms-admin-table__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.craftforms-admin-table__sort:hover {
+    color: var(--craftforms-gray-900);
+}
+
+.craftforms-admin-table__sort:focus-visible {
+    outline: 2px solid var(--craftforms-primary-600);
+    outline-offset: 2px;
+}
+
+.craftforms-admin-table__sort-icon {
+    transition: transform 0.15s ease-out;
+}
+
+/* A column that could sort, and doesn't now: its arrow only hints. */
+.craftforms-admin-table__sort.is-idle .craftforms-admin-table__sort-icon {
+    opacity: .35;
+}
+.craftforms-admin-table__sort.is-idle:hover .craftforms-admin-table__sort-icon {
+    opacity: 1;
+}
+
+.craftforms-admin-table__sort-icon.is-asc {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .craftforms-admin-table__sort-icon {
+        transition: none;
+    }
+}
+
+/* "Delete?" fits the actions cell beside the view icon. */
+.craftforms-admin-table__cell-actions .craftforms-admin-btn--danger {
+    padding: 2px 10px;
+    font-size: var(--craftforms-text-sm);
+    line-height: 1.6;
+}
+
+.craftforms-submissions-empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--craftforms-space-4);
+    margin: var(--craftforms-space-2) 0 0;
+}
+
+.craftforms-submissions-toolbar__notice .craftforms-admin-table__link.craftforms-admin-table__link {
+    color: inherit;
+    text-decoration-color: currentColor;
+}
+
+/* ── View modal: summary line and footer actions ──────────────────────── */
+.craftforms-admin-submission__summary {
+    margin: 0 0 var(--craftforms-space-3);
+    color: var(--craftforms-gray-600);
+    font-size: var(--craftforms-text-sm);
+    overflow-wrap: anywhere;
+}
+
+.craftforms-submissions-modal__status,
+.craftforms-submissions-modal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-submissions-modal__actions {
+    margin-inline-start: auto;
+}
+
+.craftforms-export__scope {
+    margin-top: 0;
+}

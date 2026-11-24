@@ -1,0 +1,2046 @@
+/* CraftForms Form Validation & UI Styles */
+
+/* A custom element is inline by default, so the form shrank to its content
+   whenever its parent didn't stretch it (a flex parent, a centred column). */
+craftforms-form {
+    display: block;
+    box-sizing: border-box;
+}
+/* Not on Wide/Full: themes widen those with negative margins and an auto width. */
+craftforms-form:not(.alignwide):not(.alignfull) {
+    width: 100%;
+}
+
+/* Wide / Full alignment (block toolbar). The form's own constrained layout would
+   keep its fields at the content width inside the wider box, so the alignment
+   would look like it did nothing: the inner width follows the alignment instead.
+   A custom content width set in the form's layout settings still wins (WordPress
+   prints it as a rule of its own). */
+craftforms-form.alignwide {
+    --wp--style--global--content-size: var(--wp--style--global--wide-size, 100%);
+}
+craftforms-form.alignfull {
+    --wp--style--global--content-size: 100%;
+}
+
+/* Hide form before custom element is defined */
+craftforms-form:not(:defined) {
+    visibility: hidden;
+}
+
+/* Hide form while initializing */
+craftforms-form[data-craftforms-pending] {
+    visibility: hidden;
+}
+
+/* Override theme layout classes that win over UA [hidden] rule */
+craftforms-form [hidden] {
+    display: none !important;
+}
+
+/* Browsers give inputs, selects, textareas and buttons their own system font instead of
+   the page's (labels inherit, controls don't), so on themes without a form reset
+   the fields looked foreign. Zero specificity: a theme's input rule, a skin, or
+   the block's own Typography setting all still win. */
+:where(craftforms-form) :where(
+    .wp-block-craftforms-text-input,
+    .wp-block-craftforms-textarea,
+    .wp-block-craftforms-select,
+    .craftforms-datepicker-input,
+    .cf-cp-input,
+    .wp-block-craftforms-submit-button
+) {
+    font-family: inherit;
+}
+
+/* ========================================
+   CSS Variables
+   ======================================== */
+
+:root {
+    --cf-color-valid: var(--cf-form-success, #51a88a);
+    --cf-color-invalid: var(--cf-form-error, #c16464);
+}
+
+/* ========================================
+   Form Field Validation States
+   ======================================== */
+
+/* Valid field styling - green border — off when the Form block has "Disable valid field highlight" on */
+craftforms-form:not([data-cf-no-valid-state]) .wp-block-craftforms-form {
+    input.wp-block-craftforms-text-input:is(:user-valid, [data-cf-touched]:valid),
+    textarea.wp-block-craftforms-textarea:is(:user-valid, [data-cf-touched]:valid),
+    select.wp-block-craftforms-select:is(:user-valid, [data-cf-touched]:valid) {
+        border-color: var(--cf-color-valid);
+        border-width: 1px;
+        outline: none;
+    }
+
+    /* Focus state for valid fields */
+    input.wp-block-craftforms-text-input:is(:user-valid, [data-cf-touched]:valid):focus,
+    textarea.wp-block-craftforms-textarea:is(:user-valid, [data-cf-touched]:valid):focus,
+    select.wp-block-craftforms-select:is(:user-valid, [data-cf-touched]:valid):focus {
+        border-color: var(--cf-color-valid);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--cf-color-valid) 10%, transparent);
+    }
+
+    /* Valid radio and checkbox styling - green outline */
+   /* .wp-block-craftforms-radio-field input[type="radio"]:is(:user-valid, [data-cf-touched]:valid),
+    .wp-block-craftforms-checkboxes-field input[type="checkbox"]:is(:user-valid, [data-cf-touched]:valid) {
+        outline: 2px solid var(--cf-color-valid);
+        outline-offset: 2px;
+    }*/
+
+    /* Focus state for valid radio/checkbox */
+    /*.wp-block-craftforms-radio-field input[type="radio"]:is(:user-valid, [data-cf-touched]:valid):focus,
+    .wp-block-craftforms-checkboxes-field input[type="checkbox"]:is(:user-valid, [data-cf-touched]:valid):focus {
+        outline: 2px solid var(--cf-color-valid);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--cf-color-valid) 10%, transparent);
+    }*/
+}
+
+/* Invalid field styling - red border */
+.wp-block-craftforms-form {
+    input.wp-block-craftforms-text-input:is(:user-invalid, [data-cf-touched]:invalid),
+    textarea.wp-block-craftforms-textarea:is(:user-invalid, [data-cf-touched]:invalid),
+    select.wp-block-craftforms-select:is(:user-invalid, [data-cf-touched]:invalid) {
+        border-color: var(--cf-color-invalid);
+        border-width: 1px;
+        outline: none;
+    }
+
+    /* Also apply to fields with .invalid class (for backward compatibility) */
+    input.wp-block-craftforms-text-input.invalid,
+    textarea.wp-block-craftforms-textarea.invalid,
+    select.wp-block-craftforms-select.invalid {
+        border-color: var(--cf-color-invalid);
+        border-width: 1px;
+        outline: none;
+    }
+
+    /* Focus state for invalid fields */
+    input.wp-block-craftforms-text-input:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    textarea.wp-block-craftforms-textarea:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    select.wp-block-craftforms-select:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    input.wp-block-craftforms-text-input.invalid:focus,
+    textarea.wp-block-craftforms-textarea.invalid:focus,
+    select.wp-block-craftforms-select.invalid:focus {
+        border-color: var(--cf-color-invalid);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--cf-color-invalid) 10%, transparent);
+    }
+
+    /* Invalid radio and checkbox styling - red outline */
+    .wp-block-craftforms-radio-field input[type="radio"]:is(:user-invalid, [data-cf-touched]:invalid),
+    .wp-block-craftforms-checkboxes-field input[type="checkbox"]:is(:user-invalid, [data-cf-touched]:invalid),
+    .wp-block-craftforms-radio-field input[type="radio"].invalid,
+    .wp-block-craftforms-checkboxes-field input[type="checkbox"].invalid {
+        outline: 2px solid var(--cf-color-invalid);
+        outline-offset: 2px;
+    }
+
+    /* Focus state for invalid radio/checkbox */
+    .wp-block-craftforms-radio-field input[type="radio"]:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    .wp-block-craftforms-checkboxes-field input[type="checkbox"]:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    .wp-block-craftforms-radio-field input[type="radio"].invalid:focus,
+    .wp-block-craftforms-checkboxes-field input[type="checkbox"].invalid:focus {
+        outline: 2px solid var(--cf-color-invalid);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--cf-color-invalid) 10%, transparent);
+    }
+}
+
+/* Suppress invalid cue when label is present — label color change is sufficient */
+.wp-block-craftforms-form {
+    .wp-block-craftforms-label {
+        word-break: normal;
+    }
+    /* Text / textarea / select: reset border when field has a label */
+    .wp-block-craftforms-text-input-field:has(.wp-block-craftforms-label) input.wp-block-craftforms-text-input:is(:user-invalid, [data-cf-touched]:invalid),
+    .wp-block-craftforms-textarea-field:has(.wp-block-craftforms-label) textarea.wp-block-craftforms-textarea:is(:user-invalid, [data-cf-touched]:invalid),
+    .wp-block-craftforms-select-field:has(.wp-block-craftforms-label) select.wp-block-craftforms-select:is(:user-invalid, [data-cf-touched]:invalid),
+    .wp-block-craftforms-text-input-field:has(.wp-block-craftforms-label) input.wp-block-craftforms-text-input.invalid,
+    .wp-block-craftforms-textarea-field:has(.wp-block-craftforms-label) textarea.wp-block-craftforms-textarea.invalid,
+    .wp-block-craftforms-select-field:has(.wp-block-craftforms-label) select.wp-block-craftforms-select.invalid {
+        border-color: revert;
+        box-shadow: none;
+    }
+
+    .wp-block-craftforms-text-input-field:has(.wp-block-craftforms-label) input.wp-block-craftforms-text-input:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    .wp-block-craftforms-textarea-field:has(.wp-block-craftforms-label) textarea.wp-block-craftforms-textarea:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    .wp-block-craftforms-select-field:has(.wp-block-craftforms-label) select.wp-block-craftforms-select:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    .wp-block-craftforms-text-input-field:has(.wp-block-craftforms-label) input.wp-block-craftforms-text-input.invalid:focus,
+    .wp-block-craftforms-textarea-field:has(.wp-block-craftforms-label) textarea.wp-block-craftforms-textarea.invalid:focus,
+    .wp-block-craftforms-select-field:has(.wp-block-craftforms-label) select.wp-block-craftforms-select.invalid:focus {
+        border-color: revert;
+        box-shadow: none;
+        outline: revert; /* restore browser focus ring (original user-invalid rule sets outline:none) */
+    }
+
+    /* Radio / checkbox: suppress per-input outline when group has a label */
+    .wp-block-craftforms-radio-field:has(.wp-block-craftforms-label) input[type="radio"]:is(:user-invalid, [data-cf-touched]:invalid),
+    .wp-block-craftforms-checkboxes-field:has(.wp-block-craftforms-label) input[type="checkbox"]:is(:user-invalid, [data-cf-touched]:invalid),
+    .wp-block-craftforms-radio-field:has(.wp-block-craftforms-label) input[type="radio"].invalid,
+    .wp-block-craftforms-checkboxes-field:has(.wp-block-craftforms-label) input[type="checkbox"].invalid {
+        outline: none;
+        box-shadow: none;
+    }
+
+    .wp-block-craftforms-radio-field:has(.wp-block-craftforms-label) input[type="radio"]:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    .wp-block-craftforms-checkboxes-field:has(.wp-block-craftforms-label) input[type="checkbox"]:is(:user-invalid, [data-cf-touched]:invalid):focus,
+    .wp-block-craftforms-radio-field:has(.wp-block-craftforms-label) input[type="radio"].invalid:focus,
+    .wp-block-craftforms-checkboxes-field:has(.wp-block-craftforms-label) input[type="checkbox"].invalid:focus {
+        outline: revert; /* restore browser focus ring */
+        box-shadow: none;
+    }
+}
+
+
+/* ========================================
+   Label Validation State Styling
+   ======================================== */
+
+/* Green label for valid fields — off when the Form block has "Disable valid field highlight" on */
+craftforms-form:not([data-cf-no-valid-state]) .wp-block-craftforms-form {
+    .wp-block-craftforms-label:has(+ input.wp-block-craftforms-text-input:is(:user-valid, [data-cf-touched]:valid)),
+    .wp-block-craftforms-label:has(+ textarea.wp-block-craftforms-textarea:is(:user-valid, [data-cf-touched]:valid)),
+    .wp-block-craftforms-label:has(+ select.wp-block-craftforms-select:is(:user-valid, [data-cf-touched]:valid)) {
+        color: var(--cf-color-valid);
+    }
+
+    /* Green label for valid radio/checkbox groups */
+    .wp-block-craftforms-radio-field:has(input[type="radio"]:is(:user-valid, [data-cf-touched]:valid)) .wp-block-craftforms-label,
+    .wp-block-craftforms-checkboxes-field:has(input[type="checkbox"]:is(:user-valid, [data-cf-touched]:valid)) .wp-block-craftforms-label {
+        color: var(--cf-color-valid);
+    }
+}
+
+/* Red label for invalid fields */
+.wp-block-craftforms-form {
+    .wp-block-craftforms-label:has(+ input.wp-block-craftforms-text-input:is(:user-invalid, [data-cf-touched]:invalid)),
+    .wp-block-craftforms-label:has(+ textarea.wp-block-craftforms-textarea:is(:user-invalid, [data-cf-touched]:invalid)),
+    .wp-block-craftforms-label:has(+ select.wp-block-craftforms-select:is(:user-invalid, [data-cf-touched]:invalid)),
+    .wp-block-craftforms-label:has(+ input.wp-block-craftforms-text-input.invalid),
+    .wp-block-craftforms-label:has(+ textarea.wp-block-craftforms-textarea.invalid),
+    .wp-block-craftforms-label:has(+ select.wp-block-craftforms-select.invalid) {
+        color: var(--cf-color-invalid);
+    }
+
+    /* Red label for invalid radio/checkbox groups */
+    .wp-block-craftforms-radio-field:has(input[type="radio"]:is(:user-invalid, [data-cf-touched]:invalid)) .wp-block-craftforms-label,
+    .wp-block-craftforms-checkboxes-field:has(input[type="checkbox"]:is(:user-invalid, [data-cf-touched]:invalid)) .wp-block-craftforms-label,
+    .wp-block-craftforms-radio-field:has(input[type="radio"].invalid) .wp-block-craftforms-label,
+    .wp-block-craftforms-checkboxes-field:has(input[type="checkbox"].invalid) .wp-block-craftforms-label {
+        color: var(--cf-color-invalid);
+    }
+
+    /* Red label for invalid file/datepicker fields (invalid class on wrapper via data-attach-error-class) */
+    .wp-block-craftforms-file-field.invalid .wp-block-craftforms-label,
+    .wp-block-craftforms-booking-datepicker-field.invalid .wp-block-craftforms-label {
+        color: var(--cf-color-invalid);
+    }
+}
+
+
+/* ========================================
+   Form Layout Styles
+   ======================================== */
+
+/* Orientation, wrap, justification, grid columns and gap come from WordPress'
+   per-block layout style (.wp-container-*) generated from the Layout panel.
+   That style never sets `display` — core supplies it via its base layout
+   stylesheet (:where(.is-layout-flex){display:flex} etc.), which a classic theme
+   may not load on the front end. We replicate that base here, scoped to our block
+   and at ZERO specificity (:where), so flex AND grid get their `display` everywhere
+   while the .wp-container-* declarations (flex-direction, align-items, columns…)
+   still override ours. */
+:where(.craftforms-options-group.is-layout-flex) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+:where(.craftforms-options-group.is-layout-grid) {
+    display: grid;
+}
+
+/* Fill the field width so cards distribute across the row. The parent field
+   is a flex column with align-items:flex-start, which otherwise shrinks the group
+   to content width. */
+.craftforms-options-group {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Options-group orientation. Unlike normal blocks, this <div> is hand-built in PHP
+ * by the parent field's render method (e.g. radio-field-block.php), so it never
+ * passes through WordPress' layout block support and never receives the per-block
+ * .wp-container-*-is-layout-* style that carries flex-direction. The :where() base
+ * above only sets display + align-items, so on the front end is-vertical had no CSS
+ * backing it and fell back to a flex row. Supply the orientation explicitly here,
+ * mirroring the field-wrapper fallback. The double-class specificity (0,2,0) beats
+ * the :where() base while still letting the editor's .wp-container-* style win. */
+.craftforms-options-group.is-layout-flex.is-vertical {
+    flex-direction: column;
+    align-items: flex-start;
+}
+.craftforms-options-group.is-layout-flex.is-horizontal {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Core Gutenberg Columns layout (for the embed).
+   Forms use core wp:columns/wp:column to place fields side by side. Inside
+   WordPress the flex layout comes from core's block-library stylesheet
+   (wp-includes/blocks/columns/style.css). The embed never ships that file, so
+   without these rules `.wp-block-columns` falls back to block flow and the
+   columns stack. Replicate the essential subset here — scoped under the
+   <craftforms-form> custom element so it can never leak onto a third-party
+   host page, and without core's `!important` (the scope makes it unnecessary).
+   Per-column widths ride inline as `style="flex-basis:…"` on each column, so
+   they travel with the embedded HTML; only the base `display` was missing.
+   --------------------------------------------------------------------------- */
+:where(craftforms-form) .wp-block-columns {
+    display: flex;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    align-items: initial;
+}
+@media (min-width: 782px) {
+    :where(craftforms-form) .wp-block-columns:not(.is-not-stacked-on-mobile) {
+        flex-wrap: nowrap;
+    }
+    :where(craftforms-form) .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
+        flex-basis: 0;
+        flex-grow: 1;
+    }
+    :where(craftforms-form) .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column[style*="flex-basis"] {
+        flex-grow: 0;
+    }
+}
+@media (max-width: 781px) {
+    :where(craftforms-form) .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
+        flex-basis: 100%;
+    }
+}
+:where(craftforms-form) .wp-block-columns.is-not-stacked-on-mobile {
+    flex-wrap: nowrap;
+}
+:where(craftforms-form) .wp-block-columns.is-not-stacked-on-mobile > .wp-block-column {
+    flex-basis: 0;
+    flex-grow: 1;
+}
+:where(craftforms-form) .wp-block-columns.is-not-stacked-on-mobile > .wp-block-column[style*="flex-basis"] {
+    flex-grow: 0;
+}
+:where(craftforms-form) .wp-block-columns.are-vertically-aligned-top    { align-items: flex-start; }
+:where(craftforms-form) .wp-block-columns.are-vertically-aligned-center { align-items: center; }
+:where(craftforms-form) .wp-block-columns.are-vertically-aligned-bottom { align-items: flex-end; }
+:where(craftforms-form) .wp-block-column {
+    flex-grow: 1;
+    min-width: 0;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+:where(craftforms-form) .wp-block-column.is-vertically-aligned-top     { align-self: flex-start; }
+:where(craftforms-form) .wp-block-column.is-vertically-aligned-center  { align-self: center; }
+:where(craftforms-form) .wp-block-column.is-vertically-aligned-bottom  { align-self: flex-end; }
+:where(craftforms-form) .wp-block-column.is-vertically-aligned-stretch { align-self: stretch; }
+
+/* Generic base layout `display` for core Group blocks that use flex/grid layout.
+   Core supplies this from theme.json global styles, also unshipped by the embed.
+   Only `display` is set here; the per-container .wp-container-* rules (gap,
+   flex-direction, justify, grid columns) still arrive via the inline
+   block-supports <style> the embed controller injects and override as intended. */
+:where(craftforms-form) .is-layout-flex { display: flex; }
+:where(craftforms-form) .is-layout-grid { display: grid; }
+
+/* A grid Group inside a vertical stack. A vertical Group lines its children up on the
+   left (align-items: flex-start), so each child is as wide as its content; a grid with
+   "minimum column width" also gets `container-type: inline-size` from core, which gives
+   it no content width at all. Together the grid collapsed to 0px and its fields to a
+   sliver (the ACF table form, 2026-11-10). A grid always means "fill the row", so give
+   it the full width. Not `align-self: stretch`: the row height is then measured at the
+   collapsed width and a tall empty band stays under the fields. Zero specificity: a
+   width set on the block still wins. */
+:where(craftforms-form) :where(.is-layout-flex.is-vertical) > :where(.is-layout-grid) {
+    width: 100%;
+}
+
+/* Inputs fill parent flex container cross-axis */
+.wp-block-craftforms-text-input,
+.wp-block-craftforms-textarea,
+.wp-block-craftforms-select {
+    min-width: 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Datepicker fills parent */
+.craftforms-datepicker-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+}
+.craftforms-datepicker-wrapper craftforms-booking-datepicker {
+    display: block;
+    width: 100%;
+}
+.craftforms-datepicker-wrapper .craftforms-datepicker-inputs {
+    width: 100%;
+}
+.craftforms-datepicker-wrapper .craftforms-datepicker-input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Field wrapper blocks fill parent container width */
+.wp-block-craftforms-text-input-field,
+.wp-block-craftforms-textarea-field,
+.wp-block-craftforms-booking-datepicker-field,
+.wp-block-craftforms-select-field,
+.wp-block-craftforms-radio-field,
+.wp-block-craftforms-checkboxes-field,
+.wp-block-craftforms-file-field,
+.wp-block-craftforms-range-slider-field,
+.wp-block-craftforms-color-picker-field,
+.wp-block-craftforms-repeater-field {
+    min-width: 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Field container border — only visible when .has-field-border is set via the
+ * "Field Container Border" panel. The baseline border:none !important overrides
+ * any legacy inline border-* properties that get_block_wrapper_attributes() may
+ * have injected from previously-stored __experimentalBorder attributes. The
+ * .has-field-border rule has higher specificity (2 classes) so its !important
+ * wins over the baseline !important. */
+.wp-block-craftforms-radio-field,
+.wp-block-craftforms-checkboxes-field {
+    border: none !important;
+    outline: none !important;
+}
+.wp-block-craftforms-radio-field.has-field-border,
+.wp-block-craftforms-checkboxes-field.has-field-border {
+    border-style: var(--cf-field-border-style, solid) !important;
+    border-width: var(--cf-field-border-width, 1px) !important;
+    border-color: var(--cf-field-border-color, currentColor) !important;
+    border-radius: var(--cf-field-border-radius, 0) !important;
+}
+
+/* Field wrapper flex direction — column by default; row when user sets is-horizontal.
+ * WordPress only injects flex-direction via a wp-container-* class when the layout
+ * attribute is explicitly saved to the DB, so we supply the rules here as a reliable
+ * fallback that works regardless of what WordPress generates. */
+.wp-block-craftforms-text-input-field,
+.wp-block-craftforms-textarea-field,
+.wp-block-craftforms-booking-datepicker-field,
+.wp-block-craftforms-select-field,
+.wp-block-craftforms-radio-field,
+.wp-block-craftforms-checkboxes-field,
+.wp-block-craftforms-file-field,
+.wp-block-craftforms-range-slider-field,
+.wp-block-craftforms-color-picker-field,
+.wp-block-craftforms-repeater-field {
+    flex-direction: column;
+    align-items: flex-start;
+    /* --cf-field-gap is set via style="" when the user sets a custom gap in the editor.
+     * This picks it up so the value works even when WP's inline <style> tag is stripped. */
+    gap: var(--cf-field-gap, normal);
+}
+
+/* Vertical field wrappers: override .is-layout-flex { align-items: center }.
+ * Double-class specificity (0,2,0) beats single-class WordPress global. */
+.wp-block-craftforms-text-input-field.is-vertical,
+.wp-block-craftforms-textarea-field.is-vertical,
+.wp-block-craftforms-booking-datepicker-field.is-vertical,
+.wp-block-craftforms-select-field.is-vertical,
+.wp-block-craftforms-radio-field.is-vertical,
+.wp-block-craftforms-checkboxes-field.is-vertical,
+.wp-block-craftforms-file-field.is-vertical,
+.wp-block-craftforms-range-slider-field.is-vertical,
+.wp-block-craftforms-color-picker-field.is-vertical,
+.wp-block-craftforms-repeater-field.is-vertical {
+    align-items: flex-start;
+}
+
+/* Vertical + explicit justification overrides (0,3,0) */
+.wp-block-craftforms-text-input-field.is-vertical.is-content-justification-center,
+.wp-block-craftforms-textarea-field.is-vertical.is-content-justification-center,
+.wp-block-craftforms-booking-datepicker-field.is-vertical.is-content-justification-center,
+.wp-block-craftforms-select-field.is-vertical.is-content-justification-center,
+.wp-block-craftforms-radio-field.is-vertical.is-content-justification-center,
+.wp-block-craftforms-checkboxes-field.is-vertical.is-content-justification-center,
+.wp-block-craftforms-file-field.is-vertical.is-content-justification-center,
+.wp-block-craftforms-range-slider-field.is-vertical.is-content-justification-center,
+.wp-block-craftforms-color-picker-field.is-vertical.is-content-justification-center,
+.wp-block-craftforms-repeater-field.is-vertical.is-content-justification-center {
+    align-items: center;
+}
+
+.wp-block-craftforms-text-input-field.is-vertical.is-content-justification-right,
+.wp-block-craftforms-textarea-field.is-vertical.is-content-justification-right,
+.wp-block-craftforms-booking-datepicker-field.is-vertical.is-content-justification-right,
+.wp-block-craftforms-select-field.is-vertical.is-content-justification-right,
+.wp-block-craftforms-radio-field.is-vertical.is-content-justification-right,
+.wp-block-craftforms-checkboxes-field.is-vertical.is-content-justification-right,
+.wp-block-craftforms-file-field.is-vertical.is-content-justification-right,
+.wp-block-craftforms-range-slider-field.is-vertical.is-content-justification-right,
+.wp-block-craftforms-color-picker-field.is-vertical.is-content-justification-right,
+.wp-block-craftforms-repeater-field.is-vertical.is-content-justification-right {
+    align-items: flex-end;
+}
+
+.wp-block-craftforms-text-input-field.is-vertical.is-content-justification-stretch,
+.wp-block-craftforms-textarea-field.is-vertical.is-content-justification-stretch,
+.wp-block-craftforms-booking-datepicker-field.is-vertical.is-content-justification-stretch,
+.wp-block-craftforms-select-field.is-vertical.is-content-justification-stretch,
+.wp-block-craftforms-radio-field.is-vertical.is-content-justification-stretch,
+.wp-block-craftforms-checkboxes-field.is-vertical.is-content-justification-stretch,
+.wp-block-craftforms-file-field.is-vertical.is-content-justification-stretch,
+.wp-block-craftforms-range-slider-field.is-vertical.is-content-justification-stretch,
+.wp-block-craftforms-color-picker-field.is-vertical.is-content-justification-stretch,
+.wp-block-craftforms-repeater-field.is-vertical.is-content-justification-stretch {
+    align-items: stretch;
+}
+
+.wp-block-craftforms-text-input-field.is-horizontal,
+.wp-block-craftforms-textarea-field.is-horizontal,
+.wp-block-craftforms-booking-datepicker-field.is-horizontal,
+.wp-block-craftforms-select-field.is-horizontal,
+.wp-block-craftforms-radio-field.is-horizontal,
+.wp-block-craftforms-checkboxes-field.is-horizontal,
+.wp-block-craftforms-file-field.is-horizontal,
+.wp-block-craftforms-range-slider-field.is-horizontal,
+.wp-block-craftforms-color-picker-field.is-horizontal,
+.wp-block-craftforms-repeater-field.is-horizontal {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Prevent grid cells from stretching field wrapper height */
+.wp-block-craftforms-radio-field,
+.wp-block-craftforms-checkboxes-field {
+    align-self: start;
+}
+
+/* InfoBlock: prevent padding from adding to block width */
+.wp-block-craftforms-infoblock {
+    box-sizing: border-box;
+}
+
+/* InfoBlock: restore missing Gutenberg flow-layout first-child margin reset */
+:root :where(.is-layout-flow) > :not(template):first-of-type {
+    margin-block-start: 0;
+}
+
+/* Fields side by side in a grid group: on a theme without a block gap (Divi, Bricks, any
+   classic theme) WordPress's own default is `:where(.is-layout-grid) { gap: 0.5em }`, so
+   Name and Email nearly touched. Same weight as a gap set on the group in the editor
+   (`.wp-container-core-group-is-layout-…`, printed after this), which still wins. */
+:where(.wp-block-craftforms-form) .is-layout-grid {
+    gap: var(--wp--style--block-gap, max(1rem, 16px));
+}
+
+/* Form flow layout: replace Gutenberg margin-based spacing with flex gap */
+.wp-block-craftforms-form.is-layout-flow {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-form-gap, var(--cf-skin-form-gap, max(2rem, 32px)));
+}
+
+.wp-block-craftforms-form.is-layout-flow > * {
+    margin-block-start: 0;
+    margin-block-end: 0;
+}
+
+/* ========================================
+   Submit Button Processing State
+   ======================================== */
+
+/* Submit button with spinner during processing */
+.wp-block-craftforms-submit-button.processing {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Spinner using CSS-only animation */
+.wp-block-craftforms-submit-button.processing::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    right: 12px;
+    margin-top: -8px;
+    border: 1px solid transparent;
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: craftforms-spinner-rotate 0.6s linear infinite;
+}
+
+@keyframes craftforms-spinner-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Adjust button padding when processing to make room for spinner */
+.wp-block-craftforms-submit-button.processing {
+    padding-right: 40px;
+}
+
+/* ========================================
+   Additional Field States
+   ======================================== */
+
+/* Disabled fields styling */
+.wp-block-craftforms-form {
+    input.wp-block-craftforms-text-input:disabled,
+    textarea.wp-block-craftforms-textarea:disabled,
+    select.wp-block-craftforms-select:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background-color: #f3f4f6;
+    }
+}
+
+/* Read-only fields styling */
+.wp-block-craftforms-form {
+    input.wp-block-craftforms-text-input:read-only,
+    textarea.wp-block-craftforms-textarea:read-only {
+        background-color: #f9fafb;
+        cursor: default;
+    }
+}
+
+
+/* ========================================
+   Option Swatches (color / image modes)
+   ======================================== */
+
+/* Hide native input visually but keep it accessible */
+.wp-block-craftforms-checkbox-option.cf-is-swatch-color input[type="checkbox"],
+.wp-block-craftforms-checkbox-option.cf-is-swatch-image input[type="checkbox"],
+.wp-block-craftforms-radio-option.cf-is-swatch-color input[type="radio"],
+.wp-block-craftforms-radio-option.cf-is-swatch-image input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/* Swatch visual base */
+.cf-swatch-visual {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--cf-swatch-width, auto);
+    height: var(--cf-swatch-height, auto);
+    cursor: pointer;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+}
+
+/* Square shape (default) */
+.cf-swatch-shape-square .cf-swatch-visual {
+    border-radius: 4px;
+}
+
+/* Circle shape */
+.cf-swatch-shape-circle .cf-swatch-visual {
+    border-radius: 50%;
+}
+
+/* Image swatch: fill the visual area */
+.cf-is-swatch-image .cf-swatch-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Selected state: ring highlight */
+.wp-block-craftforms-checkbox-option.cf-is-swatch-color input[type="checkbox"]:checked ~ .cf-swatch-visual,
+.wp-block-craftforms-checkbox-option.cf-is-swatch-image input[type="checkbox"]:checked ~ .cf-swatch-visual,
+.wp-block-craftforms-checkbox-option.cf-is-swatch-text input[type="checkbox"]:checked ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-color input[type="radio"]:checked ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-image input[type="radio"]:checked ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-text input[type="radio"]:checked ~ .cf-swatch-visual{
+    /*border-color: currentColor;*/
+    box-shadow: 0 0 0 1px currentColor;
+}
+
+/* Focus ring: show on visual when sibling input is keyboard-focused */
+.wp-block-craftforms-checkbox-option.cf-is-swatch-color input[type="checkbox"]:focus-visible ~ .cf-swatch-visual,
+.wp-block-craftforms-checkbox-option.cf-is-swatch-image input[type="checkbox"]:focus-visible ~ .cf-swatch-visual,
+.wp-block-craftforms-checkbox-option.cf-is-swatch-text input[type="checkbox"]:focus-visible ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-color input[type="radio"]:focus-visible ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-image input[type="radio"]:focus-visible ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-text input[type="radio"]:focus-visible ~ .cf-swatch-visual {
+    outline: 2px solid var(--cf-focus-color, currentColor);
+    outline-offset: 2px;
+}
+
+/* Suppress the 0×0 focus ring on the hidden input itself */
+.wp-block-craftforms-checkbox-option.cf-is-swatch-color input[type="checkbox"]:focus,
+.wp-block-craftforms-checkbox-option.cf-is-swatch-image input[type="checkbox"]:focus,
+.wp-block-craftforms-checkbox-option.cf-is-swatch-text input[type="checkbox"]:focus,
+.wp-block-craftforms-radio-option.cf-is-swatch-color input[type="radio"]:focus,
+.wp-block-craftforms-radio-option.cf-is-swatch-image input[type="radio"]:focus,
+.wp-block-craftforms-radio-option.cf-is-swatch-text input[type="radio"]:focus {
+    outline: none;
+}
+
+/* Tooltip via Popover API */
+.cf-option-annotation {
+    font-size: 0.85em;
+    color: #888;
+    margin-left: 0.4em;
+    flex-shrink: 0;
+}
+
+/* "Show annotation inside swatch": the annotation is nested inside .cf-swatch-visual,
+   so it sits within the styled pill and inherits the pill's text color — including the
+   selected-state color flip — instead of the grey sibling treatment above. */
+.cf-is-swatch-text.cf-annotation-inside .cf-swatch-visual {
+    gap: 0.35em;
+}
+.cf-is-swatch-text.cf-annotation-inside .cf-swatch-visual .cf-option-annotation {
+    color: inherit;
+    margin-left: 0;
+    opacity: 0.85;
+}
+
+.cf-swatch-tooltip {
+    position: absolute;
+    inset: unset;
+    border: none;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    pointer-events: none;
+    margin: 0;
+    max-width: 200px;
+    white-space: normal;
+    text-align: center;
+    z-index: var(--cf-ui-z-index, 999);
+}
+
+/* Validation error ring on invalid swatch inputs */
+/*.wp-block-craftforms-checkbox-option.cf-is-swatch-color input[type="checkbox"]:is(:user-invalid, [data-cf-touched]:invalid) ~ .cf-swatch-visual,
+.wp-block-craftforms-checkbox-option.cf-is-swatch-image input[type="checkbox"]:is(:user-invalid, [data-cf-touched]:invalid) ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-color input[type="radio"]:is(:user-invalid, [data-cf-touched]:invalid) ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-image input[type="radio"]:is(:user-invalid, [data-cf-touched]:invalid) ~ .cf-swatch-visual {
+    border-color: var(--cf-color-invalid, #c16464);
+    box-shadow: 0 0 0 1px var(--cf-color-invalid, #c16464);
+}*/
+
+
+/* ========================================
+   Card Options (optionStyle: "card")
+   Data-driven product card: image + title + description + price.
+   Scoped to the field via .cf-field-card so it applies in the editor
+   iframe and on the frontend without any per-form custom CSS.
+   ======================================== */
+
+/* Layout (flex/grid) follows the Layout panel via WordPress' layout support.
+   Only provide a default gap (valid for both flex and grid); an explicit blockGap
+   set in the editor produces a higher-priority .wp-container-* rule that wins. */
+.cf-field-card .craftforms-options-group {
+    gap: var(--cf-card-gap, 12px);
+}
+
+.cf-field-card .wp-block-craftforms-radio-option,
+.cf-field-card .wp-block-craftforms-checkbox-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    /* Size the card to its image (no stretch): outer width = image width + the
+       card's own padding + border, so the inner content box equals the image
+       width exactly. Works in flex AND grid (justify-self stops grid-track stretch). */
+    flex: 0 0 auto;
+    width: calc(
+        var(--cf-card-img-width, 300px)
+        + (var(--cf-card-padding, 10px) + var(--cf-card-border-width, 2px)) * 2
+    );
+    max-width: 100%;
+    justify-self: start;
+    align-self: start;
+    gap: 6px;
+    margin: 0;
+    padding: var(--cf-card-padding, 10px);
+    border: var(--cf-card-border-width, 2px) solid var(--cf-card-border-color, #e4e4e7);
+    border-radius: var(--cf-card-radius, 12px);
+    background: var(--cf-card-bg, #fff);
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cf-field-card .wp-block-craftforms-radio-option:hover,
+.cf-field-card .wp-block-craftforms-checkbox-option:hover {
+    border-color: var(--cf-card-border-hover, #c7cbd1);
+}
+
+/* Native control: visually hidden but focusable (keyboard + screen reader). */
+.cf-field-card .wp-block-craftforms-radio-option > input,
+.cf-field-card .wp-block-craftforms-checkbox-option > input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    pointer-events: none;
+}
+
+/* Selected state — distinguished by border weight + checkmark, not color alone. */
+.cf-field-card .wp-block-craftforms-radio-option:has(> input:checked),
+.cf-field-card .wp-block-craftforms-checkbox-option:has(> input:checked) {
+    border-color: var(--cf-card-accent, #2563eb);
+    box-shadow: 0 0 0 1px var(--cf-card-accent, #2563eb);
+}
+
+.cf-field-card .wp-block-craftforms-radio-option:has(> input:checked)::after,
+.cf-field-card .wp-block-craftforms-checkbox-option:has(> input:checked)::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--cf-card-accent, #2563eb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* Visible focus ring (the native control itself is hidden). */
+.cf-field-card .wp-block-craftforms-radio-option:has(> input:focus-visible),
+.cf-field-card .wp-block-craftforms-checkbox-option:has(> input:focus-visible) {
+    outline: 2px solid var(--cf-card-accent, #2563eb);
+    outline-offset: 2px;
+}
+
+/* The figure carries the fixed image box; the <img> just fills it and is cropped
+   with object-fit:cover, so it never stretches the card. Width 100% = the card's
+   inner content box, which the rule above sized to --cf-card-img-width. */
+.cf-field-card .cf-card-img {
+    margin: 0;
+    width: 100%;
+    height: var(--cf-card-img-height, 110px);
+    border-radius: var(--cf-card-img-radius, 8px);
+    overflow: hidden;
+}
+
+.cf-field-card .cf-card-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Placeholder box for options with no image — keeps every card the same height. */
+.cf-field-card .cf-card-img.is-empty {
+    background: var(--cf-card-img-placeholder, #f1f1f1);
+}
+
+.cf-field-card .cf-card-title {
+    font-weight: 700;
+    font-size: max(0.95rem, 15.2px);
+    line-height: 1.2;
+}
+
+.cf-field-card .cf-card-desc {
+    font-size: max(0.8rem, 12.8px);
+    line-height: 1.3;
+    color: var(--cf-card-desc-color, var(--cf-form-text-muted, #6b7280));
+}
+
+.cf-field-card .cf-card-price {
+    margin: 0;
+    margin-left: 0;
+    font-size: max(0.8rem, 12.8px);
+    font-weight: 600;
+    color: var(--cf-card-accent, #2563eb);
+}
+
+
+/* ========================================
+   Default Mode Options
+   ======================================== */
+
+.wp-block-craftforms-checkbox-option:not(.cf-is-swatch-text):not(.cf-is-swatch-color):not(.cf-is-swatch-image),
+.wp-block-craftforms-radio-option:not(.cf-is-swatch-text):not(.cf-is-swatch-color):not(.cf-is-swatch-image) {
+    font-size: var(--cf-option-font-size, inherit);
+}
+
+/* ========================================
+   Text Swatches
+   ======================================== */
+
+/* Hide native input visually but keep it accessible */
+.wp-block-craftforms-checkbox-option.cf-is-swatch-text input[type="checkbox"],
+.wp-block-craftforms-radio-option.cf-is-swatch-text input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.cf-is-swatch-text .cf-swatch-visual {
+    font-size:        var(--cf-ts-font-size,    inherit);
+    font-weight:      var(--cf-ts-font-weight,  inherit);
+    line-height:      var(--cf-ts-line-height,  inherit);
+    color:            var(--cf-ts-color,        inherit);
+    background-color: var(--cf-ts-bg,           transparent);
+    border-style:     var(--cf-ts-border-style, solid);
+    border-width:     var(--cf-ts-border-width, 1px);
+    border-color:     var(--cf-ts-border-color, currentColor);
+    border-radius:    var(--cf-ts-border-radius, 4px);
+    padding:          var(--cf-ts-padding,      8px 16px);
+    min-width:        var(--cf-swatch-width,    auto);
+    min-height:       var(--cf-swatch-height,   auto);
+    width:            auto;
+    height:           auto;
+    white-space:      nowrap;
+    overflow:         visible;
+}
+
+.cf-is-swatch-text.cf-swatch-shape-circle .cf-swatch-visual {
+    border-radius: var(--cf-ts-border-radius, 9999px);
+}
+
+/* Selected state */
+.wp-block-craftforms-checkbox-option.cf-is-swatch-text input[type="checkbox"]:checked ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-text input[type="radio"]:checked ~ .cf-swatch-visual {
+    color:            var(--cf-ts-color-checked, #fff);
+    background-color: var(--cf-ts-bg-checked,    var(--cf-ts-color, #000));
+    border-color:     var(--cf-ts-border-color,  var(--cf-ts-color, currentColor));
+}
+
+/* Focus ring */
+.wp-block-craftforms-checkbox-option.cf-is-swatch-text input[type="checkbox"]:focus-visible ~ .cf-swatch-visual,
+.wp-block-craftforms-radio-option.cf-is-swatch-text input[type="radio"]:focus-visible ~ .cf-swatch-visual {
+    outline:        2px solid var(--cf-focus-color, currentColor);
+    outline-offset: 2px;
+}
+
+/* Suppress the 0×0 focus ring on the hidden input itself */
+.wp-block-craftforms-checkbox-option.cf-is-swatch-text input[type="checkbox"]:focus,
+.wp-block-craftforms-radio-option.cf-is-swatch-text input[type="radio"]:focus {
+    outline: none;
+}
+
+/* Text-swatch chips get consistent wrapping + spacing, but their flow direction
+   MUST still follow the Layout panel (.is-vertical / .is-horizontal handled by the
+   base rules above). Do NOT hard-force `flex-direction: row` here — that selector
+   used to also name `.is-vertical` and silently overrode a user's vertical choice,
+   which is why text-swatch groups kept reverting to horizontal. Only set the
+   chip-specific wrap + default gap; orientation is owned by the base rules.
+   Applies in editor and front end since this stylesheet is enqueued for both. */
+.craftforms-options-group.is-layout-flex:has(.cf-is-swatch-text) {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ========================================
+   Repeater Group Layout
+   ======================================== */
+
+.craftforms-repeater-wrapper {
+    display: block;
+    width: 100%;
+}
+
+/* Inline SVG icons inside repeater add/remove buttons */
+.cf-repeater-add svg.cf-repeater-icon,
+.cf-repeater-remove svg.cf-repeater-icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+.wp-block-craftforms-repeater-group {
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.wp-block-craftforms-repeater-group.is-horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+/* Each repeated item: remove button stacks below the group fields */
+.cf-repeater-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-field-gap, max(0.5rem, 8px));
+}
+
+/* A line between items, so it's clear which fields (and which Remove) belong together */
+.cf-repeater-items > .cf-repeater-item + .cf-repeater-item {
+    border-top: 1px solid var(--cf-repeater-divider, color-mix(in srgb, currentColor 14%, transparent));
+    padding-top: var(--cf-repeater-item-gap, 1rem);
+    margin-top: var(--cf-repeater-item-gap, 1rem);
+}
+
+/* Item title ("Player 3") with that item's Remove button beside it */
+.cf-repeater-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.cf-repeater-item-title {
+    font-weight: 600;
+}
+
+.cf-repeater-item-head .cf-repeater-remove {
+    align-self: center;
+    margin-inline-start: auto;
+}
+
+/* At the minimum count Remove is hidden; skins set display on the button itself */
+.cf-repeater-item .cf-repeater-remove[hidden] {
+    display: none;
+}
+
+/* Any block dropped inside a repeater group fills the full width */
+.wp-block-craftforms-repeater-group > * {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Shared layout reset for add/remove buttons */
+.cf-repeater-add,
+.cf-repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* Z-index scale — controls layering of errors vs UI overlays (datepicker, tooltips, etc.) */
+:root {
+    --cf-error-z-index: 99;
+    --cf-ui-z-index: 999;
+}
+
+/* Popover-mode error — positioned fixed by JS, shown via the Popover API (top layer), hidden by
+   default, z-index below UI overlays. Once shown via showPopover(), the top layer makes the
+   viewport (not any ancestor with `transform`/`filter`/`contain`, e.g. an Elementor widget
+   wrapper) the containing block for `position: fixed`, so the viewport-relative coordinates set
+   in _positionPopoverError() stay correct and track scroll with no extra math. */
+.wp-block-craftforms-form-error[data-cf-error-popover] {
+    display: none;
+    position: fixed;
+    z-index: var(--cf-error-z-index, 99);
+    width: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.35em 0.6em;
+    border: 1px solid color-mix(in srgb, var(--cf-color-invalid, #c16464) 30%, transparent);
+    border-radius: 0.25rem;
+    background: #fff;
+    color: var(--cf-color-error-text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 0 1px color-mix(in srgb, var(--cf-color-invalid, #c16464) 15%, transparent);
+    overflow: visible;
+}
+
+/* ========================================
+   Payment gateway chooser (radio cards)
+   Structural layout lives here; skins provide
+   the accent/radius/background via --cf-gw-* tokens.
+   ======================================== */
+
+craftforms-form .cf-gateway-chooser {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* Hide the chooser while there is nothing to charge.
+   Each gateway pane already hides itself at a zero amount; without this the
+   picker sat above two invisible panes and selecting one did nothing visible.
+   data-cf-payable is written by reflectPayable() in payments/prepayment-checks.
+   Absent attribute = no gateway has reported yet, so stay hidden until one does. */
+craftforms-form [data-has="payment"]:not([data-cf-payable="true"]) .cf-gateway-chooser {
+    display: none;
+}
+
+/* "Fill in the required fields" hint — shown only while there is a price but the
+   form is still invalid; the form sets data-cf-needs-input in _syncPaymentPrice(). */
+craftforms-form .cf-payment-hint {
+    display: none;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px dashed currentColor;
+    border-radius: 8px;
+    font-size: 0.9em;
+    opacity: 0.7;
+}
+
+craftforms-form [data-has="payment"][data-cf-needs-input="true"] .cf-payment-hint {
+    display: block;
+}
+
+craftforms-form .cf-gateway-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    flex: 1 1 160px;
+    min-height: 62px;
+    padding: 14px 16px;
+    border: 2px solid var(--cf-gw-border, #d5d8dd);
+    border-radius: var(--cf-gw-radius, 8px);
+    background: var(--cf-gw-bg, #fff);
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+craftforms-form .cf-gateway-card:hover {
+    border-color: var(--cf-gw-accent, #635bff);
+}
+
+craftforms-form .cf-gateway-card__radio {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+craftforms-form .cf-gateway-card__logo {
+    display: block;
+    height: 22px;
+}
+
+craftforms-form .cf-gateway-card__logo .cf-gw-logo {
+    height: 22px;
+    width: auto;
+}
+
+craftforms-form .cf-gateway-card__label {
+    font-size: 13px;
+    line-height: 1.2;
+    color: var(--cf-gw-label, #50575e);
+}
+
+craftforms-form .cf-gateway-card__check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--cf-gw-border, #d5d8dd);
+    background: transparent;
+    transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+/* Selected card */
+craftforms-form .cf-gateway-card:has(.cf-gateway-card__radio:checked) {
+    border-color: var(--cf-gw-accent, #635bff);
+    box-shadow: 0 0 0 1px var(--cf-gw-accent, #635bff);
+    background: var(--cf-gw-bg-active, #fbfbff);
+}
+
+craftforms-form .cf-gateway-card:has(.cf-gateway-card__radio:checked) .cf-gateway-card__check {
+    border-color: var(--cf-gw-accent, #635bff);
+    background: var(--cf-gw-accent, #635bff);
+    box-shadow: inset 0 0 0 3px var(--cf-gw-bg, #fff);
+}
+
+/* Keyboard focus ring */
+craftforms-form .cf-gateway-card__radio:focus-visible + .cf-gateway-card__logo {
+    outline: 2px solid var(--cf-gw-accent, #635bff);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Panes: only the active gateway's embedded component is shown */
+craftforms-form .cf-gateway-pane {
+    display: none;
+}
+
+craftforms-form [data-has="payment"][data-active-gateway="stripe"] .cf-gateway-pane[data-gateway="stripe"],
+craftforms-form [data-has="payment"][data-active-gateway="paypal"] .cf-gateway-pane[data-gateway="paypal"],
+craftforms-form [data-has="payment"][data-active-gateway="square"] .cf-gateway-pane[data-gateway="square"] {
+    display: block;
+}
+
+/* Embedded component error text + spacing */
+craftforms-form .cf-stripe-error,
+craftforms-form .cf-paypal-error,
+craftforms-form .cf-square-error {
+    display: none;
+    margin-top: 8px;
+    color: var(--cf-color-invalid, #c44d4d);
+    font-size: 0.85em;
+}
+
+craftforms-form .cf-paypal-buttons {
+    margin-top: 8px;
+}
+
+/* Square's card iframe sets its own height; give it room to render. */
+craftforms-form .cf-square-card {
+    min-height: 90px;
+}
+
+/* Sold-out state: renders instead of the checkout/payment UI when linked stock is 0 */
+craftforms-form [data-has="payment"][data-sold-out="true"] {
+    padding: 12px 16px;
+    border: 1px solid var(--cf-color-invalid, #c44d4d);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--cf-color-invalid, #c44d4d) 8%, transparent);
+}
+
+craftforms-form .cf-payment-sold-out {
+    margin: 0;
+    color: var(--cf-color-invalid, #c44d4d);
+    font-weight: 500;
+}
+
+/* Builderius fix */
+.builderiusContent craftforms-form label:has(+ [required])::after {
+    content: unset;
+}
+/* Reason shown while a "Block submission" condition matches. Sits next to the disabled
+   submit button — a disabled button alone explains nothing, so the text carries the why. */
+craftforms-form .craftforms-submit-block-notice {
+    margin: 0 0 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--cf-color-invalid, #c44d4d);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--cf-color-invalid, #c44d4d) 8%, transparent);
+    color: var(--cf-color-invalid, #c44d4d);
+    font-size: 0.9em;
+}
+
+/* ========================================
+   Choice Filter & Search (radio / checkboxes)
+   Toolbar above the options; works with every option style because the
+   runtime only toggles .cf-choice-filtered-out on the option <label>.
+   Controls use the skin's input tokens but not the field-input classes,
+   so they never pick up valid/invalid styling.
+   ======================================== */
+
+.cf-choice-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cf-choice-filter-gap, 0.5rem);
+    align-self: stretch;
+}
+
+.cf-choice-filter__facet,
+.cf-choice-filter__search {
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--cf-input-padding, max(0.5rem, 8px));
+    border: 1px solid var(--cf-input-border-color, #c0c4c9);
+    border-radius: var(--cf-input-border-radius, 4px);
+    background-color: var(--cf-choice-filter-bg, #fff);
+    color: inherit;
+    font: inherit;
+    font-size: var(--cf-input-font-size, max(1rem, 16px));
+    line-height: 1.3;
+}
+
+.cf-choice-filter__facet {
+    flex: 0 1 auto;
+    min-width: 8rem;
+    max-width: 100%;
+}
+
+.cf-choice-filter__search {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.cf-choice-filter__facet:focus-visible,
+.cf-choice-filter__search:focus-visible {
+    outline: 2px solid var(--cf-focus-color, #1a1a1a);
+    outline-offset: 1px;
+}
+
+/* !important: option labels are display:flex/inline-flex per style and skin. */
+.cf-has-choice-filter .cf-choice-filtered-out {
+    display: none !important;
+}
+
+/* Optional scroll box ("Max list height"). Padding keeps focus rings and the
+   card checkmark from being clipped by overflow. */
+.cf-has-choice-scroll > .craftforms-options-group {
+    max-height: var(--cf-choice-max-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px;
+    align-content: flex-start;
+}
+
+/* A vertical group keeps the flex layout's wrap, so with a max height its options
+   would flow into extra columns instead of scrolling. One column, then scroll. */
+.cf-has-choice-scroll > .craftforms-options-group.is-vertical {
+    flex-wrap: nowrap;
+}
+.cf-has-choice-scroll > .craftforms-options-group.is-vertical > * {
+    flex-shrink: 0;
+}
+
+.cf-choice-filter__empty {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--cf-choice-filter-empty-color, #757575);
+}
+
+.cf-choice-filter__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Add to Cart row (Add to Cart block / WC starters): a quantity input as wide as a
+   few digits, and a button whose label stays on one line. The group's flex wrap
+   moves the button under the quantity when the row runs out of room; below 600px
+   the button is full width (submit-button-style.css). */
+/* Fields are full width by default, which would push the button onto its own row. */
+.cf-add-to-cart > .wp-block-craftforms-text-input-field {
+    width: auto;
+}
+.cf-add-to-cart .wp-block-craftforms-text-input[type="number"] {
+    max-width: 6.5em;
+}
+.cf-add-to-cart .wp-block-craftforms-submit-button {
+    white-space: nowrap;
+    min-width: min(14em, 100%);
+}
+
+/* Help popup: "?" next to a field label opens a popover (label-block.php). The
+   buttons are reset with all:unset because themes style bare <button>s (fills,
+   padding, uppercase) and this one has to stay a small inline mark. */
+.cf-label-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.4em;
+}
+
+.cf-help-toggle,
+.cf-help-close {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.cf-help-toggle {
+    width: 1.35em;
+    height: 1.35em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+.cf-help-toggle:hover,
+.cf-help-toggle:focus-visible {
+    opacity: 1;
+}
+
+.cf-help-toggle:focus-visible,
+.cf-help-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.cf-help-popover {
+    box-sizing: border-box;
+    max-width: min(22rem, calc(100vw - 32px));
+    max-height: min(70vh, 32rem);
+    overflow: auto;
+    margin: auto;
+    padding: 14px 40px 14px 16px;
+    border: 1px solid var(--cf-help-border, rgb(0 0 0 / 0.12));
+    border-radius: 8px;
+    background: var(--cf-help-bg, #fff);
+    color: var(--cf-help-color, #1e1e1e);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+    font-size: max(0.9375rem, 15px);
+    font-weight: normal;
+    line-height: 1.5;
+    text-align: start;
+    text-transform: none;
+}
+
+.cf-help-popover::backdrop {
+    background: rgb(0 0 0 / 0.2);
+}
+
+.cf-help-popover > :first-child { margin-top: 0; }
+.cf-help-popover > :last-child { margin-bottom: 0; }
+
+.cf-help-popover img {
+    max-width: 100%;
+    height: auto;
+}
+
+.cf-help-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 20px;
+    opacity: 0.6;
+}
+
+.cf-help-close:hover {
+    opacity: 1;
+}
+
+/* With anchor positioning the popover drops below its "?" (flipping when it runs
+   out of room) and needs no dimmed backdrop; elsewhere it stays centred. */
+@supports (position-area: bottom) {
+    .cf-help-popover {
+        position: fixed;
+        inset: auto;
+        margin: 6px 0;
+        position-area: bottom span-right;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+
+    .cf-help-popover::backdrop {
+        background: transparent;
+    }
+}
+
+/* ========================================
+   Multi-step forms (craftforms/steps)
+   ======================================== */
+
+/* Same spacing as the form's own flow layout, so wrapping fields in steps
+   doesn't change how they sit. */
+.cf-step,
+.cf-step__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-form-gap, var(--cf-skin-form-gap, max(2rem, 32px)));
+    min-width: 0;
+}
+
+.cf-step__body > * {
+    margin-block-start: 0;
+    margin-block-end: 0;
+}
+
+.cf-step:focus {
+    outline: none;
+}
+
+.cf-step__title {
+    font-size: 1.25em;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.cf-step__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cf-step__next {
+    margin-inline-start: auto;
+}
+
+/* Buttons are full width on small screens; in a step's row they share the line. */
+@media (max-width: 600px) {
+    .cf-step__nav > .wp-block-craftforms-submit-button {
+        flex: 1 1 0;
+        width: auto;
+    }
+
+    .cf-step__nav > .cf-step__hint {
+        flex-basis: 100%;
+        order: 2;
+    }
+}
+
+/* Opacity only: a transform here would become the containing block of
+   position:fixed popovers inside the step. */
+@media (prefers-reduced-motion: no-preference) {
+    .cf-step.is-active {
+        animation: cf-step-in 0.2s ease-out;
+    }
+}
+
+@keyframes cf-step-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cf-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ----------------------------------------
+   Step Progress (craftforms/step-progress)
+   Accent follows the skin (--cf-card-accent); override with
+   --cf-progress-accent on the block or form.
+   ---------------------------------------- */
+.cf-progress {
+    --cf-progress-accent: var(--cf-card-accent, #2563eb);
+    --cf-progress-track: color-mix(in srgb, currentColor 18%, transparent);
+    --cf-progress-dot: 1.75rem;
+    display: block;
+    min-width: 0;
+}
+
+.cf-progress__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cf-progress__item {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.cf-progress__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4em;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1.3;
+    cursor: default;
+}
+
+button.cf-progress__step {
+    cursor: pointer;
+}
+
+button.cf-progress__step:hover .cf-progress__label {
+    text-decoration: underline;
+}
+
+button.cf-progress__step:focus-visible {
+    outline: 2px solid var(--cf-progress-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.cf-progress__label {
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+}
+
+.cf-progress__item.is-current .cf-progress__label {
+    font-weight: 600;
+}
+
+.cf-progress__item.is-upcoming .cf-progress__label {
+    opacity: 0.65;
+}
+
+/* Numbered steps: dots joined by a line that fills as the visitor advances.
+   The line stops short of the dots, so they don't need an opaque background. */
+.cf-progress__dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--cf-progress-dot);
+    height: var(--cf-progress-dot);
+    border: 2px solid var(--cf-progress-track);
+    border-radius: 50%;
+    font-size: max(0.8rem, 12.8px);
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.cf-progress__item.is-current .cf-progress__dot {
+    border-color: var(--cf-progress-accent);
+    color: var(--cf-progress-accent);
+}
+
+.cf-progress__item.is-done .cf-progress__dot {
+    border-color: var(--cf-progress-accent);
+    background-color: var(--cf-progress-accent);
+    color: #fff;
+}
+
+.cf-progress.is-style-steps .cf-progress__item + .cf-progress__item::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--cf-progress-dot) / 2 - 1px);
+    left: calc(-50% + var(--cf-progress-dot) / 2 + 6px);
+    right: calc(50% + var(--cf-progress-dot) / 2 + 6px);
+    height: 2px;
+    border-radius: 1px;
+    background: var(--cf-progress-track);
+}
+
+.cf-progress.is-style-steps .cf-progress__item.is-done::before,
+.cf-progress.is-style-steps .cf-progress__item.is-current::before {
+    background: var(--cf-progress-accent);
+}
+
+/* Narrow screens: only the current step keeps its label. */
+@media (max-width: 480px) {
+    .cf-progress.is-style-steps .cf-progress__item:not(.is-current) .cf-progress__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+}
+
+/* Labels: a tab-like row, underlined under the current step. */
+.cf-progress.is-style-labels .cf-progress__list {
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+}
+
+.cf-progress.is-style-labels .cf-progress__item {
+    flex: 0 1 auto;
+}
+
+.cf-progress.is-style-labels .cf-progress__step {
+    padding-bottom: 0.35em;
+    border-bottom: 2px solid transparent;
+}
+
+.cf-progress.is-style-labels .cf-progress__item.is-current .cf-progress__step {
+    border-bottom-color: var(--cf-progress-accent);
+}
+
+.cf-progress.is-style-labels .cf-progress__label {
+    font-size: 0.9em;
+}
+
+/* Bar */
+.cf-progress__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.4em;
+    font-size: 0.9em;
+}
+
+.cf-progress__meta .cf-progress__label {
+    font-size: inherit;
+    font-weight: 600;
+}
+
+.cf-progress__bar {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--cf-progress-track);
+    overflow: hidden;
+}
+
+.cf-progress__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--cf-progress-accent);
+    transition: width 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cf-progress__fill,
+    .cf-progress__dot {
+        transition: none;
+    }
+}
+
+/* Text only */
+.cf-progress__count {
+    margin: 0;
+}
+
+.cf-progress.is-style-text .cf-progress__count {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* ----------------------------------------
+   Conversational layout (Steps → Layout: Conversational, PRO)
+   One step per screen, centred, large question, Enter to continue.
+   --cf-conv-min-height: screen height of a step (the full-screen link
+   page sets it to the viewport); --cf-conv-max-width: question column.
+   ---------------------------------------- */
+.cf-steps--conversational {
+    --cf-conv-min-height: 60vh;
+    --cf-conv-max-width: 720px;
+    --cf-option-font-size: max(1.125rem, 18px);
+    position: relative;
+}
+
+.cf-steps--conversational > .cf-step {
+    box-sizing: border-box;
+    justify-content: center;
+    width: 100%;
+    max-width: var(--cf-conv-max-width);
+    min-height: var(--cf-conv-min-height);
+    margin-inline: auto;
+    padding-block: 2rem;
+    gap: 1.5rem;
+}
+
+.cf-steps--conversational .cf-step__title {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    line-height: 1.2;
+}
+
+.cf-steps--conversational .cf-step__body {
+    gap: 1.5rem;
+}
+
+.cf-steps--conversational .wp-block-craftforms-label {
+    font-size: 1.25em;
+    font-weight: 600;
+}
+
+.cf-steps--conversational .cf-step__nav {
+    justify-content: flex-start;
+}
+
+.cf-steps--conversational .cf-step__next {
+    order: -1;
+    margin-inline-start: 0;
+}
+
+.cf-steps--conversational .cf-step__back {
+    order: 1;
+    margin-inline-start: auto;
+}
+
+.cf-step__hint {
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.cf-step__hint kbd {
+    font: inherit;
+    font-weight: 600;
+}
+
+/* Keyboard shortcuts on choices: A, B, C… */
+.cf-choice-key {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5em;
+    height: 1.5em;
+    margin-inline-end: 0.5em;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1;
+    opacity: 0.7;
+}
+
+/* With a letter, the letter is the control: the radio/checkbox stays for the
+   keyboard and screen readers, but isn't drawn. Swatch options keep their swatch. */
+.cf-steps--conversational label:has(> .cf-choice-key):not(.cf-is-swatch-color):not(.cf-is-swatch-image) {
+    position: relative;
+    align-items: center;
+    cursor: pointer;
+}
+
+.cf-steps--conversational label:has(> .cf-choice-key):not(.cf-is-swatch-color):not(.cf-is-swatch-image) > input:is([type="radio"], [type="checkbox"]) {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Chosen: a thick accent border and a tint of it; the letter keeps the text
+   colour, so it reads on light and dark forms alike. */
+.cf-steps--conversational label:has(> input:checked) > .cf-choice-key {
+    border: 2px solid var(--cf-card-accent, #2563eb);
+    background: color-mix(in srgb, var(--cf-card-accent, #2563eb) 22%, transparent);
+    opacity: 1;
+}
+
+.cf-steps--conversational label:has(> input:focus-visible) > .cf-choice-key {
+    outline: 2px solid var(--cf-card-accent, #2563eb);
+    outline-offset: 2px;
+    opacity: 1;
+}
+
+/* Built-in progress bar when the form has no Step Progress block. */
+.cf-conv-progress {
+    position: sticky;
+    bottom: 0;
+    max-width: var(--cf-conv-max-width);
+    margin-inline: auto;
+    padding-block: 0.75rem;
+}
+
+.cf-conv-progress .cf-progress__bar {
+    height: 0.3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cf-steps--conversational > .cf-step.is-active {
+        animation: cf-conv-in 0.35s ease-out;
+    }
+}
+
+/* The transform only runs during the entrance, so it doesn't stay around as a
+   containing block for position:fixed popovers inside the step. */
+@keyframes cf-conv-in {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Last step: no OK button, so no "press Enter" next to nothing. */
+.cf-step__next[hidden] + .cf-step__hint {
+    display: none;
+}
+
+/* The submit button on a step looks like the step's Next/OK buttons
+   (also when it has no block style), sized to its text. */
+.cf-step__body > .wp-block-craftforms-submit-button {
+    align-self: flex-start;
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .cf-steps .wp-block-craftforms-submit-button:not(.is-style-outline) {
+    /* The button tokens, as the submit button's own stylesheet reads them (FORM_STYLES.md). */
+    background-color: var(--cf-form-button-bg, var(--cf-form-accent, #007cba));
+    border: 2px solid var(--cf-form-button-bg, var(--cf-form-accent, #007cba));
+    color: var(--cf-form-button-text, var(--cf-form-on-accent, #fff));
+}
+
+/* ----------------------------------------
+   Confirmation (craftforms/confirmation): the message shown in place of
+   the form after it's sent. Filled in from the submit response.
+   ---------------------------------------- */
+.cf-confirmation {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cf-confirmation:focus {
+    outline: none;
+}
+
+.cf-confirmation > * {
+    margin-block: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cf-confirmation:not([hidden]) {
+        animation: cf-step-in 0.3s ease-out;
+    }
+}
+
+/* Conversational forms: the message sits where the questions were. */
+.cf-steps--conversational ~ .cf-confirmation,
+:where(.cf-share) .cf-confirmation {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--cf-conv-max-width, 720px);
+    margin-inline: auto;
+}
+
+/* Back from a hosted payment: the confirmation is rendered on the server, so
+   hide the fields before the script takes over (no flash of the form). */
+craftforms-form[data-cf-confirmed] form > :not([data-cf-confirmation]) {
+    display: none;
+}
+
+.cf-confirmation__pending {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Item picker: the form is re-rendered for the chosen catalog item. */
+craftforms-form.cf-item-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+craftforms-form.cf-item-loading > form {
+    opacity: 0.55;
+    transition: opacity 0.15s ease;
+}
+
+/* Item picker: the next item's form, rendering out of sight until its texts are filled in. */
+craftforms-form.cf-item-incoming {
+    position: fixed;
+    top: 0;
+    left: -10000px;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Cloudflare Turnstile's widget, above the submit button: its height kept while it loads. */
+craftforms-form .cf-turnstile {
+    min-height: 65px;
+}
+
+/* Item picker: an item that isn't free for the chosen dates. */
+craftforms-form .cf-option-unavailable {
+    position: relative;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+craftforms-form .cf-option-unavailable[data-cf-unavailable]::after {
+    content: attr(data-cf-unavailable);
+    display: block;
+    margin-top: 0.25em;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+/* A Log In form seen by someone already signed in (form-block.php). */
+.cf-signed-in {
+    margin: 0 0 1em;
+    padding: 0.6em 0.9em;
+    border-left: 3px solid currentColor;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+/* ========================================
+   Public form tokens (FORM_STYLES.md, phase 1)
+   ========================================
+   Every --cf-form-* token is optional and read with today's value as its fallback, so a
+   form looks exactly as before until a site sets one, on :root, on a wrapper or on the
+   form. The skins only ever read them (a skin declaring one would hide the site's value).
+   These rules cover what no skin set before; :where() keeps them at zero specificity, so
+   a theme's or builder's own input and label rules still win. Unstyled leaves fields to
+   the theme, so the field colours skip it; Modern sets its own. Unset, the inherited
+   properties (font, label size / weight / colour) fall back to inheriting, as before,
+   and the field colours to the browser's own (Field / FieldText). */
+:where(.wp-block-craftforms-form) {
+    font-family: var(--cf-form-font-family);
+}
+
+:where(.wp-block-craftforms-form) :where(.wp-block-craftforms-label) {
+    font-size: var(--cf-form-label-size);
+    font-weight: var(--cf-form-label-weight);
+    color: var(--cf-form-label-color);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-modern, .is-style-inherit)) :where(.wp-block-craftforms-text-input, .wp-block-craftforms-textarea, .wp-block-craftforms-select, .craftforms-datepicker-input, .cf-cp-input) {
+    background-color: var(--cf-form-field-bg, Field);
+    color: var(--cf-form-text, FieldText);
+}
+
+/* The submit button and label colour follow their tokens only where a site sets them:
+   craftforms-form.js lists those on the form (data-cf-tokens), so an unset token leaves
+   the theme's button and label as they were. Same weight as the rules Settings → Form
+   styles prints for its own values (Form_Styles::button_css), which show before the script runs. */
+:where(.wp-block-craftforms-form:not(.is-style-inherit)[data-cf-tokens~="button-bg"]) .wp-block-craftforms-submit-button:not(.is-style-outline) {
+    background-color: var(--cf-form-button-bg);
+    border-color: var(--cf-form-button-bg);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)[data-cf-tokens~="button-bg-hover"]) .wp-block-craftforms-submit-button:not(.is-style-outline):hover:not(:disabled) {
+    background-color: var(--cf-form-button-bg-hover);
+    border-color: var(--cf-form-button-bg-hover);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)[data-cf-tokens~="button-text"]) .wp-block-craftforms-submit-button:not(.is-style-outline) {
+    color: var(--cf-form-button-text);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)[data-cf-tokens~="button-radius"]) .wp-block-craftforms-submit-button:not(.is-style-outline) {
+    border-radius: var(--cf-form-button-radius);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)[data-cf-tokens~="button-padding"]) .wp-block-craftforms-submit-button:not(.is-style-outline) {
+    padding: var(--cf-form-button-padding);
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)[data-cf-tokens~="button-font-weight"]) .wp-block-craftforms-submit-button:not(.is-style-outline) {
+    font-weight: var(--cf-form-button-font-weight);
+}
+
+/* One class beats a theme's bare `label { color }` (Bricks: light grey). Unstyled too. */
+:where(.wp-block-craftforms-form[data-cf-tokens~="label-color"]) .wp-block-craftforms-label {
+    color: var(--cf-form-label-color);
+}
+
+/* Options are answers, not field labels: a theme's `label { color }` (Bricks paints every
+   label light grey) shouldn't fade them. One class beats the bare element rule; a theme's
+   own option rules and Unstyled still decide. */
+.wp-block-craftforms-form:not(.is-style-inherit) :where(.wp-block-craftforms-radio-option, .wp-block-craftforms-checkbox-option) {
+    color: inherit;
+}
+
+/* Page builders: the form element fills its column. A Bricks container lines its children up
+   at the start (align-items: flex-start), so the element shrank to its content and column
+   layouts (name | email) fell to one column. Zero specificity: a width set in the builder wins. */
+:where(.brxe-craftforms-form) {
+    width: 100%;
+}

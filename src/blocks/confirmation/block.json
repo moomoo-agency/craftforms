@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/confirmation",
+  "title": "Confirmation",
+  "description": "The message shown in place of the form after it's sent. Use headings, text and images, dynamic tags like {{field.name}} and {{#if …}} sections.",
+  "category": "craftforms",
+  "keywords": ["thank you", "success", "message"],
+  "parent": ["craftforms/form"],
+  "attributes": {
+    "againButton": {
+      "type": "boolean",
+      "default": true
+    },
+    "againLabel": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "multiple": false,
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

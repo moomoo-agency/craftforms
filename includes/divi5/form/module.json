@@ -1,0 +1,252 @@
+{
+  "name": "craftforms/divi-form",
+  "d4Shortcode": "craftforms_form",
+  "title": "CraftForms Form",
+  "titles": "CraftForms Forms",
+  "moduleIcon": "craftforms/module-form",
+  "moduleClassName": "craftforms_divi_form",
+  "moduleOrderClassName": "craftforms_divi_form",
+  "category": "module",
+  "childrenName": [],
+  "customCssFields": {
+    "form": {
+      "subName": "form",
+      "label": "Form",
+      "selectorSuffix": " .wp-block-craftforms-form"
+    },
+    "label": {
+      "subName": "label",
+      "label": "Labels",
+      "selectorSuffix": " .wp-block-craftforms-label"
+    },
+    "button": {
+      "subName": "button",
+      "label": "Submit button",
+      "selectorSuffix": " .wp-block-craftforms-submit-button"
+    }
+  },
+  "settings": {
+    "content": "auto",
+    "design": "auto",
+    "advanced": "auto",
+    "groups": {
+      "contentForm": {
+        "panel": "content",
+        "priority": 5,
+        "groupName": "contentForm",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Form"
+          }
+        }
+      },
+      "designLook": {
+        "panel": "design",
+        "priority": 5,
+        "groupName": "designLook",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Form style",
+            "clipboardCategory": "style"
+          }
+        }
+      },
+      "designColors": {
+        "panel": "design",
+        "priority": 6,
+        "groupName": "designColors",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Colours",
+            "clipboardCategory": "style"
+          }
+        }
+      },
+      "designType": {
+        "panel": "design",
+        "priority": 7,
+        "groupName": "designType",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Typography",
+            "clipboardCategory": "style"
+          }
+        }
+      },
+      "designSpacing": {
+        "panel": "design",
+        "priority": 8,
+        "groupName": "designSpacing",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Spacing",
+            "clipboardCategory": "style"
+          }
+        }
+      },
+      "designFields": {
+        "panel": "design",
+        "priority": 9,
+        "groupName": "designFields",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Fields",
+            "clipboardCategory": "style"
+          }
+        }
+      },
+      "designButton": {
+        "panel": "design",
+        "priority": 10,
+        "groupName": "designButton",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Submit button",
+            "clipboardCategory": "style"
+          }
+        }
+      }
+    }
+  },
+  "attributes": {
+    "module": {
+      "type": "object",
+      "selector": "{{selector}}",
+      "settings": {
+        "meta": {
+          "adminLabel": {}
+        },
+        "advanced": {
+          "html": {},
+          "htmlAttributes": {}
+        },
+        "decoration": {
+          "animation": {},
+          "attributes": {},
+          "background": {},
+          "border": {},
+          "boxShadow": {},
+          "conditions": {},
+          "disabledOn": {},
+          "filters": {},
+          "interactions": {},
+          "order": {},
+          "overflow": {},
+          "position": {},
+          "scroll": {},
+          "sizing": {},
+          "spacing": {},
+          "sticky": {},
+          "transform": {},
+          "transition": {},
+          "zIndex": {}
+        }
+      }
+    },
+    "craftforms": {
+      "type": "object",
+      "selector": "{{selector}}",
+      "settings": {
+        "advanced": {}
+      }
+    },
+    "formText": {
+      "type": "object",
+      "selector": "{{selector}} .wp-block-craftforms-form",
+      "settings": {
+        "decoration": {
+          "font": {
+            "priority": 60,
+            "component": {
+              "props": {
+                "groupLabel": "Form Text",
+                "fields": {
+                  "headingLevel": {
+                    "render": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "labelText": {
+      "type": "object",
+      "selector": "{{selector}} .wp-block-craftforms-label",
+      "settings": {
+        "decoration": {
+          "font": {
+            "priority": 61,
+            "component": {
+              "props": {
+                "groupLabel": "Label Text",
+                "fields": {
+                  "headingLevel": {
+                    "render": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fieldText": {
+      "type": "object",
+      "selector": "{{selector}} :is(.wp-block-craftforms-text-input, .wp-block-craftforms-textarea, .wp-block-craftforms-select)",
+      "settings": {
+        "decoration": {
+          "font": {
+            "priority": 62,
+            "component": {
+              "props": {
+                "groupLabel": "Field Text",
+                "fields": {
+                  "headingLevel": {
+                    "render": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "buttonText": {
+      "type": "object",
+      "selector": "{{selector}} .wp-block-craftforms-submit-button",
+      "settings": {
+        "decoration": {
+          "font": {
+            "priority": 63,
+            "component": {
+              "props": {
+                "groupLabel": "Button Text",
+                "fields": {
+                  "headingLevel": {
+                    "render": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

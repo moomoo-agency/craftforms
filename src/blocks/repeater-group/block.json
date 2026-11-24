@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/repeater-group",
+  "title": "Repeater Group",
+  "description": "Template area for repeatable field blocks — blocks added here will be cloned on the frontend.",
+  "category": "craftforms",
+  "parent": ["craftforms/repeater-field"],
+  "usesContext": [
+    "craftforms/removeButtonText",
+    "craftforms/removeButtonIcon",
+    "craftforms/removeButtonSvg",
+    "craftforms/removeButtonColor",
+    "craftforms/removeButtonBackground",
+    "craftforms/removeButtonBorderColor",
+    "craftforms/removeButtonBorderStyle",
+    "craftforms/removeButtonBorderWidth",
+    "craftforms/removeButtonBorderRadius",
+    "craftforms/repeaterName",
+    "craftforms/repeaterMin",
+    "craftforms/repeaterMax",
+    "craftforms/addButtonText",
+    "craftforms/addButtonIcon",
+    "craftforms/addButtonSvg",
+    "craftforms/addButtonPosition",
+    "craftforms/addButtonColor",
+    "craftforms/addButtonBackground",
+    "craftforms/addButtonBorderColor",
+    "craftforms/addButtonBorderStyle",
+    "craftforms/addButtonBorderWidth",
+    "craftforms/addButtonBorderRadius"
+  ],
+  "attributes": {
+    "layout": {
+      "type": "object",
+      "default": { "type": "flex", "orientation": "vertical" }
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "layout": {
+      "default": { "type": "flex", "orientation": "vertical" },
+      "allowSwitching": true,
+      "allowOrientation": true,
+      "allowJustification": true,
+      "allowVerticalAlignment": true,
+      "allowWrap": true,
+      "allowSizingOnChildren": true,
+      "allowInheriting": false
+    },
+    "dimensions": {
+      "minHeight": true
+    },
+    "spacing": {
+      "blockGap": true,
+      "padding": true,
+      "margin": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

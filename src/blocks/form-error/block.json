@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/form-error",
+  "title": "Form Error",
+  "description": "Displays validation error messages for form fields",
+  "category": "craftforms",
+  "parent": ["craftforms/text-input-field", "craftforms/radio-field", "craftforms/select-field", "craftforms/checkboxes-field", "craftforms/textarea-field", "craftforms/file-field", "craftforms/repeater-field", "craftforms/signature-field", "craftforms/consent-field"],
+  "attributes": {
+    "for": {
+      "type": "string",
+      "default": ""
+    },
+    "content": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "style": {
+      "type": "object"
+    },
+    "fontSize": {
+      "type": "string"
+    }
+  },
+  "usesContext": ["craftforms/fieldName", "craftforms/formInstanceId", "craftforms/errorMessagesStyle"],
+  "example": {},
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalSkipSerialization": ["fontSize", "lineHeight"]
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

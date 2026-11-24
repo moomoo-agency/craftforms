@@ -1,0 +1,41 @@
+@import "./cf-tokens.css";
+
+/*
+ * Small shared pieces for settings UI (inspector panels, action settings
+ * modals): a group label that matches core's control labels, a stacked
+ * control group, and list spacing. Used by the form editor and the Flows page.
+ */
+
+.cf-inspector-group {
+    margin-top: var(--cf-space-4);
+}
+
+/* Same look as core's BaseControl label, for groups that have no single control. */
+.cf-inspector-label {
+    display: block;
+    margin-bottom: var(--cf-space-2);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--cf-text);
+}
+
+.cf-settings-stack {
+    display: grid;
+    gap: var(--cf-space-3);
+}
+
+.cf-modal-pdf-multiselect,
+.cf-modal-media-files {
+    margin-bottom: var(--cf-space-4);
+}
+
+.cf-modal-pdf-multiselect .components-checkbox-control,
+.cf-modal-pdf-multiselect .components-base-control {
+    margin-bottom: var(--cf-space-2);
+}
+
+.cf-modal-pdf-multiselect .components-checkbox-control__label {
+    padding-block: var(--cf-space-1);
+}

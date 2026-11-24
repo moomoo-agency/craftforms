@@ -1,0 +1,171 @@
+/*
+ * Enquiries, on the shared design system (../shared/style.css, loaded first).
+ * Only what this page adds: the inbox rows, the answers in the
+ * drawer, and the forms in Setup.
+ */
+
+.craftforms-work .cfe-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto 110px; }
+.craftforms-work .cfe-row.is-new .who b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--craftforms-work-accent); }
+.craftforms-work .cfe-form-filter { width: auto; max-width: 220px; }
+
+/* The drawer: every answer, label over value, so a long message reads as one. */
+.craftforms-work .cfe-status { margin: 0 0 var(--space-3); }
+.craftforms-work .cfe-answers { display: grid; grid-template-columns: 1fr; gap: var(--space-4); margin: 0; }
+.craftforms-work .cfe-answer { display: grid; gap: 2px; }
+.craftforms-work .cfe-answer dt { font-size: var(--t-meta); color: var(--craftforms-work-text-muted); }
+.craftforms-work .cfe-answer dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--craftforms-work-text); }
+.craftforms-work .cfe-from { margin: var(--space-4) 0 0; font-size: var(--t-meta); overflow-wrap: anywhere; }
+.craftforms-work .cfe-notes { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--craftforms-work-border); }
+.craftforms-work .cfe-notes textarea { width: 100%; }
+.craftforms-work .cfe-foot { flex-wrap: wrap; }
+.craftforms-work .cfe-delete { margin-top: var(--space-4); padding-left: 0; }
+.craftforms-work .cfe-asked { padding: var(--space-4) var(--space-6) 0; border-top: 1px solid var(--craftforms-work-border); }
+.craftforms-work .cfe-asked .cfb-callout { flex-wrap: wrap; margin-bottom: var(--space-4); }
+.craftforms-work .cfe-asked .cfb-callout .grow { flex-basis: calc(100% - 30px); }
+.craftforms-work .cfe-outcome { display: flex; gap: var(--space-2); }
+.craftforms-work .cfe-outcome .cfb-btn { flex: 1; }
+
+/* Empty inbox: three rows that look like what will come in. */
+.craftforms-work .cfe-empty-art .r { grid-template-columns: 28px 1fr auto; }
+.craftforms-work .cfe-empty-art .r b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--craftforms-work-border); color: var(--craftforms-work-text); font-weight: 600; }
+.craftforms-work .cfe-empty-art .r span { display: grid; gap: var(--space-1); }
+.craftforms-work .cfe-empty-art .r i { display: block; height: 7px; border-radius: var(--craftforms-work-radius-xs); background: var(--craftforms-work-border); }
+.craftforms-work .cfe-empty-art .r i + i { width: 60%; }
+.craftforms-work .cfe-empty-art .r em { font-style: normal; }
+
+/* Setup: one card per form. */
+.craftforms-work .cfe-forms { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.craftforms-work .cfe-form { padding: var(--space-5) var(--space-6); container-type: inline-size; }
+.craftforms-work .cfe-form-head { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; }
+.craftforms-work .cfe-form-head h3 { margin: 0; font-size: var(--t-body); font-weight: 600; display: inline-flex; gap: var(--space-2); align-items: center; }
+.craftforms-work .cfe-form-where { font-size: var(--t-ui); display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-3) var(--space-5); margin-top: var(--space-4); align-items: start; }
+.craftforms-work .cfe-form-where h4 { margin: 0; padding-top: var(--space-2); font-size: var(--t-meta); font-weight: 600; color: var(--craftforms-work-text-muted); }
+.craftforms-work .cfe-form-where p { margin: 0; padding-top: var(--space-1); }
+.craftforms-work .cfe-sites { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.craftforms-work .cfe-site { display: inline-flex; gap: var(--space-2); align-items: center; }
+.craftforms-work .cfe-link-on { min-width: 0; overflow-wrap: anywhere; }
+.craftforms-work .cfe-link-off, .craftforms-work .cfe-link-locked { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; }
+.craftforms-work .cfe-link-locked { color: var(--craftforms-work-text-muted); }
+.craftforms-work .cfe-link-note { margin: var(--space-2) 0 0; font-size: var(--t-meta); }
+
+@container (max-width: 560px) {
+	/* minmax(0, …): a long form link wraps instead of widening the page. */
+	.craftforms-work .cfe-form-where { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+	.craftforms-work .cfe-form-where h4 { padding-top: var(--space-3); }
+}
+
+@media (max-width: 782px) {
+	.craftforms-work .cfe-row { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* A contact's enquiries, in the narrower card: the date on one line. */
+.craftforms-work .cfb-ed-section .cfe-row { grid-template-columns: minmax(0, 1fr) auto auto; padding: var(--space-4) var(--space-4); }
+.craftforms-work .cfb-ed-section .cfe-row .when b { white-space: nowrap; }
+
+.craftforms-work .cfe-where { display: grid; gap: var(--space-2); justify-items: start; }
+.craftforms-work .cfe-where p { margin: 0; }
+.craftforms-work .cfe-place { width: 100%; }
+.craftforms-work .cfe-form-filter { width: auto; max-width: 220px; padding-right: var(--space-6, 32px); }
+
+.craftforms-work .cfe-capped { margin: 0 0 var(--space-3); }
+
+/* A picked form as a table (owner, 2026-11-03): one column per chosen field. */
+.craftforms-work .cfe-export { margin-left: auto; }
+.craftforms-work .cfe-cols { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); font-size: var(--t-ui); }
+.craftforms-work .cfe-col { min-height: 28px; padding: 0 var(--space-3); border: 1px solid var(--craftforms-work-border); border-radius: var(--craftforms-work-radius-pill); background: var(--craftforms-work-surface); color: var(--craftforms-work-text-muted); font: inherit; cursor: pointer; }
+.craftforms-work .cfe-col[aria-pressed="true"] { border-color: transparent; background: var(--craftforms-work-accent-soft); color: var(--craftforms-work-accent-deep); }
+.craftforms-work .cfe-col:focus-visible, .craftforms-work .cfe-sort:focus-visible { outline: 2px solid var(--craftforms-work-accent); outline-offset: 2px; }
+.craftforms-work .cfe-table-wrap { overflow-x: auto; }
+.craftforms-work .cfe-table { width: 100%; border-collapse: collapse; font-size: var(--t-ui); }
+.craftforms-work .cfe-table th { padding: var(--space-3) var(--space-4); text-align: left; font-weight: 600; font-size: var(--t-meta); color: var(--craftforms-work-text-muted); border-bottom: 1px solid var(--craftforms-work-border); white-space: nowrap; }
+.craftforms-work .cfe-table td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--craftforms-work-rule-faint); color: var(--craftforms-work-text); max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.craftforms-work .cfe-table tbody tr { cursor: pointer; }
+.craftforms-work .cfe-table tbody tr:hover { background: var(--craftforms-work-surface-quiet); }
+.craftforms-work .cfe-table tbody tr:last-child td { border-bottom: 0; }
+.craftforms-work .cfe-table tr.is-new .cfe-when button { font-weight: 600; }
+.craftforms-work .cfe-table .cfe-state { text-align: right; }
+.craftforms-work .cfe-sort { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.craftforms-work .cfe-sort:hover, .craftforms-work .cfe-sort.is-on { color: var(--craftforms-work-text); }
+.craftforms-work .cfe-sort-icon { opacity: .35; }
+.craftforms-work .cfe-sort.is-on .cfe-sort-icon, .craftforms-work .cfe-sort:hover .cfe-sort-icon { opacity: 1; }
+.craftforms-work .cfe-sort-icon.is-asc { transform: rotate(180deg); }
+.craftforms-work .cfe-matches { margin: calc(-1 * var(--space-1)) 0 var(--space-3); font-size: var(--t-ui); }
+
+/* Response-time line and the enquiry's own timeline (ENQUIRIES_REPLIES_2.4.md §4–5). */
+.craftforms-work .cfe-stats { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-3); font-size: var(--t-meta); }
+.craftforms-work .cfe-timeline { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--craftforms-work-border); }
+.craftforms-work .cfe-timeline textarea { width: 100%; }
+.craftforms-work .cfe-events { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+.craftforms-work .cfe-events li { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--space-3); padding: var(--space-2) 0; font-size: var(--t-meta); }
+.craftforms-work .cfe-events li + li { border-top: 1px solid var(--craftforms-work-border); }
+.craftforms-work .cfe-event-when { color: var(--craftforms-work-text-muted); font-variant-numeric: tabular-nums; }
+.craftforms-work .cfe-event-note p { margin: 0 0 var(--space-1); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--t-ui); }
+.craftforms-work .cfe-event-del { margin-left: var(--space-3); }
+@media (max-width: 480px) {
+	.craftforms-work .cfe-events li { grid-template-columns: 1fr; gap: var(--space-1); }
+}
+
+/* PRO: who has it, and replies sent from the site (ENQUIRIES_REPLIES_2.4.md §2–3). */
+.craftforms-work .cfe-assign { margin: var(--space-3) 0 var(--space-4); }
+.craftforms-work .cfe-assign select { min-width: 12rem; }
+.craftforms-work .cfe-tell { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--t-meta); }
+.craftforms-work .cfe-assigned { margin: var(--space-2) 0 0; font-size: var(--t-meta); }
+.craftforms-work .cfe-assignee { width: 24px; height: 24px; font-size: 11px; flex: none; }
+.craftforms-work .cfe-state-in { display: inline-flex; align-items: center; gap: var(--space-2); }
+.craftforms-work .cfe-events li.is-sent .cfe-event-note p { color: var(--craftforms-work-text); }
+.craftforms-work .cfe-sent-pill { display: inline-block; margin-bottom: var(--space-1); }
+.craftforms-work .cfe-send { margin-top: var(--space-5); padding: var(--space-4); }
+.craftforms-work .cfe-send .cfe-link-locked { margin: 0; }
+.craftforms-work .cfe-send-switch { display: flex; gap: var(--space-3); align-items: flex-start; cursor: pointer; }
+.craftforms-work .cfe-send-switch input { margin-top: 3px; }
+.craftforms-work .cfe-send-switch > span { display: grid; gap: var(--space-1); }
+.craftforms-work .cfe-send-switch .cfb-muted { font-size: var(--t-meta); }
+.craftforms-work .cfe-reply-who { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.craftforms-work .cfe-send-from { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 0 calc(16px + var(--space-3)); font-size: var(--t-meta); overflow-wrap: anywhere; }
+.craftforms-work .cfe-discard { background: var(--craftforms-work-danger-soft); }
+
+/* Drawer: notes in one place, a quieter footer (critique 2026-11-17, layout). */
+.craftforms-work .cfe-notes-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--craftforms-work-border); }
+.craftforms-work .cfe-notes-head h3 { margin: 0; }
+.craftforms-work .cfe-timeline { margin-top: var(--space-3); padding-top: 0; border-top: 0; }
+.craftforms-work .cfe-notes { margin-top: var(--space-3); padding-top: 0; border-top: 0; }
+.craftforms-work .cfe-assign { margin: var(--space-4) 0 0; }
+.craftforms-work .cfe-assign .cfe-tell { margin: 0 0 var(--space-2); }
+.craftforms-work .cfe-assign select { width: 100%; }
+.craftforms-work .cfe-foot { flex-direction: column; align-items: stretch; gap: var(--space-2); }
+.craftforms-work .cfe-foot-main { display: flex; gap: var(--space-2); justify-content: flex-end; flex-wrap: wrap; }
+.craftforms-work .cfe-foot-main .cfb-primary { flex: 1 1 auto; justify-content: center; }
+.craftforms-work .cfe-foot-status { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); justify-content: center; font-size: var(--t-meta); }
+.craftforms-work .cfe-foot-status:empty { display: none; }
+@media (max-width: 480px) {
+	.craftforms-work .cfb-drawer { width: 100vw; }
+}
+
+/* Setup: the send-from-site switch. */
+.craftforms-work .cfe-send-title { margin: 0 0 var(--space-3); font-size: var(--t-title); }
+.craftforms-work .cfb-switch { appearance: none; -webkit-appearance: none; flex: none; width: 36px; height: 20px; margin: 2px 0 0; border-radius: 999px; background: var(--craftforms-work-border); position: relative; cursor: pointer; transition: background var(--dur, .15s) ease; }
+.craftforms-work .cfb-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--craftforms-work-surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform var(--dur, .15s) ease; }
+.craftforms-work .cfb-switch:checked { background: var(--craftforms-work-accent); }
+.craftforms-work .cfb-switch:checked::after { transform: translateX(16px); }
+.craftforms-work .cfb-switch:disabled { opacity: .6; cursor: default; }
+.craftforms-work .cfe-send-from { margin-left: calc(36px + var(--space-3)); }
+@media (prefers-reduced-motion: reduce) {
+	.craftforms-work .cfb-switch, .craftforms-work .cfb-switch::after { transition: none; }
+}
+.craftforms-work .cfe-foot-main .cfb-btn { width: auto; flex: 0 1 auto; }
+.craftforms-work .cfe-foot-main .cfb-primary { flex: 1 1 10rem; }
+.craftforms-work .cfe-foot > .cfe-foot-main, .craftforms-work .cfe-foot > .cfe-foot-status { flex: none; align-items: center; }
+.craftforms-work .cfe-forms-search { width: 100%; margin: 0 0 var(--space-4); }
+.craftforms-work .cfe-setup .cfb-pager { margin-top: var(--space-4); }
+/* Fixed places, with or without an assignee: name · when · who has it · status. */
+.craftforms-work .cfe-row > .cfe-assignee { grid-column: 3; }
+.craftforms-work .cfe-row > .cfb-pill { grid-column: 4; }
+@media (max-width: 600px) {
+	.craftforms-work .cfe-row > .cfe-assignee, .craftforms-work .cfe-row > .cfb-pill { grid-column: auto; }
+}
+
+/* Reply times per team member (PRO, once enquiries are assigned): under the line, folded. */
+.craftforms-work .cfe-people-stats { flex-basis: 100%; }
+.craftforms-work .cfe-people-stats summary { cursor: pointer; width: max-content; }
+.craftforms-work .cfe-people-stats .cfr-table { margin-top: var(--space-2); max-width: 44rem; background: var(--craftforms-work-surface); border: 1px solid var(--craftforms-work-border); border-radius: var(--craftforms-work-radius-sm); }
+.craftforms-work .cfe-people-stats tbody tr + tr { border-top: 1px solid var(--craftforms-work-border); }

@@ -1,0 +1,56 @@
+/* Email Templates Admin Styles */
+/* Inherits most styles from general.css and forms.css */
+
+.craftforms-admin-table--email-templates {
+    /* Table-specific styles for email templates */
+}
+
+.craftforms-admin-table--email-templates .craftforms-admin-table__col--id {
+}
+
+.craftforms-admin-table--email-templates .craftforms-admin-table__col--title {
+    min-width: 15%;
+}
+
+.craftforms-admin-table--email-templates .craftforms-admin-table__col--description {
+    min-width: 20%;
+}
+
+.craftforms-admin-table--email-templates .craftforms-admin-table__col--status {
+    width: 10%;
+}
+
+.craftforms-admin-table--email-templates .craftforms-admin-table__col--author {
+    width: 10%;
+}
+
+.craftforms-admin-table--email-templates .craftforms-admin-table__col--actions {
+    width: 120px;
+    text-align: center;
+}
+
+/* PDF Templates table */
+.craftforms-admin-table--pdf-templates .craftforms-admin-table__col--id {
+    width: 64px;
+}
+
+.craftforms-admin-table--pdf-templates .craftforms-admin-table__col--title {
+    min-width: 20%;
+}
+
+.craftforms-admin-table--pdf-templates .craftforms-admin-table__col--description {
+    min-width: 25%;
+}
+
+.craftforms-admin-table--pdf-templates .craftforms-admin-table__col--page {
+    width: 12%;
+}
+
+.craftforms-admin-table--pdf-templates .craftforms-admin-table__col--status {
+    width: 10%;
+}
+
+.craftforms-admin-table--pdf-templates .craftforms-admin-table__col--actions {
+    width: 96px;
+    text-align: center;
+}
