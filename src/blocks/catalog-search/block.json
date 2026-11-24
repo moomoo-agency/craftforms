@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/catalog-search",
+  "title": "CraftForms Catalog Search",
+  "description": "Search your booking catalog items: visitors pick dates (and guests) and see which are free, with free times for items booked by the hour, each linking to its booking page with the date and time filled in.",
+  "category": "craftforms",
+  "keywords": ["search", "availability", "booking", "rooms", "dates"],
+  "attributes": {
+    "items": {
+      "type": "array",
+      "items": { "type": "number" },
+      "default": []
+    },
+    "guests": {
+      "type": "string",
+      "enum": ["auto", "always", "never"],
+      "default": "always"
+    },
+    "maxGuests": {
+      "type": "number",
+      "default": 10
+    },
+    "labels": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "styles": [
+    { "name": "default", "label": "Default", "isDefault": true },
+    { "name": "modern", "label": "Modern" },
+    { "name": "builderius", "label": "Builderius CSS" }
+  ],
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "editorStyle": "craftforms-search",
+  "textdomain": "craftforms"
+}

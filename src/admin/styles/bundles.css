@@ -1,0 +1,57 @@
+/* Export bundles: the export picker and the import preview (components/Bundles). */
+.craftforms-admin-modal.craftforms-bundle-modal { max-width: min(640px, calc(100vw - 32px)); }
+.craftforms-bundle-modal .craftforms-admin-modal__footer { flex-wrap: wrap; gap: var(--craftforms-space-2); }
+.craftforms-bundle__file { display: grid; gap: var(--craftforms-space-1); }
+.craftforms-bundle__file label { font-weight: var(--craftforms-font-semibold, 600); }
+.craftforms-bundle__safe { margin-top: var(--craftforms-space-3); }
+.craftforms-bundle__root { display: flex; align-items: baseline; gap: var(--craftforms-space-2); margin: 0 0 var(--craftforms-space-4); }
+.craftforms-bundle__sub { margin: var(--craftforms-space-4) 0 var(--craftforms-space-2); font-size: var(--craftforms-text-sm); }
+.craftforms-bundle__kind {
+	display: inline-block; min-width: 7.5em; margin-right: var(--craftforms-space-2);
+	color: var(--craftforms-gray-600); font-size: var(--craftforms-text-xs);
+}
+.craftforms-bundle__list { margin: 0; padding: 0; list-style: none; }
+.craftforms-bundle__list li { padding: var(--craftforms-space-1) 0; overflow-wrap: anywhere; }
+.craftforms-bundle__list label { display: flex; align-items: baseline; gap: var(--craftforms-space-2); cursor: pointer; }
+.craftforms-bundle__add { display: flex; flex-wrap: wrap; gap: var(--craftforms-space-2); margin: var(--craftforms-space-3) 0; }
+.craftforms-bundle__add select { min-width: 0; flex: 1 1 12rem; }
+.craftforms-bundle__table { width: 100%; border-collapse: collapse; font-size: var(--craftforms-text-sm); }
+.craftforms-bundle__table th, .craftforms-bundle__table td {
+	padding: var(--craftforms-space-2); border-bottom: 1px solid var(--craftforms-gray-200);
+	text-align: left; vertical-align: middle; overflow-wrap: anywhere;
+}
+.craftforms-bundle__table tr.is-blocked td { color: var(--craftforms-gray-500); }
+.craftforms-bundle__ok { color: var(--cf-success, var(--craftforms-gray-700)); font-size: var(--craftforms-text-xs); }
+.craftforms-bundle__missing { color: var(--craftforms-warning-600); font-size: var(--craftforms-text-xs); }
+.craftforms-bundle__warnings {
+	margin: var(--craftforms-space-3) 0 0; padding: var(--craftforms-space-2) var(--craftforms-space-3) var(--craftforms-space-2) var(--craftforms-space-6);
+	background: var(--cf-warning-tint); border: 1px solid var(--cf-warning-border); border-radius: var(--craftforms-radius-sm);
+	font-size: var(--craftforms-text-sm);
+}
+.craftforms-bundle__error { color: var(--craftforms-danger-600); }
+@media (max-width: 600px) {
+	.craftforms-bundle__list label { flex-wrap: wrap; }
+	.craftforms-bundle__kind { min-width: 0; }
+	.craftforms-bundle__table thead { display: none; }
+	.craftforms-bundle__table tr { display: block; padding: var(--craftforms-space-2) 0; border-bottom: 1px solid var(--craftforms-gray-200); }
+	.craftforms-bundle__table td { display: block; border: 0; padding: var(--craftforms-space-1) 0; }
+}
+.craftforms-bundle__choice { display: grid; gap: var(--craftforms-space-2); margin: 0 0 var(--craftforms-space-4); padding: 0; border: 0; }
+.craftforms-bundle__choice label { display: flex; gap: var(--craftforms-space-3); align-items: flex-start; padding: var(--craftforms-space-3); border: 1px solid var(--craftforms-gray-200); border-radius: var(--craftforms-radius-sm); cursor: pointer; }
+.craftforms-bundle__choice label:has(input:checked) { border-color: var(--craftforms-primary-500, currentColor); background: var(--craftforms-gray-50); }
+.craftforms-bundle__choice input { margin-top: 3px; }
+.craftforms-bundle__choice label > span { display: grid; gap: 2px; }
+.craftforms-bundle__choice label > span > span { color: var(--craftforms-gray-600); font-size: var(--craftforms-text-sm); }
+/* In the import table the kind sits above the name: side by side they break each other up. */
+.craftforms-bundle__table td .craftforms-bundle__kind { display: block; min-width: 0; margin: 0 0 2px; }
+.craftforms-bundle__table select { max-width: 100%; }
+.craftforms-bundle__uses { display: flex; gap: var(--craftforms-space-2); align-items: flex-start; margin: var(--craftforms-space-3) 0; cursor: pointer; }
+.craftforms-bundle__uses input { margin-top: 3px; }
+.craftforms-bundle__extra-hint { display: block; margin-top: 2px; }
+/* Long translations: the choice column keeps room, the dropdown fills it. */
+.craftforms-bundle__table th:last-child, .craftforms-bundle__table td:last-child { width: 13.5rem; }
+.craftforms-bundle__table td:last-child select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.craftforms-bundle-modal .craftforms-admin-modal__footer .craftforms-admin-btn { white-space: normal; text-align: center; }
+@media (max-width: 600px) {
+	.craftforms-bundle__table th:last-child, .craftforms-bundle__table td:last-child { width: auto; }
+}

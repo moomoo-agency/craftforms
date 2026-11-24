@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/order-items",
+  "title": "Order Items",
+  "description": "Insert the order's line items — product, configuration, quantity, price and totals — as a ready-made table or list. Works whenever an order is in context: a WooCommerce order flow, a catalog order created on submit, or an order PDF document. Renders nothing when there is no order. For email and PDF templates.",
+  "category": "craftforms",
+  "keywords": ["order", "items", "products", "invoice", "line items", "woocommerce"],
+  "attributes": {
+    "layout": {
+      "type": "string",
+      "default": "table"
+    },
+    "showSku": {
+      "type": "boolean",
+      "default": false
+    },
+    "showOptions": {
+      "type": "boolean",
+      "default": true
+    },
+    "showQuantity": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPrice": {
+      "type": "boolean",
+      "default": false
+    },
+    "showTotal": {
+      "type": "boolean",
+      "default": true
+    },
+    "showTotals": {
+      "type": "boolean",
+      "default": true
+    },
+    "headerBackground": {
+      "type": "string",
+      "default": ""
+    },
+    "borderColor": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": { "text": true, "background": false },
+    "typography": { "fontSize": true },
+    "spacing": { "margin": true, "padding": true }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

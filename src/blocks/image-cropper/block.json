@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/image-cropper",
+  "title": "Image Cropper",
+  "description": "Interactive image cropper — crop (aspect-locked to form width/height variables), flip, and apply B&W / sepia filters. The result is saved with the form submission. PRO.",
+  "category": "craftforms",
+  "attributes": {
+    "imageSrc": {
+      "type": "string",
+      "default": ""
+    },
+    "imageId": {
+      "type": "number"
+    },
+    "connectedForm": {
+      "type": "number"
+    },
+    "varWidth": {
+      "type": "string",
+      "default": ""
+    },
+    "varHeight": {
+      "type": "string",
+      "default": ""
+    },
+    "varStripeWidth": {
+      "type": "string",
+      "default": ""
+    },
+    "varStripeCount": {
+      "type": "string",
+      "default": ""
+    },
+    "targetField": {
+      "type": "string",
+      "default": "croppedImg"
+    },
+    "saveOnSubmit": {
+      "type": "boolean",
+      "default": false
+    },
+    "enableFlip": {
+      "type": "boolean",
+      "default": true
+    },
+    "enableBw": {
+      "type": "boolean",
+      "default": true
+    },
+    "enableSepia": {
+      "type": "boolean",
+      "default": true
+    },
+    "enableOverlay": {
+      "type": "boolean",
+      "default": false
+    },
+    "uploadField": {
+      "type": "string",
+      "default": ""
+    },
+    "uploadAllowedTypes": {
+      "type": "array",
+      "default": ["image/jpeg", "image/png"]
+    }
+  },
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

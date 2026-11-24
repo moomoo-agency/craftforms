@@ -1,0 +1,1821 @@
+/* CraftForms Admin General Styles */
+@import '../../shared/cf-tokens.css';
+/* CSS Variables and Common Components */
+
+/* ================================
+   CSS VARIABLES
+   ================================ */
+
+/* Also on body: WordPress sets the colour scheme's --wp-admin-theme-color on
+   body.admin-color-*, and a var() is resolved where it is declared. */
+:root,
+body {
+    /* Brand Colors — the accent follows the user's Administration Color Scheme
+       (WordPress sets --wp-admin-theme-color on every admin page). Status colours
+       (danger, warning, success badges) stay fixed: they carry meaning. */
+    --craftforms-primary-600: var(--wp-admin-theme-color, #2271b1);
+    --craftforms-primary-700: var(--wp-admin-theme-color-darker-10, #135e96);
+    --craftforms-primary-800: var(--wp-admin-theme-color-darker-20, #0a4b78);
+    --craftforms-primary-500: color-mix(in srgb, var(--craftforms-primary-600) 85%, #fff);
+    --craftforms-primary-200: color-mix(in srgb, var(--craftforms-primary-600) 28%, #fff);
+    --craftforms-primary-100: color-mix(in srgb, var(--craftforms-primary-600) 14%, #fff);
+    --craftforms-primary-50: color-mix(in srgb, var(--craftforms-primary-600) 7%, #fff);
+    --craftforms-primary: var(--craftforms-primary-600);
+    --craftforms-danger-500: #ef4444;
+    --craftforms-danger-600: #dc2626;
+    --craftforms-warning-500: #f59e0b;
+    --craftforms-warning-600: #d97706;
+    /* Accent Colors - Functional naming */
+    --craftforms-accent-light: #e8fefa;
+    --craftforms-accent-medium: #c7fef8;
+    --craftforms-accent-light-warning: #fefbe8;
+    
+    /* Neutral Colors */
+    --craftforms-white: #ffffff;
+    --craftforms-gray-50: #f9fafb;
+    --craftforms-gray-100: #f3f4f6;
+    --craftforms-gray-200: #e5e7eb;
+    --craftforms-gray-300: #d1d5db;
+    --craftforms-gray-400: #9ca3af;
+    --craftforms-gray-500: #6b7280;
+    --craftforms-gray-600: #4b5563;
+    --craftforms-gray-700: #374151;
+    --craftforms-gray-800: #1f2937;
+    --craftforms-gray-900: #111827;
+    
+    /* Slate Colors */
+    --craftforms-slate-50: #f8fafc;
+    --craftforms-slate-200: #e2e8f0;
+    --craftforms-slate-500: #64748b;
+    --craftforms-slate-700: #334155;
+    --craftforms-slate-800: #1e293b;
+    
+    /* Spacing */
+    --craftforms-space-1: 0.25rem;
+    --craftforms-space-2: 0.5rem;
+    --craftforms-space-3: 0.75rem;
+    --craftforms-space-4: 1rem;
+    --craftforms-space-5: 1.25rem;
+    --craftforms-space-6: 1.5rem;
+    --craftforms-space-8: 2rem;
+    
+    /* Border Radius */
+    --craftforms-radius-sm: 0.375rem;
+    --craftforms-radius-md: 0.5rem;
+    --craftforms-radius-lg: 0.75rem;
+    
+    /* Shadows */
+    --craftforms-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    --craftforms-shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    
+    /* Typography */
+    --craftforms-text-xs: 0.75rem;
+    --craftforms-text-sm: 0.875rem;
+    --craftforms-text-base: 1rem;
+    --craftforms-text-lg: 1.125rem;
+    --craftforms-text-xl: 1.25rem;
+    --craftforms-text-2xl: 1.875rem;
+    
+    /* Font Weights */
+    --craftforms-font-medium: 500;
+    --craftforms-font-semibold: 600;
+    --craftforms-font-bold: 700;
+}
+
+/* ================================
+   TOP BAR
+   ================================ */
+
+.craftforms-admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--craftforms-space-4) var(--craftforms-space-8);
+    background: var(--craftforms-white);
+    border-bottom: 1px solid var(--craftforms-slate-200);
+    margin-bottom: 0;
+}
+
+.craftforms-admin-topbar {
+    position: relative;
+}
+
+/* Hidden until focused, like WordPress' own skip links. Moving it out of the top bar
+   (translateY) showed it over any notice printed above the bar. */
+.craftforms-admin-skip-link {
+    position: absolute;
+    left: var(--craftforms-space-4);
+    top: var(--craftforms-space-2);
+    z-index: 10;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    background: var(--craftforms-white);
+    color: var(--craftforms-primary-700);
+    border: 0;
+    border-radius: var(--craftforms-radius-sm);
+    font-weight: var(--craftforms-font-semibold);
+    text-decoration: none;
+}
+
+.craftforms-admin-skip-link:focus {
+    width: auto;
+    height: auto;
+    padding: var(--craftforms-space-2) var(--craftforms-space-4);
+    overflow: visible;
+    clip-path: none;
+    border: 2px solid var(--craftforms-primary-600);
+    outline: none;
+}
+
+.craftforms-admin-topbar__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-3);
+}
+
+.craftforms-admin-topbar__title {
+    font-size: var(--craftforms-text-xl);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-slate-800);
+}
+
+.craftforms-admin-topbar__actions {
+    display: flex;
+    gap: var(--craftforms-space-4);
+    align-items: center;
+}
+
+.craftforms-admin-topbar__link {
+    padding: var(--craftforms-space-2) var(--craftforms-space-4);
+    text-decoration: none;
+    color: var(--craftforms-slate-500);
+    border-radius: var(--craftforms-radius-sm);
+    transition: all 0.2s ease-in-out;
+    font-weight: var(--craftforms-font-medium);
+}
+
+.craftforms-admin-topbar__link:hover {
+    color: var(--craftforms-primary-500);
+    text-decoration: none;
+}
+
+.craftforms-admin-topbar__link--outlined {
+    border: 1px solid var(--craftforms-gray-300);
+    color: var(--craftforms-gray-700);
+}
+
+.craftforms-admin-topbar__link--outlined:hover {
+    border-color: var(--craftforms-primary-500);
+    color: var(--craftforms-primary-500);
+}
+
+.craftforms-admin-topbar__link--primary {
+    background: var(--craftforms-primary-600);
+    color: var(--craftforms-white);
+}
+
+.craftforms-admin-topbar__link--primary:hover {
+    background: var(--craftforms-primary-700);
+    color: var(--craftforms-white);
+}
+
+.craftforms-admin-topbar__btn--feature {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+    padding: var(--craftforms-space-2) var(--craftforms-space-4);
+    background: var(--craftforms-white);
+    color: var(--craftforms-gray-700);
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: var(--craftforms-radius-sm);
+    font-size: var(--craftforms-text-sm);
+    font-weight: var(--craftforms-font-semibold);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    line-height: 1;
+}
+
+.craftforms-admin-topbar__btn--feature:hover {
+    border-color: var(--craftforms-primary-600);
+    color: var(--craftforms-primary-700);
+}
+
+/* ================================
+   FORM FIELDS (shared across admin pages)
+   ================================ */
+
+.craftforms-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.craftforms-form-field label {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--craftforms-gray-800);
+}
+
+.craftforms-form-field label .required {
+    color: var(--craftforms-danger-600);
+}
+
+.craftforms-form-field input[type="text"],
+.craftforms-form-field input[type="email"],
+.craftforms-form-field input[type="number"],
+.craftforms-form-field input[type="password"],
+.craftforms-form-field textarea {
+    padding: 8px 12px;
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.craftforms-form-field input:focus,
+.craftforms-form-field textarea:focus {
+    outline: none;
+    border-color: var(--craftforms-primary-600);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.craftforms-form-field input.error,
+.craftforms-form-field textarea.error {
+    border-color: var(--craftforms-danger-600);
+}
+
+.craftforms-form-field input:disabled,
+.craftforms-form-field textarea:disabled {
+    background-color: var(--craftforms-gray-100);
+    cursor: not-allowed;
+}
+
+.craftforms-form-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.field-hint {
+    font-size: 12px;
+    color: var(--craftforms-gray-500);
+    margin-top: 2px;
+}
+
+/* A hint that's a live warning about the current value rather than static help
+   text — same size/rhythm as .field-hint, but it has to read as "act on this". */
+.craftforms-field-hint--warning {
+    display: block;
+    color: var(--craftforms-danger-600);
+    font-weight: 500;
+}
+
+.error-text {
+    font-size: 12px;
+    color: var(--craftforms-danger-600);
+    margin-top: 2px;
+}
+
+.craftforms-alert {
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.craftforms-alert--error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.craftforms-alert--warning {
+    background-color: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.craftforms-alert--info {
+    background-color: var(--craftforms-primary-50);
+    color: var(--craftforms-primary-800);
+    border: 1px solid var(--craftforms-primary-200);
+    border-radius: 4px;
+    line-height: 1.6;
+}
+
+.craftforms-alert--success {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    border-radius: 4px;
+    line-height: 1.6;
+}
+
+.craftforms-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--craftforms-gray-300);
+    margin-top: 8px;
+}
+
+/* ================================
+   FEATURE REQUEST MODAL
+   ================================ */
+
+.craftforms-feature-request-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: var(--craftforms-space-6);
+}
+
+.craftforms-feature-request-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--craftforms-space-8) var(--craftforms-space-4);
+    text-align: center;
+    gap: var(--craftforms-space-4);
+}
+
+.craftforms-feature-request-success__icon {
+    color: #75be2b;
+}
+
+.craftforms-feature-request-success__title {
+    font-size: var(--craftforms-text-xl);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-gray-800);
+    margin: 0;
+}
+
+.craftforms-feature-request-success__text {
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-500);
+    margin: 0;
+    max-width: 22rem;
+}
+
+/* ================================
+   PAGE WRAPPER
+   ================================ */
+
+.craftforms-admin-wrapper__page {
+    padding: var(--craftforms-space-8) var(--craftforms-space-4);
+}
+
+.craftforms-admin-wrapper__page-header {
+    margin-bottom: var(--craftforms-space-8);
+}
+
+.craftforms-admin-page-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-4);
+    flex-wrap: wrap;
+}
+
+.craftforms-admin-page-heading > .notice,
+.craftforms-admin-page-heading > .updated,
+.craftforms-admin-page-heading > .error,
+.craftforms-admin-page-heading > .fs-notice {
+    order: -1;
+    flex: 0 0 100%;
+    margin: 0 0 var(--craftforms-space-3);
+    border-radius: var(--craftforms-radius-md);
+    box-sizing: border-box;
+}
+
+.craftforms-admin-page-heading__title {
+    font-size: var(--craftforms-text-2xl);
+    font-weight: var(--craftforms-font-bold);
+    color: var(--craftforms-slate-800);
+    margin: 0;
+}
+
+/* Keep all action buttons grouped together on the far right, with the
+   title (and optional badge) left-aligned at the start. */
+.craftforms-admin-page-heading__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--craftforms-space-3);
+    align-items: center;
+    margin-left: auto;
+    max-width: 100%;
+}
+
+/* ================================
+   BADGES
+   ================================ */
+
+.craftforms-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--craftforms-space-1) var(--craftforms-space-3);
+    font-size: var(--craftforms-text-sm);
+    font-weight: var(--craftforms-font-medium);
+    border-radius: 9999px;
+    background: var(--craftforms-gray-100);
+    color: var(--craftforms-gray-700);
+    border: 1px solid var(--craftforms-gray-300);
+}
+
+/* ================================
+   BUTTONS
+   ================================ */
+
+.craftforms-admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--craftforms-space-2) var(--craftforms-space-4);
+    font-size: var(--craftforms-text-sm);
+    font-weight: var(--craftforms-font-medium);
+    border-radius: var(--craftforms-radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+    background: transparent;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-admin-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.craftforms-admin-btn--outlined {
+    border-color: var(--craftforms-gray-300);
+    color: var(--craftforms-gray-700);
+    background: var(--craftforms-white);
+}
+
+.craftforms-admin-btn--outlined:hover:not(:disabled) {
+    border-color: var(--craftforms-primary-500);
+    color: var(--craftforms-primary-500);
+}
+
+.craftforms-admin-btn--primary {
+    background: var(--craftforms-primary-600);
+    color: var(--craftforms-white);
+}
+
+.craftforms-admin-btn--primary:hover:not(:disabled) {
+    background: var(--craftforms-primary-700);
+    color: var(--craftforms-white);
+}
+
+.craftforms-admin-btn--secondary {
+    background: var(--craftforms-white);
+    border-color: var(--craftforms-gray-300);
+    color: var(--craftforms-gray-700);
+}
+
+.craftforms-admin-btn--secondary:hover:not(:disabled) {
+    background: var(--craftforms-gray-50);
+    border-color: var(--craftforms-primary-500);
+    color: var(--craftforms-primary-600);
+}
+
+.craftforms-admin-btn--danger {
+    background: var(--craftforms-danger-500);
+    color: var(--craftforms-white);
+}
+
+.craftforms-admin-btn--danger:hover:not(:disabled) {
+    background: var(--craftforms-danger-600);
+}
+
+.craftforms-admin-btn--icon {
+    padding: var(--craftforms-space-2);
+    width: 2.5rem;
+    height: 2.5rem;
+    box-sizing: border-box;
+}
+
+/* Row action that needs its word next to the icon (e.g. Refund, so the
+   meaning doesn't rest on the red colour alone). */
+.craftforms-admin-btn--icon-text {
+    height: 2.5rem;
+    padding: 0 var(--craftforms-space-3);
+    box-sizing: border-box;
+    border-color: currentColor;
+}
+
+.craftforms-admin-btn--warning {
+    background: var(--craftforms-warning-500);
+    color: var(--craftforms-white);
+}
+
+.craftforms-admin-btn--warning:hover:not(:disabled) {
+    background: var(--craftforms-warning-600);
+}
+
+.craftforms-admin-btn--danger-icon {
+    color: var(--craftforms-danger-600);
+    background: transparent;
+}
+
+.craftforms-admin-btn--danger-icon:hover:not(:disabled) {
+    color: var(--craftforms-danger-600);
+}
+
+/* ================================
+   FORM CONTROLS
+   ================================ */
+
+.craftforms-admin-select {
+    padding: var(--craftforms-space-2);
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: var(--craftforms-radius-sm);
+    background: var(--craftforms-white);
+    font-size: var(--craftforms-text-sm);
+}
+
+.craftforms-admin-select:focus {
+    outline: 2px solid var(--craftforms-primary-600);
+    outline-offset: 1px;
+    border-color: var(--craftforms-primary-600);
+}
+
+/* ================================
+   SWITCH COMPONENT
+   ================================ */
+
+.craftforms-admin-switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-3);
+}
+
+.woocommerce_options_panel label.craftforms-admin-switch-wrapper {
+    margin: 0;
+    float: none;
+    width: unset;
+}
+
+.craftforms-admin-switch {
+    position: relative;
+    display: inline-block;
+    width: 3rem;
+    height: var(--craftforms-space-6);
+}
+
+.craftforms-admin-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.craftforms-admin-switch__slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--craftforms-gray-300);
+    transition: 0.4s;
+    border-radius: var(--craftforms-space-6);
+}
+
+.craftforms-admin-switch__slider:before {
+    position: absolute;
+    content: "";
+    height: 1.25rem;
+    width: 1.25rem;
+    left: 0.125rem;
+    bottom: 0.125rem;
+    background-color: var(--craftforms-white);
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+.craftforms-admin-switch input:checked + .craftforms-admin-switch__slider {
+    background-color: var(--craftforms-primary-600);
+}
+
+.craftforms-admin-switch input:checked + .craftforms-admin-switch__slider:before {
+    transform: translateX(1.5rem);
+}
+
+.craftforms-admin-switch__label {
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-700);
+    font-weight: var(--craftforms-font-medium);
+}
+
+/* ================================
+   MODAL STYLES
+   ================================ */
+
+.craftforms-admin-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99990;
+    padding: var(--craftforms-space-4);
+}
+
+.craftforms-admin-modal {
+    background: var(--craftforms-white);
+    border-radius: var(--craftforms-radius-lg);
+    box-shadow: var(--craftforms-shadow-lg);
+    width: 100%;
+    max-width: 42rem;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.craftforms-admin-modal--small {
+    max-width: 28rem;
+}
+
+.craftforms-admin-modal--large {
+    max-width: 56rem;
+}
+
+.craftforms-admin-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--craftforms-space-6);
+    border-bottom: 1px solid var(--craftforms-gray-200);
+}
+
+.craftforms-admin-modal__title {
+    font-size: var(--craftforms-text-xl);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-slate-800);
+    margin: 0;
+}
+
+.craftforms-admin-modal__close {
+    background: none;
+    border: none;
+    padding: var(--craftforms-space-2);
+    cursor: pointer;
+    color: var(--craftforms-gray-500);
+    border-radius: var(--craftforms-radius-sm);
+    transition: color 0.2s ease-in-out;
+}
+
+.craftforms-admin-modal__close:hover {
+    color: var(--craftforms-gray-700);
+}
+
+.craftforms-admin-modal__body {
+    padding: var(--craftforms-space-6);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.craftforms-adminmodal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 0 0 20px;
+}
+
+.craftforms-admin-modal__content {
+    margin-bottom: var(--craftforms-space-4);
+}
+
+.craftforms-admin-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--craftforms-space-3);
+    padding: var(--craftforms-space-6);
+    border-top: 1px solid var(--craftforms-gray-200);
+}
+
+.craftforms-admin-modal__footer--between {
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ================================
+   FORM CONTROLS (shared modal inputs)
+   ================================ */
+
+.craftforms-admin-label {
+    font-size: var(--craftforms-text-sm);
+    font-weight: var(--craftforms-font-medium);
+    color: var(--craftforms-slate-800);
+}
+
+.craftforms-admin-input {
+    padding: var(--craftforms-space-2);
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: var(--craftforms-radius-sm);
+    background: var(--craftforms-white);
+    font-size: var(--craftforms-text-sm);
+}
+
+.craftforms-admin-input:focus {
+    outline: 2px solid var(--craftforms-primary-600);
+    outline-offset: 1px;
+    border-color: var(--craftforms-primary-600);
+}
+
+.craftforms-admin-radio {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-slate-800);
+    cursor: pointer;
+}
+
+.craftforms-admin-radio input {
+    margin: 0;
+}
+
+.craftforms-admin-checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-slate-800);
+    cursor: pointer;
+}
+
+.craftforms-admin-checkbox input {
+    margin: 0;
+}
+
+.craftforms-admin-field-hint {
+    font-size: var(--craftforms-text-xs, 0.75rem);
+    color: var(--craftforms-slate-500, #64748b);
+    margin: 0 0 var(--craftforms-space-2);
+}
+
+.craftforms-orders-export__statuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--craftforms-space-2) var(--craftforms-space-4);
+}
+
+.craftforms-admin-error {
+    color: var(--craftforms-red-600, #dc2626);
+    font-size: var(--craftforms-text-sm);
+    margin: 0 0 var(--craftforms-space-4);
+}
+
+.craftforms-admin-export__dates {
+    display: flex;
+    gap: var(--craftforms-space-4);
+}
+
+.craftforms-admin-export__dates .craftforms-adminmodal-field {
+    flex: 1;
+}
+
+/* ================================
+   TABLE STYLES (shared across admin pages)
+   ================================ */
+
+.craftforms-admin-table-wrapper {
+    background: var(--craftforms-white);
+    border-radius: var(--craftforms-radius-md);
+    box-shadow: var(--craftforms-shadow-sm);
+    /* Never clip: a table wider than its card scrolls sideways (tables with
+       their own .craftforms-admin-table-scroll scroll inside that instead). */
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* A table wider than its card scrolls sideways inside it at any width, so
+   nothing is ever cut off. Only the table scrolls; the toolbar and
+   pagination around it stay put. Below 800px tables become lists instead
+   (see TABLE LIST VIEW). */
+.craftforms-admin-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+}
+
+.craftforms-admin-table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--craftforms-gray-50, #f9fafb);
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+}
+
+.craftforms-admin-search {
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 320px;
+}
+
+@media (max-width: 782px) {
+    .craftforms-admin-search {
+        max-width: none;
+        flex-basis: 100%;
+    }
+}
+
+.craftforms-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.craftforms-admin-table thead {
+    background: var(--craftforms-slate-50);
+}
+
+.craftforms-admin-table__col {
+    padding: var(--craftforms-space-4);
+    text-align: left;
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-gray-700);
+    border-bottom: 1px solid var(--craftforms-gray-200);
+}
+
+.craftforms-admin-table__row {
+    border-bottom: 1px solid var(--craftforms-gray-100);
+    transition: background-color 0.2s ease-in-out;
+}
+
+.craftforms-admin-table__row:hover {
+    background-color: var(--craftforms-gray-50);
+}
+
+/* Unread: bold text plus the Unread badge. A tinted row stopped meaning
+   anything once most rows were unread. */
+.craftforms-admin-table__row--unread .craftforms-admin-table__cell-meta {
+    color: var(--craftforms-gray-900);
+    font-weight: var(--craftforms-font-semibold);
+}
+
+/* Row with missing delivery config — critical warning */
+.craftforms-admin-table__row--missing-config .craftforms-admin-table__cell {
+    background-color: #fef2f2; /* danger-50 */
+}
+.craftforms-admin-table__row--missing-config:hover .craftforms-admin-table__cell {
+    background-color: #fee2e2; /* danger-100 */
+}
+
+.craftforms-admin-table__cell--delivery .craftforms-delivery-tag {
+    display: inline-block;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #374151;
+}
+.craftforms-admin-table__cell--delivery .craftforms-delivery-missing {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--craftforms-danger-500);
+    font-size: 12px;
+    font-weight: 500;
+}
+.craftforms-admin-table__cell--delivery .craftforms-delivery-label {
+    color: var(--craftforms-gray-500, #6b7280);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 4px;
+}
+.craftforms-admin-table__cell--delivery .craftforms-delivery-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 5px;
+    color: var(--craftforms-danger-500);
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+.craftforms-admin-table__cell {
+    background-color: var(--craftforms-white);
+    padding: var(--craftforms-space-4);
+    vertical-align: middle;
+    /* Break a word only when it can't fit on its own line. `anywhere` (and
+       word-break: break-word) also shrink a column's minimum width, which
+       broke names one letter per line on narrow screens. */
+    overflow-wrap: break-word;
+}
+
+/* Opt-in for cells holding long unbreakable tokens (URLs with GET params). */
+.craftforms-admin-table__cell--wrap-anywhere {
+    overflow-wrap: anywhere;
+}
+
+/* One line, full text in the title tooltip (referers, recipients, subjects). */
+.craftforms-admin-table__cell-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The ID column holds short numeric values — opt it out of the cell-level
+   word-breaking above so 4-5 digit IDs stay on a single line instead of being
+   broken mid-number. Shared across all admin tables (forms, submissions, email
+   logs, email templates, catalog, …). */
+.craftforms-admin-table__col--id,
+.craftforms-admin-table__cell--id {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    /* Shrink the column to its content width in auto-layout tables so a short
+       numeric ID doesn't absorb the table's leftover horizontal space. Tables
+       using a fixed layout (e.g. submissions) override this with an explicit
+       width at a higher specificity. */
+    width: 1%;
+}
+
+/* Muted, slightly smaller treatment for the numeric ID value, shared by every
+   admin table so IDs read consistently. */
+.craftforms-admin-table__id {
+    color: var(--cf-text-subtle, #646970);
+    font-size: 12px;
+}
+
+.craftforms-admin-table__cell-meta {
+    color: var(--craftforms-gray-500);
+    font-size: var(--craftforms-text-sm);
+}
+
+.craftforms-admin-table__cell-actions {
+    display: flex;
+    justify-content: end;
+    gap: var(--craftforms-space-2);
+}
+
+/* A cell value that opens the row — form / template / flow / catalog title, submission,
+   order and email-log date. One look in every table: dark, bold, underlined; on hover
+   the scheme's accent colour and no underline. Doubled class beats cell-meta's grey. */
+.craftforms-admin-table__link.craftforms-admin-table__link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-gray-900);
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--craftforms-gray-400);
+    text-underline-offset: 3px;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.craftforms-admin-table__link.craftforms-admin-table__link:hover,
+.craftforms-admin-table__link.craftforms-admin-table__link:focus-visible {
+    color: var(--craftforms-primary-600);
+    text-decoration: none;
+}
+
+.craftforms-admin-table__link.craftforms-admin-table__link:focus-visible {
+    outline: 2px solid var(--craftforms-primary-600);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Second line under a cell's main value (e.g. "3 steps" under a flow name). */
+.craftforms-admin-table__cell-sub {
+    margin-top: 2px;
+    color: var(--craftforms-gray-500);
+    font-size: 12px;
+}
+
+/* "Used In" cell: the two most recent places, one line each, then "+N more"
+   which opens the full list in a row under the form (FormsTable/UsagePanel). */
+.craftforms-admin-table__used-in-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 260px;
+}
+
+.craftforms-admin-table__used-in-list li {
+    margin: 0 0 2px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.craftforms-admin-table__used-in-type {
+    color: var(--craftforms-gray-500);
+    font-size: 12px;
+}
+
+.craftforms-used-in-toggle {
+    margin-top: 2px;
+    padding: 1px 8px;
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: 999px;
+    background: var(--craftforms-white);
+    color: var(--craftforms-primary-600);
+    font-size: 12px;
+    font-weight: var(--craftforms-font-medium);
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.craftforms-used-in-toggle:hover,
+.craftforms-used-in-toggle[aria-expanded="true"] {
+    border-color: var(--craftforms-primary-600);
+    background: var(--craftforms-primary-50);
+}
+
+.craftforms-used-in-toggle:focus-visible {
+    outline: 2px solid var(--craftforms-primary-600);
+    outline-offset: 2px;
+}
+
+.craftforms-admin-table__row--details,
+.craftforms-admin-table__row--details:hover {
+    background: none;
+}
+
+.craftforms-admin-table__cell.craftforms-admin-table__cell--details {
+    padding: 0 var(--craftforms-space-4) var(--craftforms-space-4);
+    background: var(--craftforms-white);
+}
+
+.craftforms-usage-panel {
+    border: 1px solid var(--craftforms-gray-200);
+    border-left: 3px solid var(--craftforms-primary-600);
+    border-radius: var(--craftforms-radius-md);
+    background: var(--craftforms-gray-50);
+    padding: var(--craftforms-space-3) var(--craftforms-space-4) var(--craftforms-space-4);
+    animation: craftforms-usage-panel-in 0.15s ease-out;
+}
+
+@keyframes craftforms-usage-panel-in {
+    from { opacity: 0; transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .craftforms-usage-panel { animation: none; }
+}
+
+.craftforms-usage-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--craftforms-space-2) var(--craftforms-space-3);
+}
+
+.craftforms-usage-panel__search {
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 320px;
+}
+
+.craftforms-usage-panel__types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.craftforms-usage-panel__chip,
+.craftforms-column-chip {
+    padding: 2px 10px;
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: 999px;
+    background: var(--craftforms-white);
+    color: var(--craftforms-gray-700);
+    font-size: 12px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.craftforms-usage-panel__chip span,
+.craftforms-column-chip span {
+    color: var(--craftforms-gray-500);
+    font-variant-numeric: tabular-nums;
+}
+
+.craftforms-usage-panel__chip[aria-pressed="true"],
+.craftforms-column-chip[aria-pressed="true"] {
+    border-color: var(--craftforms-primary-600);
+    background: var(--craftforms-primary-600);
+    color: var(--craftforms-white);
+}
+
+.craftforms-usage-panel__chip[aria-pressed="true"] span,
+.craftforms-column-chip[aria-pressed="true"] span {
+    color: inherit;
+    opacity: 0.8;
+}
+
+.craftforms-usage-panel__chip:focus-visible,
+.craftforms-column-chip:focus-visible {
+    outline: 2px solid var(--craftforms-primary-600);
+    outline-offset: 2px;
+}
+
+.craftforms-usage-panel__close {
+    margin-left: auto;
+}
+
+.craftforms-usage-panel__note,
+.craftforms-usage-panel__empty {
+    margin: var(--craftforms-space-3) 0 var(--craftforms-space-2);
+    color: var(--craftforms-gray-500);
+    font-size: 12px;
+}
+
+.craftforms-usage-panel__groups {
+    max-height: 340px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.craftforms-usage-panel__group + .craftforms-usage-panel__group {
+    margin-top: var(--craftforms-space-3);
+}
+
+.craftforms-usage-panel__group-title {
+    margin: 0 0 6px;
+    color: var(--craftforms-gray-700);
+    font-size: 12px;
+    font-weight: var(--craftforms-font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.craftforms-usage-panel__group-title span {
+    color: var(--craftforms-gray-500);
+    font-weight: normal;
+}
+
+/* Fixed-width columns so titles of any length line up; wide screens get two or three. */
+.craftforms-usage-panel__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.craftforms-usage-panel__item {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-3);
+    min-width: 0;
+    margin: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--craftforms-gray-200);
+    border-radius: var(--craftforms-radius-sm);
+    background: var(--craftforms-white);
+}
+
+.craftforms-usage-panel__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.craftforms-usage-panel__title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--craftforms-gray-900);
+    font-weight: var(--craftforms-font-medium);
+    text-decoration: none;
+}
+
+.craftforms-usage-panel__title:hover {
+    color: var(--craftforms-primary-600);
+    text-decoration: underline;
+}
+
+.craftforms-usage-panel__path {
+    flex: 1 1 100%;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--craftforms-gray-500);
+    font-size: 12px;
+}
+
+.craftforms-usage-panel__actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.craftforms-usage-panel__actions a {
+    color: var(--craftforms-primary-600);
+    text-decoration: none;
+}
+
+.craftforms-usage-panel__actions a:hover {
+    text-decoration: underline;
+}
+
+/* ================================
+   PAGE INTRO (one factual line under the page heading)
+   ================================ */
+
+.craftforms-admin-page-intro {
+    max-width: 72ch;
+    margin: var(--craftforms-space-3, 12px) 0 0;
+    color: var(--craftforms-gray-600, #4b5563);
+    font-size: var(--craftforms-text-sm, 13px);
+    line-height: 1.6;
+}
+
+/* ================================
+   BADGES (shared; page stylesheets used to carry their own copies)
+   ================================ */
+
+.craftforms-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+/* Semantic tones — use these (via <StatusBadge tone="…">). All text/background
+   pairs are ≥4.5:1. The colour-named modifiers below are legacy aliases. */
+.craftforms-badge--success,
+.craftforms-badge--green   { background-color: #dcfce7; color: #15803d; }
+.craftforms-badge--info,
+.craftforms-badge--blue    { background-color: #dbeafe; color: #1d4ed8; }
+.craftforms-badge--neutral,
+.craftforms-badge--gray    { background-color: var(--craftforms-gray-100, #f3f4f6); color: var(--craftforms-gray-600, #4b5563); }
+.craftforms-badge--warning,
+.craftforms-badge--amber   { background-color: #fef3c7; color: #92400e; }
+.craftforms-badge--danger,
+.craftforms-badge--red     { background-color: #fee2e2; color: #991b1b; }
+.craftforms-badge--purple  { background-color: #f3e8ff; color: #6b21a8; }
+
+/* Money in tables: weight marks it as the figure that matters; tabular
+   numerals keep amounts aligned down the column. */
+.craftforms-admin-table__money {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Badges are nowrap; long translated statuses inside cards opt into wrapping. */
+.craftforms-badge--wrap {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* ================================
+   PAGINATION (shared across admin pages)
+   ================================ */
+
+.craftforms-admin-table__pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--craftforms-space-4);
+    background: var(--craftforms-slate-50);
+    border-top: 1px solid var(--craftforms-gray-200);
+}
+
+.craftforms-admin-table__pagination-nav {
+    display: flex;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-admin-table__pagination-size {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-admin-table__pagination-info {
+    display: flex;
+    align-items: center;
+}
+
+/* ================================
+   EMPTY STATE & LOADING & ERROR (shared)
+   ================================ */
+
+.craftforms-admin-table-wrapper__empty,
+.craftforms-admin-table-wrapper__loading,
+.craftforms-admin-table-wrapper__error {
+    padding: 3rem;
+    text-align: center;
+    color: var(--craftforms-gray-500);
+    font-size: var(--craftforms-text-lg);
+}
+
+.craftforms-admin-table-wrapper__error {
+    color: var(--craftforms-danger-500);
+}
+
+.craftforms-admin-table-wrapper__error button {
+    margin-top: var(--craftforms-space-4);
+}
+
+/* ================================
+   MODAL DETAILS/SUMMARY SECTION (shared)
+   ================================ */
+
+.craftforms-admin__details {
+    margin-bottom: var(--craftforms-space-6);
+    border: 1px solid var(--craftforms-gray-200);
+    border-radius: var(--craftforms-radius-md);
+    overflow: hidden;
+}
+
+.craftforms-admin__details summary {
+    padding: var(--craftforms-space-4);
+    background: var(--craftforms-slate-50);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-gray-700);
+}
+
+.craftforms-admin__details summary:hover {
+    background: #f1f5f9;
+}
+
+.craftforms-admin__details-content {
+    padding: var(--craftforms-space-4);
+}
+
+/* ================================
+   MODAL METADATA DISPLAY (shared)
+   ================================ */
+
+.craftforms-admin__meta {
+    display: grid;
+    gap: var(--craftforms-space-4);
+}
+
+.craftforms-admin__meta-item {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: var(--craftforms-space-4);
+
+    &.column {
+        grid-template-columns: 1fr;
+    }
+}
+
+.craftforms-admin__meta-item > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--craftforms-space-3);
+    padding: var(--craftforms-space-2);
+    background: var(--craftforms-gray-50);
+    border-radius: var(--craftforms-radius-sm);
+}
+
+.craftforms-admin__meta-item span:first-child {
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-gray-700);
+}
+
+.craftforms-admin__meta-item span:last-child {
+    color: var(--craftforms-gray-500);
+    font-size: var(--craftforms-text-sm);
+    word-break: break-all;
+}
+
+/* ================================
+   MODAL PAGINATION (shared)
+   ================================ */
+
+.craftforms-admin__pagination {
+    padding: var(--craftforms-space-4) 0;
+    border-top: 1px solid var(--craftforms-gray-200);
+}
+
+.craftforms-admin__pagination > div {
+    display: flex;
+    gap: var(--craftforms-space-2);
+    justify-content: center;
+    align-items: center;
+}
+
+.craftforms-admin__pagination-counter {
+    padding: 0 var(--craftforms-space-2);
+    color: var(--craftforms-gray-700);
+    font-size: var(--craftforms-text-sm);
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+
+@media (max-width: 768px) {
+    /* Common responsive styles */
+
+    .craftforms-admin-table__pagination {
+        flex-direction: column;
+        gap: var(--craftforms-space-4);
+    }
+    .craftforms-admin-topbar {
+        flex-direction: column;
+        gap: var(--craftforms-space-4);
+        padding: var(--craftforms-space-4);
+    }
+
+    .craftforms-admin-wrapper__page {
+        padding: var(--craftforms-space-4);
+    }
+
+    .craftforms-admin-modal {
+        margin: var(--craftforms-space-2);
+    }
+
+    .craftforms-admin-modal__footer--between {
+        flex-direction: column;
+        gap: var(--craftforms-space-4);
+        align-items: stretch;
+    }
+
+    .craftforms-admin__meta-item {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================================
+   TABLE LIST VIEW (below 800px)
+
+   Rows become stacked items: the row's heading (title / name / ref) with the
+   bulk checkbox beside it, then "Label  value" lines taken from the column
+   headers, then the row actions on one line. Labels and roles are copied onto
+   the cells by helpers/responsive-tables.js (data-label, data-cf-role).
+   ================================ */
+
+@media (max-width: 799.98px) {
+    .craftforms-admin-table.craftforms-admin-table--listable,
+    .craftforms-admin-table--listable > tbody {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: auto !important;
+    }
+
+    /* Headers stay in the accessibility tree for the checkbox "select all",
+       but take no room. The select-all checkbox gets its own line. */
+    .craftforms-admin-table--listable > thead {
+        display: block;
+    }
+    .craftforms-admin-table--listable > thead > tr {
+        display: flex;
+        align-items: center;
+        min-height: 0;
+        border-bottom: 1px solid var(--cf-border);
+    }
+    .craftforms-admin-table--listable > thead th {
+        display: none;
+    }
+    .craftforms-admin-table--listable > thead th:has(input[type="checkbox"]) {
+        display: block;
+        width: auto !important;
+        padding: var(--cf-space-2) var(--cf-space-4);
+        border: 0;
+    }
+
+    .craftforms-admin-table--listable > tbody > tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: var(--cf-space-3);
+        row-gap: var(--cf-space-1);
+        padding: var(--cf-space-3) var(--cf-space-4);
+        border-bottom: 1px solid var(--cf-border);
+    }
+    .craftforms-admin-table--listable > tbody > tr:last-child {
+        border-bottom: 0;
+    }
+
+    .craftforms-admin-table--listable > tbody > tr > td {
+        display: grid;
+        grid-template-columns: minmax(88px, 34%) minmax(0, 1fr);
+        column-gap: var(--cf-space-3);
+        align-items: baseline;
+        flex: 1 1 100%;
+        width: auto !important;
+        max-width: 100%;
+        min-width: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: none;
+        font-size: var(--cf-font-sm);
+        overflow-wrap: anywhere;
+        white-space: normal;
+        text-align: left;
+    }
+    .craftforms-admin-table--listable > tbody > tr > td::before {
+        content: attr(data-label);
+        color: var(--cf-text-subtle);
+        font-size: var(--cf-font-xs);
+        font-weight: 500;
+        line-height: 1.6;
+    }
+    /* A cell whose column has no header shows its value full width. */
+    .craftforms-admin-table--listable > tbody > tr > td[data-label=""] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .craftforms-admin-table--listable > tbody > tr > td[data-label=""]::before {
+        content: none;
+    }
+    /* Empty or "—" values add nothing in a list; drop the line. */
+    .craftforms-admin-table--listable > tbody > tr > td:empty {
+        display: none;
+    }
+
+    /* Heading line: checkbox, then the title. */
+    .craftforms-admin-table--listable > tbody > tr > td[data-cf-role="select"] {
+        order: -2;
+        display: block;
+        flex: 0 0 auto;
+    }
+    .craftforms-admin-table--listable > tbody > tr > td[data-cf-role="select"]::before,
+    .craftforms-admin-table--listable > tbody > tr > td[data-cf-role="primary"]::before,
+    .craftforms-admin-table--listable > tbody > tr > td[data-cf-role="actions"]::before {
+        content: none;
+    }
+    .craftforms-admin-table--listable > tbody > tr > td[data-cf-role="primary"] {
+        order: -1;
+        display: block;
+        flex: 1 1 0;
+        margin-bottom: var(--cf-space-1);
+        font-size: var(--cf-font-md);
+        font-weight: 600;
+        color: var(--cf-text);
+    }
+
+    /* Row actions together at the bottom. */
+    .craftforms-admin-table--listable > tbody > tr > td[data-cf-role="actions"] {
+        order: 99;
+        display: block;
+        margin-top: var(--cf-space-2);
+    }
+    .craftforms-admin-table--listable > tbody > tr > td[data-cf-role="actions"] > * {
+        justify-content: flex-start;
+    }
+
+    /* Empty-state and other full-width rows. */
+    .craftforms-admin-table--listable > tbody > tr > td[data-cf-role="full"] {
+        display: block;
+    }
+    .craftforms-admin-table--listable > tbody > tr > td[data-cf-role="full"]::before {
+        content: none;
+    }
+
+    /* Values inside cells may not force width. */
+    .craftforms-admin-table--listable td code,
+    .craftforms-admin-table--listable td pre,
+    .craftforms-admin-table--listable td a {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        white-space: normal;
+    }
+    .craftforms-admin-table--listable .craftforms-admin-table__cell-truncate,
+    .craftforms-admin-table--listable > tbody > tr > td > * {
+        max-width: 100%;
+        min-width: 0;
+    }
+    /* A value is as wide as itself: a status badge is not stretched across the card. */
+    .craftforms-admin-table--listable > tbody > tr > td > * {
+        justify-self: start;
+    }
+}
+
+/* ================================
+   Table toolbar (search, filters, count) above an admin table card.
+   Orders, Bookings, Embed keys.
+   ================================ */
+
+.craftforms-orders-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 16px;
+    background: var(--craftforms-gray-50, #f9fafb);
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+}
+
+.craftforms-admin-table__total-count {
+    font-size: 13px;
+    color: var(--craftforms-gray-500, #6b7280);
+}
+
+/* ================================
+   Tab navigation
+   ================================ */
+
+.craftforms-records-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 var(--craftforms-space-5);
+    overflow-x: auto;
+    background: var(--craftforms-white);
+    border-bottom: 1px solid var(--craftforms-gray-200);
+}
+
+.craftforms-records-tabs__tab {
+    padding: 12px;
+    border-bottom: 2px solid transparent;
+    color: var(--craftforms-gray-600);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.craftforms-records-tabs__tab:hover {
+    color: var(--craftforms-gray-900);
+}
+
+.craftforms-records-tabs__tab--active {
+    border-bottom-color: var(--craftforms-primary-600);
+    color: var(--craftforms-gray-900);
+}
+
+.craftforms-tabs {
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    background: var(--craftforms-white, #fff);
+}
+
+/* More tabs than fit wrap onto another row: no scroller (an overflow box would
+   also clip the tabs' -1px overlap into a vertical scrollbar). */
+.craftforms-tabs__nav {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 16px;
+}
+
+.craftforms-tabs__nav > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/* Narrow screens: compact pills, so a wrapped second row still reads as tabs
+   (an underline floating between rows doesn't). */
+@media (max-width: 782px) {
+    .craftforms-tabs__nav {
+        gap: var(--craftforms-space-1);
+        padding: var(--craftforms-space-2);
+    }
+
+    .craftforms-tabs .craftforms-tabs__tab {
+        padding: var(--craftforms-space-2) var(--craftforms-space-3);
+        margin-bottom: 0;
+        border-bottom: 0;
+        border-radius: var(--craftforms-radius-sm);
+    }
+
+    .craftforms-tabs .craftforms-tabs__tab--active {
+        background: var(--craftforms-primary-50);
+        color: var(--craftforms-primary-700);
+    }
+}
+
+.craftforms-tabs__tab {
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--craftforms-gray-600, #4b5563);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.craftforms-tabs__tab:hover {
+    color: var(--craftforms-gray-900, #111827);
+}
+
+.craftforms-tabs__tab--active {
+    color: var(--craftforms-primary);
+    border-bottom-color: var(--craftforms-primary);
+    font-weight: 600;
+}
+/* ================================
+   PLAN QUOTAS
+   Only rendered when a host supplies a ceiling; a standalone install never
+   sees either of these.
+   ================================ */
+
+.craftforms-quota-counter {
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-600);
+    white-space: nowrap;
+}
+
+.craftforms-quota-notice {
+    margin: var(--craftforms-space-2) 0 0;
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-slate-800);
+    background: var(--craftforms-gray-100);
+    border: 1px solid var(--craftforms-gray-200);
+    border-radius: var(--craftforms-radius-sm);
+    padding: var(--craftforms-space-2) var(--craftforms-space-3);
+}
+
+/* An uploaded file that was deleted (Files screen, retention, privacy erasure). */
+.craftforms-admin-file-removed {
+    color: var(--craftforms-gray-500);
+    font-style: italic;
+}
+
+.craftforms-admin-table-toolbar .craftforms-admin-table__total-count {
+    font-size: 13px;
+    color: var(--craftforms-gray-500, #6b7280);
+}
+
+/* ================================
+   READ-ONLY ANSWER LIST (submission + order details)
+   ================================ */
+
+.craftforms-admin-submission__info {
+    margin: 0 0 var(--craftforms-space-6);
+}
+
+/* Read-only answers: label above value, plain text separated by a rule.
+   Grey boxed values looked like editable inputs. */
+.craftforms-admin-submission__field {
+    padding: var(--craftforms-space-3) 0;
+    border-bottom: 1px solid var(--craftforms-gray-100);
+}
+
+.craftforms-admin-submission__field:last-child {
+    border-bottom: 0;
+}
+
+.craftforms-admin-submission__field-label {
+    display: block;
+    font-size: var(--craftforms-text-sm);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-gray-600);
+    margin-bottom: var(--craftforms-space-1);
+}
+
+.craftforms-admin-submission__field-value {
+    margin: 0;
+    color: var(--craftforms-slate-800);
+    overflow-wrap: break-word;
+    white-space: pre-line;
+}
+
+/* Consent field: the wording agreed to, under "Agreed on …". */
+.craftforms-admin-submission__consent {
+    display: block;
+    margin-top: 6px;
+    padding-left: 10px;
+    border-left: 3px solid var(--craftforms-slate-200, #e2e8f0);
+    white-space: normal;
+}
+
+.craftforms-admin-submission__consent q {
+    display: block;
+    quotes: none;
+}
+
+.craftforms-admin-submission__consent small {
+    display: block;
+    margin-top: 4px;
+    color: var(--craftforms-slate-500, #64748b);
+}

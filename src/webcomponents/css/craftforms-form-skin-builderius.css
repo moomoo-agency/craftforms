@@ -1,0 +1,239 @@
+/* CraftForms — Builderius CSS form skin
+ *
+ * For sites on the Builderius CSS framework (all TemplateCraft templates). Picked as
+ * a block style ("Builderius CSS") next to Default and Modern, and loaded only when a
+ * form uses it.
+ *
+ * The framework already styles input, select, textarea, label and buttons, so this
+ * skin does NOT restyle them. It:
+ *   1. maps CraftForms' tokens to framework tokens (spacing, radius, colours), and
+ *   2. covers what the framework has no markup for: option cards and chips, the
+ *      datepicker input and popup, time slots, colour picker, repeater buttons,
+ *      error text, the submit button's own stylesheet, and
+ *   3. patches framework gaps found building the templates (select line-height,
+ *      label line-height and margin, fieldset background).
+ *
+ * Every framework token has a fallback, so a form switched to this skin on a site
+ * without the framework still looks reasonable.
+ */
+
+.wp-block-craftforms-form.is-style-builderius {
+
+    /* ── 1. Tokens ────────────────────────────────────────────────────────── */
+
+    --cf-color-invalid: var(--cf-form-error, var(--color--error--original, #c44d4d));
+    --cf-color-valid: var(--cf-form-success, var(--color--success--original, #51a88a));
+    --cf-color-error-text: var(--cf-color-invalid);
+
+    --cf-input-padding: var(--cf-form-input-padding, var(--spacing--sm, 0.5rem));
+    --cf-field-gap: var(--cf-form-field-gap, var(--spacing--xs, 0.375rem));
+    --cf-options-gap: var(--cf-form-options-gap, var(--spacing--xs, 0.5rem));
+    --cf-skin-form-gap: var(--spacing--block, 1rem);
+
+    --cf-input-border-color: var(--cf-form-border, var(--color--base--200, #c0c4c9));
+    --cf-input-border-radius: var(--cf-form-radius, var(--radius--xs, 4px));
+    --cf-focus-color: var(--cf-form-focus, var(--color--base--600, #1a1a1a));
+    --cf-input-font-size: var(--cf-form-font-size, inherit);
+
+    --cf-ts-border-color: var(--cf-input-border-color);
+    --cf-ts-border-radius: var(--cf-input-border-radius);
+    --cf-ts-bg: var(--color--base--50, #f9fafb);
+    --cf-ts-bg-checked: var(--cf-form-accent, var(--color--primary--600, #3b4ce2));
+    --cf-ts-color-checked: var(--cf-form-on-accent, var(--color--base--0, #fff));
+    --cf-ts-font-size: var(--cf-form-option-size, 0.875em);
+    --cf-option-font-size: var(--cf-form-option-size, 0.875em);
+
+    --cf-card-radius: var(--cf-form-card-radius, var(--radius--sm, var(--cf-input-border-radius)));
+    --cf-card-border-width: var(--cf-form-border-width, var(--border--width, 1px));
+    --cf-card-accent: var(--cf-form-accent, var(--color--primary--600, #3b4ce2));
+
+    --cf-gw-accent: var(--cf-form-accent, var(--color--primary--600, #3b4ce2));
+    --cf-gw-radius: var(--cf-form-card-radius, var(--radius--xs, 4px));
+    --cf-gw-border: var(--cf-input-border-color);
+    --cf-gw-bg: var(--color--base--0, #fff);
+    --cf-gw-bg-active: var(--color--base--50, #fafafa);
+
+    /* Time slots in the booking datepicker */
+    --cf-slot-radius: var(--radius--xs, 4px);
+    --cf-slot-border: var(--color--base--200, #e5e7eb);
+    --cf-slot-bg: var(--color--base--50, #fff);
+    --cf-slot-color: var(--text--color--content, #111827);
+    --cf-slot-border-hover: var(--color--primary--400, #9ca3af);
+    --cf-slot-bg-hover: var(--color--primary--50, #f3f4f6);
+    --cf-slot-bg-selected: var(--cf-form-accent, var(--color--primary--600, #3858e9));
+    --cf-slot-border-selected: var(--cf-form-accent, var(--color--primary--600, #3858e9));
+    --cf-slot-color-selected: var(--cf-form-on-accent, var(--color--base--0, #fff));
+    --cf-slot-bg-selected-hover: var(--color--primary--700, #213fd4);
+    --cf-slot-border-selected-hover: var(--color--primary--700, #213fd4);
+
+    font-family: var(--cf-form-font-family, var(--font--family, inherit));
+    color: var(--cf-form-text, var(--text--color--content, inherit));
+
+    /* ── 2. Field layout ──────────────────────────────────────────────────── */
+
+    .wp-block-craftforms-text-input-field,
+    .wp-block-craftforms-textarea-field,
+    .wp-block-craftforms-select-field,
+    .wp-block-craftforms-radio-field,
+    .wp-block-craftforms-checkboxes-field,
+    .wp-block-craftforms-booking-datepicker-field,
+    .wp-block-craftforms-file-field,
+    .wp-block-craftforms-range-slider-field,
+    .wp-block-craftforms-color-picker-field,
+    .wp-block-craftforms-repeater-field {
+        gap: var(--cf-field-gap);
+    }
+
+    /* Inputs fill their field like the framework's .contact-form. */
+    .wp-block-craftforms-text-input,
+    .wp-block-craftforms-textarea,
+    .wp-block-craftforms-select {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+    }
+
+    .wp-block-craftforms-textarea {
+        min-height: 7em;
+    }
+
+    /* ── 3. Framework gaps ────────────────────────────────────────────────── */
+
+    /* Labels: the framework's top margin spaces fields in a plain stacked form;
+       CraftForms spaces them with the block gap, so the margin would double it.
+       The 1.45× line-height leaves checkbox and radio text sitting low. */
+    .wp-block-craftforms-label {
+        margin-top: 0;
+        line-height: var(--font--line-height, 1.5);
+    }
+
+    /* Selects default to line-height: normal and come out shorter than inputs. */
+    .wp-block-craftforms-select {
+        line-height: inherit;
+    }
+
+    /* fieldset paints a background, a border and padding: grouping only here. */
+    fieldset {
+        background: none;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* The framework's "(*)" required marker would duplicate CraftForms' own. */
+    .wp-block-craftforms-label::after {
+        content: none;
+    }
+
+    /* ── 4. What the framework has no markup for ──────────────────────────── */
+
+    /* Datepicker and colour picker inputs: the framework's input look. */
+    .craftforms-datepicker-input,
+    .cf-cp-input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: var(--cf-input-padding);
+        border: var(--border--width, 1px) solid var(--cf-input-border-color);
+        border-radius: var(--cf-input-border-radius);
+        background-color: var(--color--base--50, #fff);
+        color: var(--text--color--content, inherit);
+        font: inherit;
+    }
+
+    .craftforms-datepicker-input:focus,
+    .cf-cp-input:focus {
+        outline: 2px solid var(--cf-focus-color);
+    }
+
+    /* The datepicker library sets Helvetica on its popup; use the site's type. */
+    craftforms-booking-datepicker .datepicker {
+        font-family: inherit;
+        border-radius: var(--radius--sm, 0.5rem);
+    }
+
+    craftforms-booking-datepicker .datepicker .datepicker__close-button,
+    craftforms-booking-datepicker .datepicker .datepicker__submit-button {
+        background-color: var(--button--filled-bg-enabled, var(--color--primary--600, #2f5bd3));
+        color: var(--button--filled-tx-enabled, #fff);
+        border-radius: var(--radius--xs, 0.25rem);
+    }
+
+    craftforms-booking-datepicker .datepicker .datepicker__close-button:hover,
+    craftforms-booking-datepicker .datepicker .datepicker__submit-button:hover {
+        background-color: var(--button--filled-bg-hovered, var(--color--primary--700, #2448b0));
+    }
+
+    craftforms-booking-datepicker .datepicker .datepicker__clear-button {
+        border-radius: var(--radius--xs, 0.25rem);
+    }
+
+    .craftforms-options-group {
+        gap: var(--cf-options-gap);
+    }
+
+    .cf-field-card .wp-block-craftforms-radio-option,
+    .cf-field-card .wp-block-craftforms-checkbox-option {
+        background-color: var(--color--base--0, #fff);
+        border-color: var(--cf-input-border-color);
+    }
+
+    .wp-block-craftforms-form-error {
+        color: var(--cf-color-error-text);
+        font-size: var(--cf-error-font-size, 0.875em);
+    }
+
+    .wp-block-craftforms-infoblock.is-layout-constrained > *,
+    .wp-block-craftforms-infoblock.is-layout-flow > * {
+        margin-block-start: 0;
+    }
+
+    /* Repeater: "add" as the framework's outlined button, "remove" as a ghost one. */
+    .cf-repeater-add {
+        padding: 0.35em 0.9em;
+        border: var(--border--width, 1px) solid var(--color--primary--600, currentColor);
+        border-radius: var(--radius--xs, 4px);
+        background: transparent;
+        color: var(--color--primary--600, inherit);
+        font-size: 0.875em;
+        font-weight: 600;
+        line-height: 1.4;
+
+        &:hover:not(:disabled) {
+            background: var(--color--primary--50, color-mix(in srgb, currentColor 6%, transparent));
+        }
+    }
+
+    .cf-repeater-remove {
+        padding: 0.2em 0.6em;
+        border: 0;
+        border-radius: var(--radius--xs, 4px);
+        background: transparent;
+        color: var(--cf-color-invalid);
+        font-size: 0.875em;
+        align-self: flex-end;
+    }
+
+    /* The submit button block ships its own colours (blue fill, 12px 24px padding).
+       Hand it back to the framework's button: the framework sets these custom
+       properties on every button, including the hover / pressed / disabled states.
+       The repeated class only lifts specificity above the block's own
+       ".is-style-fill:hover:not(:disabled)" rule. */
+    .wp-block-craftforms-submit-button.wp-block-craftforms-submit-button.wp-block-craftforms-submit-button {
+        color: var(--cf-form-button-text, var(--color-text, #fff));
+        background-color: var(--cf-form-button-bg, var(--background-color, #3b4ce2));
+        padding: var(--cf-form-button-padding, var(--spacing-block, 0.75rem) var(--spacing-inline, 1.25rem));
+        border: var(--border-width, 1px) var(--border-style, solid) var(--border-color, transparent);
+        border-radius: var(--cf-form-button-radius, var(--border-radius, 4px));
+        font-weight: var(--cf-form-button-font-weight, var(--font-weight, 600));
+        font-size: var(--font-size, inherit);
+        line-height: var(--font--line-height, inherit);
+        outline-color: var(--color--base--600, currentColor);
+    }
+
+    .wp-block-craftforms-submit-button.wp-block-craftforms-submit-button.is-style-outline {
+        --background-color: transparent;
+        --color-text: var(--button--outlined-tx-enabled, var(--color--primary--600));
+        --border-color: var(--button--outlined-br-enabled, var(--color--primary--600));
+    }
+}

@@ -1,0 +1,72 @@
+/* Signature Field pad */
+craftforms-signature,
+.craftforms-signature {
+    display: block;
+    width: 100%;
+}
+
+.craftforms-signature__pad {
+    position: relative;
+    width: 100%;
+    height: var(--cf-signature-height, 180px);
+    border: 1px dashed var(--cf-signature-border, #8c8f94);
+    border-radius: 6px;
+    background: var(--cf-signature-bg, #fff);
+    overflow: hidden;
+}
+
+.craftforms-signature__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none; /* drawing, not scrolling, while the finger is on the pad */
+    cursor: crosshair;
+}
+
+.craftforms-signature__hint {
+    position: absolute;
+    left: 16px;
+    bottom: 12px;
+    right: 16px;
+    padding-top: 6px;
+    border-top: 1px solid #dcdcde;
+    color: #8c8f94;
+    font-size: 13px;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 0.15s;
+}
+
+craftforms-signature.has-signature .craftforms-signature__hint {
+    opacity: 0;
+}
+
+.craftforms-signature__clear {
+    margin-top: 6px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+    opacity: 0.75;
+}
+
+.craftforms-signature__clear:hover:not(:disabled) {
+    opacity: 1;
+}
+
+.craftforms-signature__input {
+    display: none !important;
+}
+
+/* Invalid state from the form's validation (required and empty) — .invalid is put on
+   the field wrapper via data-attach-error-class. */
+.craftforms-signature-field.invalid .craftforms-signature__pad {
+    border-color: var(--cf-color-invalid, #cc1818);
+}
+
+.craftforms-signature-field.invalid .wp-block-craftforms-label {
+    color: var(--cf-color-invalid, #cc1818);
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/steps",
+  "title": "Steps",
+  "description": "Split the form into steps with Next and Back buttons. Add fields inside each step.",
+  "category": "craftforms",
+  "keywords": ["multi-step", "wizard", "pages"],
+  "parent": ["craftforms/form"],
+  "attributes": {
+    "layout": {
+      "type": "string",
+      "enum": ["classic", "conversational"],
+      "default": "classic"
+    },
+    "autoAdvance": {
+      "type": "boolean",
+      "default": false
+    },
+    "requireValid": {
+      "type": "boolean",
+      "default": true
+    },
+    "showTitles": {
+      "type": "boolean",
+      "default": true
+    },
+    "scrollToTop": {
+      "type": "boolean",
+      "default": true
+    },
+    "nextLabel": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "backLabel": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "providesContext": {
+    "craftforms/stepsLayout": "layout",
+    "craftforms/stepsShowTitles": "showTitles",
+    "craftforms/stepsNextLabel": "nextLabel",
+    "craftforms/stepsBackLabel": "backLabel"
+  },
+  "usesContext": ["craftforms/formClassName"],
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "multiple": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

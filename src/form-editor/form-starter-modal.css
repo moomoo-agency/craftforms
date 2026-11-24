@@ -1,0 +1,229 @@
+@import "../shared/cf-tokens.css";
+
+/**
+ * CraftForms Form Starter Modal Styles
+ * Styles for the starter template selection modal (form and email template editors)
+ */
+
+@import '../shared/starter-library.css';
+
+.craftforms-variation-placeholder {
+    padding: 20px;
+}
+
+.craftforms-variation-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.craftforms-variation-heading {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cf-text);
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+.craftforms-variation-picker {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.craftforms-variation-picker--single {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.craftforms-variation-option-wrapper {
+    position: relative;
+    display: flex;
+}
+
+.craftforms-variation-option {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px 16px !important;
+    text-align: center;
+    border: 2px solid var(--cf-border);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    min-height: 120px;
+    height: 100%;
+    width: 100%;
+    background: var(--cf-surface);
+    cursor: pointer;
+    position: relative;
+}
+
+.craftforms-variation-option:hover {
+    border-color: var(--cf-accent);
+    box-shadow: 0 2px 8px rgba(0, 115, 170, 0.2);
+    transform: translateY(-2px);
+}
+
+.craftforms-variation-option:active {
+    transform: translateY(0);
+}
+
+.craftforms-variation-option--primary {
+    border-color: var(--cf-accent);
+    background-color: var(--cf-accent-tint);
+
+    span {
+        color: var(--cf-on-accent);
+    }
+}
+
+.craftforms-variation-option--primary:hover {
+    border-color: var(--cf-accent-strong);
+    background-color: var(--cf-accent-tint);
+}
+
+.craftforms-variation-option:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.craftforms-variation-option .components-icon,
+.craftforms-variation-option svg {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    margin-bottom: 12px !important;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.craftforms-variation-title {
+    display: block !important;
+    font-weight: 600;
+    font-size: 13px;
+    margin: 0 !important;
+    color: var(--cf-text);
+    width: 100%;
+}
+
+.craftforms-variation-divider {
+    display: flex;
+    align-items: center;
+    margin: 32px 0;
+    position: relative;
+}
+
+.craftforms-variation-divider::before {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--cf-surface-sunken);
+}
+
+.craftforms-variation-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--cf-surface-sunken);
+}
+
+.craftforms-variation-divider-text {
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cf-text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .craftforms-variation-picker {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .craftforms-variation-picker {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .craftforms-variation-picker {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .craftforms-variation-option {
+        min-height: 100px;
+    }
+
+    .craftforms-variation-container {
+        max-width: 100%;
+    }
+}
+
+/* Loading state */
+.craftforms-variation-option:disabled::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--cf-accent);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: craftforms-spin 0.6s linear infinite;
+}
+
+@keyframes craftforms-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.craftforms-pro-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    /* The one PRO mark: dark text on gold, 7:1 (same as editor.css). */
+    background: var(--cf-pro-bg);
+    color: var(--cf-pro-text);
+    font-size: var(--cf-font-xs);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 1;
+    text-transform: uppercase;
+}
+
+.craftforms-variation-option--pro-locked {
+    opacity: 0.7;
+    cursor: pointer !important;
+    border-color: var(--cf-border-strong) !important;
+    background: var(--cf-surface-subtle) !important;
+}
+
+.craftforms-variation-option--pro-locked:hover {
+    border-color: var(--cf-border-strong) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ------------------------------------------------------------------
+ * The browse UI itself (cf-starter-*) is shared with the email, PDF and
+ * Catalog starter pickers; the craftforms-variation-* rules above are the
+ * older blank/import buttons those modals still use.
+ * ------------------------------------------------------------------ */
+

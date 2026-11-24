@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/layered-image",
+  "title": "Layered Image",
+  "description": "Product image viewer that composites a background plus PNG layers driven by form options — swap layer images or recolor layer shapes per choice, with a live preview saved to the order.",
+  "category": "craftforms",
+  "attributes": {
+    "images": {
+      "type": "array",
+      "default": []
+    },
+    "backgroundType": {
+      "type": "string",
+      "default": "none"
+    },
+    "background": {
+      "type": "object"
+    },
+    "backgroundColor": {
+      "type": "string"
+    },
+    "layers": {
+      "type": "array",
+      "default": []
+    },
+    "connectedForm": {
+      "type": "number"
+    },
+    "zoomEnabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "autoSwitchToPreview": {
+      "type": "boolean",
+      "default": true
+    },
+    "saveOnSubmit": {
+      "type": "boolean",
+      "default": false
+    },
+    "saveResultField": {
+      "type": "string",
+      "default": "layeredImg"
+    },
+    "previewLabel": {
+      "role": "content",
+      "type": "string",
+      "default": "Preview"
+    },
+    "canvasWidth": {
+      "type": "number"
+    },
+    "canvasHeight": {
+      "type": "number"
+    },
+    "thumbnailSize": {
+      "type": "number",
+      "default": 64
+    },
+    "aspectRatio": {
+      "type": "string",
+      "default": "1/1"
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": {
+      "background": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

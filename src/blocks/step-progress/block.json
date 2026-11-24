@@ -1,0 +1,75 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "craftforms/step-progress",
+	"title": "Step Progress",
+	"description": "Shows where the visitor is in a multi-step form: numbered steps, a bar, labels or “Step 2 of 4”.",
+	"category": "craftforms",
+	"keywords": [
+		"progress",
+		"steps",
+		"wizard"
+	],
+	"ancestor": [
+		"craftforms/form"
+	],
+	"attributes": {
+		"showLabels": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"clickable": {
+			"type": "boolean",
+			"default": true
+		},
+		"countText": {
+			"role": "content",
+			"type": "string",
+			"default": ""
+		},
+		"accentColor": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"styles": [
+		{
+			"name": "steps",
+			"label": "Numbered steps",
+			"isDefault": true
+		},
+		{
+			"name": "bar",
+			"label": "Bar"
+		},
+		{
+			"name": "labels",
+			"label": "Labels"
+		},
+		{
+			"name": "text",
+			"label": "Text only"
+		}
+	],
+	"editorScript": "craftforms-blocks",
+	"textdomain": "craftforms"
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/select",
+  "title": "Select (Simple)",
+  "description": "A select dropdown field for CraftForms",
+  "category": "craftforms",
+  "parent": [
+    "craftforms/select-field"
+  ],
+  "usesContext": [
+    "craftforms/fieldName",
+    "craftforms/fieldMultiple",
+    "craftforms/resourceId",
+    "craftforms/formInstanceId"
+  ],
+  "attributes": {
+    "fieldSource": { "type": "object", "default": {} },
+    "postSource": { "type": "object", "default": {} },
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "options": {
+      "type": "array",
+      "default": [
+        {
+          "label": "Option 1",
+          "value": "option1"
+        },
+        {
+          "label": "Option 2",
+          "value": "option2"
+        }
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": ""
+    },
+    "placeholder": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "multiple": {
+      "type": "boolean",
+      "default": false
+    },
+    "requiredMessage": {
+      "role": "content",
+      "type": "string"
+    },
+    "cfRequired": {
+      "type": "string"
+    },
+    "optionsSource": {
+      "type": "string",
+      "default": ""
+    },
+    "catalogItems": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "integer"
+      }
+    },
+    "catalogShowFree": { "type": "boolean", "default": true },
+    "catalogPriceVar": {
+      "type": "string",
+      "default": ""
+    },
+    "catalogPriceSuffix": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalTextTransform": true,
+      "__experimentalLetterSpacing": true
+    },
+    "shadow": true,
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

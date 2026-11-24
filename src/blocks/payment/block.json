@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/payment",
+  "title": "CraftForms Payment",
+  "description": "Enables online payments for a CraftForms form. Select a payment mode and configure gateway keys in CraftForms → Payment Settings.",
+  "category": "craftforms",
+  "attributes": {
+    "mode": {
+      "type": "string",
+      "default": "checkout"
+    },
+    "gateways": {
+      "type": "array",
+      "default": ["stripe"]
+    },
+    "stripeConnectionId": {
+      "type": "string",
+      "default": ""
+    },
+    "paypalConnectionId": {
+      "type": "string",
+      "default": ""
+    },
+    "connectionIds": {
+      "type": "object",
+      "default": {}
+    },
+    "customerMapping": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "example": {},
+  "supports": {
+    "html": false
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

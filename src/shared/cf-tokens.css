@@ -1,0 +1,71 @@
+/*
+ * CraftForms editor + settings tokens.
+ *
+ * One small vocabulary for the block editor, the form-editor modals, the
+ * catalog item editor and the WooCommerce product panel. Neutrals are WP
+ * core's admin greys; the accent follows the user's admin colour scheme via
+ * --wp-admin-theme-color. Status colours are AA on white for text and on
+ * their own tint for chips. Do not add one-off hexes in components: map them
+ * here or use an existing token.
+ */
+:root {
+	/* Accent (admin colour scheme). */
+	--cf-accent: var(--wp-admin-theme-color, #3858e9);
+	--cf-accent-strong: var(--wp-admin-theme-color-darker-10, #2145e6);
+	--cf-accent-tint: color-mix(in srgb, var(--cf-accent) 10%, #fff);
+	--cf-accent-border: color-mix(in srgb, var(--cf-accent) 35%, #fff);
+	--cf-on-accent: #fff;           /* text/icons on an accent or danger fill */
+
+	/* Neutrals (WP core). */
+	--cf-text: #1e1e1e;
+	--cf-text-muted: #50575e;      /* help text on white and on --cf-surface-subtle: ≥ 7:1 */
+	--cf-text-subtle: #646970;     /* secondary text on white: 5.7:1 */
+	--cf-border: #dcdcde;
+	--cf-border-strong: #949494;   /* input borders, 3:1 non-text */
+	--cf-surface: #fff;
+	--cf-surface-subtle: #f6f7f7;
+	--cf-surface-sunken: #f0f0f1;
+
+	/* Status. Text values are AA on white and on their tint. */
+	--cf-danger: #b32d2e;
+	--cf-danger-tint: #fcf0f1;
+	--cf-danger-border: #f0b8b9;
+	--cf-warning-text: #7a4a00;
+	--cf-warning-tint: #fcf9e8;
+	--cf-warning-border: #f0d77c;
+	--cf-success: #00703c;
+	--cf-success-tint: #edfaef;
+	--cf-success-border: #b8e6bf;
+	--cf-info-text: var(--cf-text);
+	--cf-info-tint: var(--cf-accent-tint);
+	--cf-info-border: var(--cf-accent-border);
+
+	/* PRO mark (one treatment everywhere). */
+	--cf-pro-bg: #f0c000;
+	--cf-pro-text: #1e1e1e;
+
+	/* Token chips: names (fields/variables) vs functions. Told apart by
+	   style, not hue. */
+	--cf-chip-bg: var(--cf-accent-tint);
+	--cf-chip-border: var(--cf-accent-border);
+	--cf-chip-text: var(--cf-text);
+	--cf-chip-fn-bg: var(--cf-surface-subtle);
+	--cf-chip-fn-border: var(--cf-border);
+	--cf-chip-fn-text: var(--cf-text);
+
+	/* Spacing (4px grid, matches Gutenberg). */
+	--cf-space-1: 4px;
+	--cf-space-2: 8px;
+	--cf-space-3: 12px;
+	--cf-space-4: 16px;
+	--cf-space-6: 24px;
+
+	/* Type. Nothing in settings UI goes below 12px. */
+	--cf-font-xs: 12px;
+	--cf-font-sm: 13px;
+	--cf-font-md: 14px;
+
+	--cf-radius: 2px;
+	--cf-radius-lg: 4px;
+	--cf-radius-pill: 999px;
+}

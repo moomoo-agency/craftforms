@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/catalog-listing",
+  "title": "CraftForms Catalog Listing",
+  "description": "Show several catalog items at once: cards with photo, price and a Book button (rooms, products), or a table of upcoming free dates and times (tours, events).",
+  "category": "craftforms",
+  "keywords": ["catalog", "rooms", "departures", "listing", "shop", "products"],
+  "attributes": {
+    "items": { "type": "array", "items": { "type": "number" }, "default": [] },
+    "view": { "type": "string", "enum": ["cards", "departures", "calendar"], "default": "cards" },
+    "switcher": { "type": "boolean", "default": false },
+    "days": { "type": "number", "default": 30 },
+    "maxRows": { "type": "number", "default": 50 },
+    "bookingPage": { "type": "number", "default": 0 },
+    "priceVar": { "type": "string", "default": "" },
+    "priceSuffix": { "role": "content", "type": "string", "default": "" },
+    "buttonText": { "role": "content", "type": "string", "default": "" },
+    "columns": { "type": "number", "default": 3 }
+  },
+  "styles": [
+    { "name": "default", "label": "Default", "isDefault": true },
+    { "name": "modern", "label": "Modern" },
+    { "name": "builderius", "label": "Builderius CSS" }
+  ],
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"],
+    "spacing": { "margin": true, "padding": true },
+    "typography": { "fontSize": true },
+    "color": { "text": true, "background": true }
+  },
+  "editorScript": "craftforms-blocks",
+  "editorStyle": "craftforms-catalog-listing",
+  "textdomain": "craftforms"
+}

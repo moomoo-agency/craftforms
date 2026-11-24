@@ -1,0 +1,142 @@
+/* Email Logs Admin Styles */
+
+/* Import base admin styles */
+@import 'general.css';
+
+.craftforms-admin-table--email-logs .craftforms-admin-table__col--actions {
+    width: 120px;
+    text-align: center;
+}
+
+.craftforms-admin-table--email-logs .craftforms-admin-table__col--select,
+.craftforms-admin-table--email-logs .craftforms-admin-table__cell--select {
+    width: 40px;
+    text-align: center;
+}
+
+/* Fixed layout so long recipients/subjects truncate instead of widening the
+   table; every column then needs an explicit width (the shared 1% ID width
+   would collapse under a fixed layout). The mobile card layout (display:block
+   below 640px) ignores all of this. */
+.craftforms-admin-table--email-logs {
+    table-layout: fixed;
+}
+
+.craftforms-admin-table--email-logs .craftforms-admin-table__col--id {
+    width: 84px;
+}
+
+.craftforms-admin-table--email-logs .craftforms-admin-table__col--date {
+    width: 160px;
+}
+
+.craftforms-admin-table--email-logs .craftforms-admin-table__col--sendto {
+    width: 20%;
+}
+
+.craftforms-admin-table--email-logs .craftforms-admin-table__col--subject {
+    width: 36%;
+}
+
+.craftforms-admin-table--email-logs .craftforms-admin-table__col--transport {
+    width: 130px;
+}
+
+.craftforms-admin-table--email-logs .craftforms-admin-table__col--status {
+    width: 110px;
+}
+
+/* Bulk action toolbar */
+.craftforms-admin-table__toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-3);
+    padding: var(--craftforms-space-2) var(--craftforms-space-4) var(--craftforms-space-3);
+}
+
+.craftforms-admin-table__toolbar-count {
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-600);
+    padding-inline-start: 1rem;
+}
+
+/* Email Log Modal */
+.craftforms-email-log-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.craftforms-email-log-modal__detail-row {
+    display: flex;
+    gap: 12px;
+}
+
+.craftforms-email-log-modal__detail-row strong {
+    min-width: 100px;
+    color: var(--craftforms-gray-700);
+}
+
+.craftforms-email-log-modal__content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.craftforms-email-log-modal__content h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--craftforms-gray-900);
+}
+
+.craftforms-email-log-modal__content pre {
+    text-wrap: auto;
+}
+
+.craftforms-email-log-modal__iframe {
+    width: 100%;
+    height: 350px;
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: 4px;
+    background: white;
+}
+
+.craftforms-email-log-modal__response-content {
+    background: var(--craftforms-gray-100);
+    padding: 16px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.5;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+    color: var(--craftforms-gray-900);
+    border: 1px solid var(--craftforms-gray-300);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.craftforms-email-log-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--craftforms-gray-300);
+}
+
+/* Table row status coloring */
+.craftforms-admin-table__row--success {
+    background-color: #f8fff9;
+}
+
+.craftforms-admin-table__row--fail {
+    background-color: #fff8f8;
+}
+
+.craftforms-admin-table__row--success:hover {
+    background-color: #f0fff1;
+}
+
+.craftforms-admin-table__row--fail:hover {
+    background-color: #fff0f0;
+}

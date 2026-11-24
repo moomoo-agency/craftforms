@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/picture-frame",
+  "title": "Picture Frame",
+  "description": "Live picture-frame preview: draws a mitered frame and an optional mat/mount around a main image, driven by form options — pick the frame style, mount colour and widths and see the framed result, with a 'view in a room' preview and the composite saved to the order.",
+  "category": "craftforms",
+  "attributes": {
+    "images": {
+      "type": "array",
+      "default": []
+    },
+    "connectedForm": {
+      "type": "number"
+    },
+    "frame": {
+      "type": "object",
+      "default": {}
+    },
+    "mount": {
+      "type": "object",
+      "default": {}
+    },
+    "print": {
+      "type": "object",
+      "default": {}
+    },
+    "scenes": {
+      "type": "array",
+      "default": []
+    },
+    "zoomEnabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "thumbnailSize": {
+      "type": "number",
+      "default": 64
+    },
+    "saveOnSubmit": {
+      "type": "boolean",
+      "default": true
+    },
+    "saveResultField": {
+      "type": "string",
+      "default": "framedImg"
+    },
+    "uploadField": {
+      "type": "string",
+      "default": ""
+    },
+    "uploadAllowedTypes": {
+      "type": "array",
+      "default": ["image/jpeg", "image/png"]
+    }
+  },
+  "supports": {
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

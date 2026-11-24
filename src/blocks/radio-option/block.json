@@ -1,0 +1,94 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/radio-option",
+  "title": "Radio Option",
+  "description": "A single radio button option within a radio field group",
+  "category": "craftforms",
+  "parent": ["craftforms/radio-field"],
+  "attributes": {
+    "label": {
+      "role": "content",
+      "type": "string",
+      "default": "Option"
+    },
+    "value": {
+      "type": "string",
+      "default": ""
+    },
+    "checked": {
+      "type": "boolean",
+      "default": false
+    },
+    "name": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "color": {
+      "type": "string",
+      "default": ""
+    },
+    "image": {
+      "type": "object",
+      "default": {}
+    },
+    "optionStyle": {
+      "type": "string",
+      "default": "default"
+    },
+    "optionShape": {
+      "type": "string",
+      "default": "square"
+    },
+    "annotation": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "description": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "facets": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "usesContext": [
+    "craftforms/radioFieldName",
+    "craftforms/radioFieldDisabled",
+    "craftforms/radioFieldRequired",
+    "craftforms/textSwatchAnnotationInside"
+  ],
+  "example": {
+    "attributes": {
+      "label": "Option 1",
+      "value": "option1"
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalTextTransform": true,
+      "__experimentalLetterSpacing": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

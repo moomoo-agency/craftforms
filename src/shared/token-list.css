@@ -1,0 +1,128 @@
+@import "./cf-tokens.css";
+
+/* Shared {{token}} list (src/shared/token-list.js). Native-Gutenberg scale:
+   13px body, 12px code, WP gray-700 secondary text (var(--cf-text-muted) on white = 7.4:1). */
+.cf-token-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cf-token-list__group {
+    margin: 0;
+}
+
+.cf-token-list__heading {
+    margin: 0 0 8px;
+    font-size: var(--cf-font-xs);
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--cf-text);
+}
+
+.cf-token-list__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--cf-border);
+    border-radius: 2px;
+}
+
+.cf-token-list__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px;
+}
+
+.cf-token-list__item + .cf-token-list__item {
+    border-top: 1px solid var(--cf-border);
+}
+
+.cf-token-list__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.cf-token-list__label {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--cf-text);
+    overflow-wrap: anywhere;
+}
+
+.cf-token-list__code {
+    padding: 0;
+    background: none;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--cf-text-muted);
+    /* <wbr> after "." and "_" gives the break points; anywhere is the last resort. */
+    overflow-wrap: break-word;
+}
+
+.cf-token-list__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+}
+
+.cf-token-list__note,
+.cf-token-list__empty {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--cf-text-muted);
+}
+
+.cf-token-list__status {
+    min-height: 1.5em;
+    margin: 0;
+    font-size: 12px;
+    color: var(--cf-text-muted);
+}
+
+.cf-token-list__status:empty {
+    min-height: 0;
+}
+
+/* Email/PDF Dynamic Data panel chrome around the list. */
+.craftforms-dynamic-data-panel .cf-dynamic-data-heading {
+    margin: 24px 0 8px;
+    font-size: var(--cf-font-xs);
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--cf-text);
+}
+
+.cf-dynamic-data-loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.cf-dynamic-data-hint {
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--cf-text-muted);
+}
+
+/* In a sidebar, a long list scrolls inside the panel instead of making the
+   panel thousands of pixels tall; search stays on top. */
+.interface-complementary-area .cf-token-list__scroll {
+    max-height: 440px;
+    overflow-y: auto;
+    margin-top: var(--cf-space-2);
+    padding-right: var(--cf-space-1);
+    border-top: 1px solid var(--cf-border);
+}

@@ -1,0 +1,48 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "craftforms/file-field",
+    "title": "File Upload Field",
+    "category": "craftforms",
+    "description": "A file upload field for your form.",
+    "keywords": ["file", "upload", "attachment"],
+    "editorScript": "craftforms-blocks",
+    "providesContext": {
+        "craftforms/fieldName":     "name",
+        "craftforms/fieldRequired": "required",
+        "craftforms/fieldMultiple": "multiple"
+    },
+    "attributes": {
+        "name":           { "type": "string",  "default": "" },
+        "label":          { "role": "content", "type": "string",  "default": "File Upload" },
+        "required":       { "type": "boolean", "default": false },
+        "multiple":       { "type": "boolean", "default": false },
+        "maxFiles":       { "type": "number",  "default": 1 },
+        "maxSizeMB":      { "type": "number",  "default": 5 },
+        "allowedTypes":   { "type": "array",   "default": ["image/jpeg","image/png","application/pdf"], "items": {"type": "string"} },
+        "placeholder":    { "role": "content", "type": "string",  "default": "" },
+        "errorRequired":  { "role": "content", "type": "string",  "default": "" },
+        "errorMaxSize":   { "role": "content", "type": "string",  "default": "" },
+        "errorFileTypes": { "role": "content", "type": "string",  "default": "" },
+        "errorMaxFiles":  { "role": "content", "type": "string",  "default": "" }
+    },
+    "example": {},
+    "supports": {
+        "html": false,
+        "align": true,
+        "layout": {
+            "default": { "type": "flex", "orientation": "vertical" },
+            "allowSwitching": false,
+            "allowOrientation": true,
+            "allowJustification": true,
+            "allowVerticalAlignment": true,
+            "allowWrap": true,
+            "allowSizingOnChildren": true,
+      "allowInheriting": false
+        },
+        "color": { "text": true, "background": true },
+        "spacing": { "margin": true, "padding": true, "blockGap": true },
+        "typography": { "fontSize": true }
+    },
+    "textdomain": "craftforms"
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/order-summary",
+  "title": "CraftForms Order Summary",
+  "description": "Shows a CraftForms order on the \"thank you\" page: status (updated live while a payment is confirmed), total, booking dates, documents, Add to calendar and Print. Reads the order reference from the cf_order URL parameter.",
+  "category": "craftforms",
+  "attributes": {
+    "previewToken": {
+      "type": "string",
+      "default": "",
+      "description": "Paste a real order_token here to preview live order data in the editor."
+    }
+  },
+  "example": {},
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms",
+  "styles": [
+    {
+      "name": "default",
+      "label": "Default",
+      "isDefault": true
+    },
+    {
+      "name": "modern",
+      "label": "Modern"
+    },
+    {
+      "name": "builderius",
+      "label": "Builderius CSS"
+    }
+  ],
+  "editorStyle": "craftforms-order-summary"
+}

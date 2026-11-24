@@ -1,0 +1,84 @@
+/* Frontend styles for submit button block
+ *
+ * The look (padding, colours, radius, weight) is wrapped in a zero-specificity
+ * :where() that skips the Unstyled skin, where the button carries
+ * wp-element-button and takes the theme's button styles instead. :where() keeps
+ * every rule at the specificity it always had, so existing overrides still win.
+ */
+.wp-block-craftforms-submit-button {
+    display: inline-block;
+}
+
+/* In a constrained layout (the form block on any theme.json theme) core centres
+   each child in the content column with margin: auto !important. Auto margins
+   compute to 0 on an inline-block, so the button sat at the left edge of the
+   full-width form while the fields sat in the column. This is the same column
+   edge, as a real length. Explicitly aligned buttons keep their own placement. */
+.is-layout-constrained > .wp-block-craftforms-submit-button:not(.alignleft):not(.alignright):not(.aligncenter):not(.alignwide):not(.alignfull) {
+    margin-inline-start: max(0px, calc((100% - var(--wp--style--global--content-size, 100%)) / 2)) !important;
+    margin-inline-end: auto !important;
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button {
+    border: none;
+    padding: var(--cf-form-button-padding, 12px 24px);
+    border-radius: var(--cf-form-button-radius, 4px);
+    font-weight: var(--cf-form-button-font-weight, 600);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-size: inherit;
+    /* Its own value, not the page's: a theme's body line-height (1.7 on Bricks)
+       made the button taller on some sites than on others and on the
+       full-screen form page. The block's Line height setting still wins. */
+    line-height: 1.25;
+}
+
+/* Fill style (default) */
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-fill {
+    /* --cf-form-button-bg, else the form's accent, else CraftForms' blue (FORM_STYLES.md). */
+    background-color: var(--cf-form-button-bg, var(--cf-form-accent, #007cba));
+    color: var(--cf-form-button-text, var(--cf-form-on-accent, #ffffff));
+    border: 2px solid var(--cf-form-button-bg, var(--cf-form-accent, #007cba));
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-fill:hover:not(:disabled) {
+    background-color: var(--cf-form-button-bg-hover, var(--cf-form-button-bg, var(--cf-form-accent, #005a87)));
+    border-color: var(--cf-form-button-bg-hover, var(--cf-form-button-bg, var(--cf-form-accent, #005a87)));
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-fill:focus:not(:disabled) {
+    outline: 2px solid var(--cf-form-focus, var(--cf-form-button-bg, var(--cf-form-accent, #007cba)));
+    outline-offset: 2px;
+}
+
+/* Outline style */
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-outline {
+    background-color: transparent;
+    color: var(--cf-form-button-bg, var(--cf-form-accent, #007cba));
+    border: 2px solid var(--cf-form-button-bg, var(--cf-form-accent, #007cba));
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-outline:hover:not(:disabled) {
+    background-color: var(--cf-form-button-bg, var(--cf-form-accent, #007cba));
+    color: var(--cf-form-button-text, var(--cf-form-on-accent, #ffffff));
+}
+
+:where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button.is-style-outline:focus:not(:disabled) {
+    outline: 2px solid var(--cf-form-focus, var(--cf-form-button-bg, var(--cf-form-accent, #007cba)));
+    outline-offset: 2px;
+}
+
+/* Disabled state */
+.wp-block-craftforms-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive styles */
+@media (max-width: 600px) {
+    :where(.wp-block-craftforms-form:not(.is-style-inherit)) .wp-block-craftforms-submit-button {
+        width: 100%;
+        padding: 14px 24px;
+    }
+}

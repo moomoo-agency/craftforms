@@ -1,0 +1,2004 @@
+@import "../shared/cf-tokens.css";
+
+/* ============================================================
+   Panel sidebar classes (form-editor.js, ConditionalLogic,
+   SmartVariables, PriceFormula)
+   ============================================================ */
+
+.cf-panel-description {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.cf-panel-btn-full {
+    width: 100%;
+}
+
+.cf-panel-btn-center {
+    width: 100%;
+    justify-content: center;
+}
+
+.cf-panel-btn-upgrade {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+}
+
+.cf-panel-spinner {
+    text-align: center;
+    padding: 20px;
+}
+
+.cf-panel-empty-state {
+    padding: 16px;
+    border: 1px dashed var(--cf-border);
+    border-radius: 4px;
+    text-align: center;
+    color: var(--cf-text-subtle);
+    margin-bottom: 12px;
+}
+
+.cf-panel-list {
+    margin-bottom: 12px;
+}
+
+.cf-panel-code {
+    font-size: var(--cf-font-xs);
+    /* Formulas are often written without spaces — let them wrap anywhere
+       instead of overflowing the sidebar. */
+    overflow-wrap: anywhere;
+}
+
+.cf-panel-code-url {
+    font-size: var(--cf-font-xs);
+    word-break: break-all;
+}
+
+/* ============================================================
+   Modal max-widths (applied via existing className on <Modal>)
+   ============================================================ */
+
+.craftforms-conditions-modal {
+    max-width: 680px;
+}
+
+.craftforms-transformations-modal {
+    max-width: 960px;
+    width: 95vw;
+}
+
+.craftforms-submission-settings-modal {
+    max-width: 560px;
+    width: 95vw;
+}
+
+.craftforms-action-settings-modal {
+    max-width: 600px;
+}
+
+.cf-modal-settings-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cf-modal-settings-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ============================================================
+   Modal shared classes
+   ============================================================ */
+
+.cf-modal-description {
+    font-size: 13px;
+    color: var(--cf-text-subtle);
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.cf-modal-empty-state {
+    padding: 24px;
+    border: 1px dashed var(--cf-border);
+    border-radius: 4px;
+    text-align: center;
+    color: var(--cf-text-subtle);
+    margin-bottom: 16px;
+}
+
+.cf-modal-list {
+    margin-bottom: 16px;
+}
+
+.cf-modal-section {
+    margin-bottom: 12px;
+}
+
+/* Small-caps section label — used in multiple modals */
+.cf-modal-section-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--cf-text-muted);
+    margin: 0 0 8px;
+}
+
+/* Modal footer — right-aligned buttons */
+.cf-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cf-border);
+}
+
+/* Modal footer — space-between layout (e.g. ConditionalLogicModal) */
+.cf-modal-footer-spaced {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cf-border);
+}
+
+/* Inline button group */
+.cf-modal-btn-group {
+    display: flex;
+    gap: 8px;
+}
+
+/* Warning text shown while editing is in progress */
+.cf-modal-warning {
+    flex: 1;
+    font-size: var(--cf-font-xs);
+    color: var(--cf-warning-text);
+    align-self: center;
+}
+
+/* Inline error below a form field */
+.cf-modal-error {
+    color: var(--cf-danger);
+    font-size: 12px;
+    margin: 4px 0 8px;
+}
+
+/* Utility */
+.cf-flex-1 {
+    flex: 1;
+}
+
+.cf-mt-16 {
+    margin-top: 16px;
+}
+
+/* ============================================================
+   TransformationsModal (Smart Variables)
+   ============================================================ */
+
+/* Two-column layout */
+.cf-modal-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    min-height: 300px;
+}
+
+.cf-modal-col-main {
+    flex: 0 0 60%;
+    min-width: 0;
+}
+
+.cf-modal-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.cf-modal-col-title {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.cf-modal-col-sidebar {
+    flex: 0 0 38%;
+    min-width: 0;
+    position: sticky;
+    top: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: var(--cf-surface-subtle);
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    padding: 16px;
+}
+
+.cf-modal-sidebar-hint {
+    font-size: 12px;
+    color: var(--cf-text-muted);
+    margin: 0 0 12px;
+    font-style: italic;
+}
+
+.cf-modal-chips-group {
+    margin-bottom: 16px;
+}
+
+.cf-modal-empty-text {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    margin: 0 0 12px;
+}
+
+/* Inline-editable form background box */
+.cf-modal-form-box {
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-lg);
+    padding: var(--cf-space-4);
+    margin-top: var(--cf-space-2);
+}
+
+/* Variable list item row */
+.cf-var-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 12px;
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background: var(--cf-surface);
+    cursor: pointer;
+}
+
+.cf-var-item__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cf-var-item__nameWrapper {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 8px;
+}
+
+.cf-var-item__name {
+    font-family: monospace;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.cf-var-item__preview {
+    color: var(--cf-text-subtle);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cf-var-item__actions {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+/* Numbered badge circle on each variable item */
+.cf-var-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: var(--cf-font-xs);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.cf-var-badge--expr {
+    background: var(--cf-surface-sunken);
+    color: var(--cf-text);
+}
+
+.cf-var-badge--table {
+    background: var(--cf-surface-sunken);
+    color: var(--cf-text);
+}
+
+.cf-var-badge--dynamic {
+    background: var(--cf-surface-sunken);
+    color: var(--cf-text);
+}
+
+/* Inline type/state tags (table, exposed) */
+.cf-var-tag {
+    font-size: var(--cf-font-xs);
+    border-radius: 10px;
+    padding: 1px 8px;
+    margin-left: 8px;
+    border: 1px solid;
+    flex-shrink: 0;
+}
+
+/*.cf-var-tag--table {
+    background: var(--cf-success-tint);
+    color: var(--cf-success);
+    border-color: var(--cf-success-border);
+}*/
+
+.cf-var-tag--exposed {
+    background: var(--cf-success-tint);
+    color: var(--cf-success);
+    border-color: var(--cf-success-border);
+}
+
+.cf-var-tag--dynamic {
+    background: var(--cf-surface-subtle);
+    color: var(--cf-text);
+    border-color: var(--cf-border);
+}
+
+/* Clickable copy chips in sidebar */
+.cf-chip {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-chip-bg);
+    color: var(--cf-chip-text);
+    font-size: var(--cf-font-xs);
+    font-family: monospace;
+    cursor: pointer;
+    margin: 4px 4px 4px 0;
+    border: 1px solid var(--cf-chip-border);
+    line-height: inherit;
+    transition: background 0.2s, color 0.2s;
+}
+
+.cf-chip:focus-visible {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: 1px;
+}
+
+.cf-chip--copied {
+    background: var(--cf-success-tint);
+    color: var(--cf-success);
+    border-color: var(--cf-success-border);
+}
+
+.cf-chip--fn {
+    background: var(--cf-chip-fn-bg);
+    color: var(--cf-chip-fn-text);
+    border-color: var(--cf-chip-fn-border);
+    border-radius: var(--cf-radius-lg);
+}
+.cf-chip--fn::before {
+    content: "ƒ";
+    margin-right: 4px;
+    font-style: italic;
+    color: var(--cf-text-subtle);
+}
+.cf-chip--fn.cf-chip--copied {
+    background: var(--cf-success-tint);
+    color: var(--cf-success);
+    border-color: var(--cf-success-border);
+}
+
+/* WooCommerce smart-variable chips: names, so the same style as field chips. */
+.cf-chip--wc {
+    background: var(--cf-chip-bg);
+    color: var(--cf-chip-text);
+    border-color: var(--cf-chip-border);
+}
+.cf-chip--wc.cf-chip--copied {
+    background: var(--cf-success-tint);
+    color: var(--cf-success);
+    border-color: var(--cf-success-border);
+}
+
+/* Variable form field group */
+.cf-modal-field-group {
+    margin-bottom: var(--cf-space-4);
+}
+
+/* Native controls in the variable form carry no bottom margin; space them like field groups. */
+.cf-var-form > .components-base-control {
+    margin-bottom: var(--cf-space-4);
+}
+
+.cf-modal-field-label {
+    display: block;
+    font-size: var(--cf-font-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--cf-text);
+    margin-bottom: var(--cf-space-2);
+}
+
+/* 16px between controls inside a variable / rule edit card, so a help line
+   never runs into the next label. */
+.cf-modal-form-box .components-base-control {
+    margin-bottom: var(--cf-space-4);
+}
+
+.cf-modal-form-box .components-base-control .components-base-control {
+    margin-bottom: 0;
+}
+
+/* Segmented single-choice control (variable type). */
+.cf-segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--cf-border-strong);
+    border-radius: var(--cf-radius);
+    overflow: hidden;
+}
+
+.cf-segmented__option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cf-space-1);
+    min-height: 32px;
+    padding: 0 var(--cf-space-3);
+    border: 0;
+    border-right: 1px solid var(--cf-border);
+    background: var(--cf-surface);
+    color: var(--cf-text);
+    font-size: var(--cf-font-sm);
+    cursor: pointer;
+}
+
+.cf-segmented__option:last-child {
+    border-right: 0;
+}
+
+.cf-segmented__option:hover:not(.is-checked):not(.is-locked) {
+    background: var(--cf-surface-subtle);
+}
+
+.cf-segmented__option.is-checked {
+    background: var(--cf-accent);
+    color: var(--cf-on-accent);
+    font-weight: 600;
+}
+
+.cf-segmented__option.is-locked {
+    color: var(--cf-text-subtle);
+    cursor: not-allowed;
+}
+
+.cf-segmented__option:focus-visible {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 1px var(--cf-on-accent);
+}
+
+/* Monospace input (variable name, expression) */
+.cf-mono,
+.cf-mono input,
+.cf-mono textarea {
+    font-family: monospace;
+}
+
+/* Form submit row inside variable editor */
+.cf-modal-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* Required field asterisk */
+.required {
+    color: var(--cf-danger);
+}
+
+/* Conditional variable rows (shared with catalog/wc-product) */
+.craftforms-conditional-var__row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    padding: 12px 12px;
+    background: var(--cf-surface);
+    margin-bottom: 8px;
+}
+
+.craftforms-conditional-var__row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.craftforms-conditional-var__row-label,
+.craftforms-conditional-var__then-label {
+    font-size: var(--cf-font-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cf-text-subtle);
+}
+
+/* ============================================================
+   ActionsLibraryModal
+   ============================================================ */
+
+/* Fixed width, so the modal doesn't shrink/jump while search filters the grid. */
+.craftforms-actions-library-modal {
+    width: min(760px, calc(100vw - 32px));
+    max-width: none;
+}
+
+.cf-library-section {
+    margin-top: 16px;
+}
+
+.cf-library-section__title {
+    margin: 0 0 4px;
+    font-size: var(--cf-font-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cf-text-subtle);
+}
+
+.cf-library-empty {
+    margin: 16px 0 0;
+    color: var(--cf-text-subtle);
+}
+
+/* Integration action settings (connection / remote lists / mapping / run-if) */
+.cf-int-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+}
+
+.cf-int-status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cf-surface-sunken);
+}
+
+.cf-int-status.is-ok::before {
+    background: var(--cf-success);
+}
+
+.cf-int-status.is-error::before {
+    background: var(--cf-danger);
+}
+
+.cf-int-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.cf-int-row > :first-child {
+    flex: 1;
+}
+
+.cf-int-error {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--cf-danger);
+}
+
+.cf-int-hint {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+}
+
+.cf-int-checklist {
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    background: var(--cf-surface);
+}
+
+.cf-int-checklist .components-checkbox-control {
+    margin-bottom: 8px;
+}
+
+.cf-modal-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.cf-library-item {
+    padding: 16px;
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    background-color: var(--cf-surface);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+
+.cf-library-item:hover {
+    border-color: var(--cf-accent);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cf-library-item.is-pro {
+    border-color: var(--cf-border);
+}
+
+.cf-library-item__header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.cf-library-item__icon {
+    font-size: 20px;
+    margin-right: 8px;
+    color: var(--cf-accent);
+}
+
+.cf-library-item.is-pro .cf-library-item__icon {
+    color: var(--cf-text-subtle);
+}
+
+.cf-library-item__title {
+    font-size: 14px;
+}
+
+.cf-library-item.is-pro .cf-library-item__title {
+    color: var(--cf-text-muted);
+}
+
+.cf-library-item__pro-badge {
+    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--cf-font-xs);
+    font-weight: 600;
+    color: var(--cf-pro-text);
+    background-color: var(--cf-pro-bg);
+    border-radius: 3px;
+    padding: 1px 4px;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.cf-library-item__desc {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* ============================================================
+   ActionSettingsModal
+   ============================================================ */
+
+.cf-modal-action-header {
+    margin-bottom: 16px;
+}
+
+.cf-modal-action-title-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.cf-modal-action-title-row h3 {
+    margin: 0;
+}
+
+.cf-modal-action-icon {
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+.cf-modal-action-desc {
+    font-size: 13px;
+    color: var(--cf-text-subtle);
+    margin: 0;
+}
+
+/* "info" field type */
+.cf-modal-info-field {
+    padding: 12px;
+    background-color: var(--cf-surface-sunken);
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.cf-modal-info-field-text {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+}
+
+/* "pro_upgrade" field type */
+.cf-modal-pro-upgrade {
+    text-align: center;
+    padding: 32px 16px;
+    background-color: var(--cf-surface-subtle);
+    border-radius: 4px;
+    border: 1px solid var(--cf-border);
+}
+
+.cf-modal-pro-icon {
+    display: block;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.cf-modal-pro-heading {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.cf-modal-pro-desc {
+    color: var(--cf-text-subtle);
+    margin-bottom: 16px;
+}
+
+/* Empty settings state */
+.cf-modal-no-settings {
+    padding: 20px;
+    text-align: center;
+    color: var(--cf-text-subtle);
+    background-color: var(--cf-surface-subtle);
+    border-radius: 4px;
+}
+
+/* Validation error box */
+.cf-modal-errors {
+    padding: 12px;
+    background-color: var(--cf-danger-tint);
+    border: 1px solid var(--cf-danger-border);
+    border-radius: 4px;
+    margin-top: 16px;
+    color: var(--cf-danger);
+}
+
+.cf-modal-error-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+/* ============================================================
+   SubmissionSettingsModal
+   ============================================================ */
+
+.cf-modal-section-mt {
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+.cf-modal-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.cf-modal-header-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+
+.cf-modal-trash-btn {
+    margin-bottom: 8px;
+}
+
+/* Locked (free plan) content */
+.cf-modal-locked {
+    text-align: center;
+    padding: 24px 0;
+}
+
+.cf-modal-locked-icon {
+    margin-bottom: 16px;
+}
+
+.cf-modal-locked-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.cf-modal-locked-desc {
+    font-size: 13px;
+    color: var(--cf-text-subtle);
+    margin: 0 0 20px;
+}
+
+.cf-modal-btn-group-center {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.cf-locked-upgrade-btn {
+    gap: 8px;
+}
+
+/* ============================================================
+   External API reference panel (inside SubmissionSettingsModal)
+   ============================================================ */
+
+.cf-ext-api {
+    margin-top: 20px;
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.cf-ext-api__title {
+    margin: 0 !important;
+    padding: 12px 16px;
+    background: var(--cf-surface-subtle);
+    border-bottom: 1px solid var(--cf-border);
+    font-size: 12px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cf-text-subtle) !important;
+}
+
+.cf-ext-api__endpoint {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--cf-border);
+    flex-wrap: wrap;
+}
+
+.cf-ext-api__endpoint-label {
+    font-size: var(--cf-font-xs);
+    font-weight: 600;
+    color: var(--cf-text-subtle);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.cf-ext-api__endpoint-url {
+    font-size: var(--cf-font-xs);
+    color: var(--cf-text);
+    word-break: break-all;
+    background: var(--cf-surface-sunken);
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+
+.cf-ext-api__curl-wrap {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--cf-border);
+}
+
+.cf-ext-api__curl-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.cf-ext-api__sub-label {
+    font-size: var(--cf-font-xs);
+    font-weight: 600;
+    color: var(--cf-text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.cf-ext-api__note {
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--cf-text-subtle);
+}
+
+.cf-ext-api__copy-btn.components-button {
+    height: 24px;
+    min-height: unset;
+    font-size: var(--cf-font-xs);
+    padding: 0 8px;
+}
+
+.cf-ext-api__curl {
+    margin: 0;
+    padding: 12px 12px;
+    background: var(--cf-text);
+    color: var(--cf-success);
+    font-size: var(--cf-font-xs);
+    line-height: 1.6;
+    border-radius: 3px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.cf-ext-api__fields {
+    padding: 12px 16px;
+    container-type: inline-size;
+}
+
+/* One grid for the whole list, rows share its columns (subgrid), so long field
+   names (often 30+ characters) get up to 60% of the width instead of running over
+   the type column, and every row lines up. */
+.cf-ext-api__field-list {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: fit-content(60%) max-content minmax(0, 1fr);
+    column-gap: 16px;
+}
+
+.cf-ext-api__field-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--cf-border);
+    align-items: baseline;
+}
+
+.cf-ext-api__field-row:last-child {
+    border-bottom: none;
+}
+
+.cf-ext-api__field-name {
+    font-family: monospace;
+    font-size: var(--cf-font-xs);
+    font-weight: 600;
+    color: var(--cf-text);
+    background: none;
+    padding: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cf-ext-api__field-type {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.cf-ext-api__field-rules {
+    font-size: var(--cf-font-xs);
+    color: var(--cf-text-muted);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Narrow window: name on its own line, type and rules below it. */
+@container (max-width: 480px) {
+    .cf-ext-api__field-list {
+        display: block;
+    }
+    .cf-ext-api__field-row {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 12px;
+        row-gap: 2px;
+    }
+    .cf-ext-api__field-name {
+        flex: 1 0 100%;
+    }
+}
+
+/* Select element inside its editor wrapper div should fill the full width */
+.wp-block-craftforms-select select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   Get Help Panel (sidebar)
+   ============================================================ */
+
+.cf-get-help-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.cf-get-help-panel__title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cf-text);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.cf-get-help-panel__text {
+    font-size: 13px;
+    color: var(--cf-text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.cf-get-help-panel__btn.components-button {
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.cf-get-help-panel__link.components-button {
+    align-self: center;
+}
+
+/* ============================================================
+   Get Help Modal
+   ============================================================ */
+
+.craftforms-get-help-modal {
+    max-width: 520px;
+}
+
+.cf-get-help-form__intro {
+    font-size: 13px;
+    color: var(--cf-text-muted);
+    margin: 0 0 20px;
+    line-height: 1.5;
+}
+
+.cf-get-help-form__note {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    margin: -12px 0 20px;
+    line-height: 1.5;
+}
+
+.cf-get-help-field {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cf-get-help-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cf-text);
+}
+
+.cf-get-help-required {
+    color: var(--cf-danger);
+}
+
+.cf-get-help-input,
+.cf-get-help-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    font-size: 13px;
+    border: 1px solid var(--cf-border);
+    border-radius: 3px;
+    color: var(--cf-text);
+    background: var(--cf-surface);
+    font-family: inherit;
+    transition: border-color 0.15s;
+}
+
+.cf-get-help-input:focus,
+.cf-get-help-textarea:focus {
+    outline: none;
+    border-color: var(--cf-accent);
+    box-shadow: 0 0 0 1px var(--cf-accent);
+}
+
+.cf-get-help-input.is-error,
+.cf-get-help-textarea.is-error {
+    border-color: var(--cf-danger);
+}
+
+.cf-get-help-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.cf-get-help-error {
+    font-size: 12px;
+    color: var(--cf-danger);
+}
+
+.cf-get-help-alert {
+    padding: 12px 16px;
+    background: var(--cf-danger-tint);
+    border: 1px solid var(--cf-danger-border);
+    border-radius: 3px;
+    color: var(--cf-danger);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* Success state */
+.cf-get-help-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px 8px;
+    gap: 12px;
+}
+
+.cf-get-help-success__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--cf-success-tint);
+    color: var(--cf-success);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.cf-get-help-success__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cf-text);
+}
+
+.cf-get-help-success__text {
+    margin: 0;
+    font-size: 13px;
+    color: var(--cf-text-muted);
+    max-width: 340px;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   Conditional Logic — shared rule item / editor classes
+   (used by field CL modal and image CL panel)
+   ============================================================ */
+
+/* ── Rule item card (collapsed view) ────────────────────────── */
+
+.cf-rule-item {
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    padding: 12px 12px;
+    margin-bottom: 8px;
+    background: var(--cf-surface);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.cf-rule-item__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.cf-rule-item__conditions {
+    font-size: 12px;
+    color: var(--cf-text);
+    line-height: 1.5;
+}
+
+.cf-rule-item__conditions--empty {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+}
+
+.cf-rule-item__condition-line {
+    display: block;
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    line-height: 1.5;
+}
+
+/* IF / AND / OR keywords: the same chip as the operator, so a rule scans as
+   [IF] field [is one of] value. Shared by Field conditions, image rules and flows. */
+.cf-rule-item__if-badge,
+.cf-rule-item__logic-badge {
+    display: inline-block;
+    margin-right: 4px;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: var(--cf-accent-tint);
+    color: var(--cf-accent);
+    font-size: var(--cf-font-xs);
+    font-weight: 700;
+    line-height: 17px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    vertical-align: 1px;
+}
+
+.cf-rule-item__operator {
+    font-weight: 600;
+    color: var(--cf-accent);
+    background: var(--cf-accent-tint);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+.cf-rule-item__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+    align-items: center;
+}
+
+.cf-rule-item__reorder {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 2px;
+}
+
+.cf-rule-item__btn.components-button {
+    padding: 4px 8px;
+    min-height: unset;
+    font-size: var(--cf-font-xs);
+}
+
+.cf-rule-item__target {
+    font-size: 12px;
+    color: var(--cf-text);
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+/* ── Image CL thumbnail (left column) ──────────────────────── */
+
+.cf-rule-item__thumb {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid var(--cf-border);
+    flex-shrink: 0;
+}
+
+.cf-rule-item__thumb-placeholder {
+    width: 44px;
+    height: 44px;
+    background: var(--cf-surface-sunken);
+    border-radius: 3px;
+    border: 1px solid var(--cf-border);
+    flex-shrink: 0;
+}
+
+/* ── Rule editor (expanded edit/add view) ──────────────────── */
+
+.cf-rule-editor {
+    border: 1px solid var(--cf-accent);
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--cf-accent-tint);
+}
+
+.cf-rule-editor__section {
+    margin-bottom: 12px;
+}
+
+.cf-rule-editor__label {
+    display: block;
+    font-size: var(--cf-font-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.cf-rule-editor__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cf-border);
+}
+
+/* ── Image picker (inside image rule editor) ───────────────── */
+
+.cf-rule-editor__image-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cf-rule-editor__image-preview {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--cf-border);
+    cursor: pointer;
+}
+
+.cf-rule-editor__image-placeholder {
+    width: 56px;
+    height: 56px;
+    background: var(--cf-surface-sunken);
+    border-radius: 4px;
+    border: 1px dashed var(--cf-border-strong);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cf-rule-editor__image-placeholder-icon {
+    font-size: 22px;
+    color: var(--cf-text-subtle);
+    line-height: 1;
+}
+
+.cf-rule-editor__image-btn.components-button {
+    font-size: 12px;
+}
+
+/* ── Condition row (inside rule editor) ────────────────────── */
+
+.cf-condition-row {
+    padding: 12px;
+    background: var(--cf-surface);
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.cf-condition-row__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.cf-condition-row__title {
+    font-size: var(--cf-font-xs);
+    font-weight: 600;
+    color: var(--cf-text-muted);
+    text-transform: uppercase;
+}
+
+.cf-condition-row__remove.components-button {
+    padding: 2px 8px;
+    min-height: unset;
+    font-size: var(--cf-font-xs);
+}
+
+.cf-condition-row__field {
+    margin-top: 8px;
+}
+
+.cf-condition-row__no-fields {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    margin: 0;
+}
+
+/* ── Value chips (field option toggles) ────────────────────── */
+
+.cf-value-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.cf-value-chips__label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: var(--cf-font-xs);
+    text-transform: uppercase;
+}
+
+.cf-value-chip {
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid var(--cf-border);
+    background: var(--cf-surface);
+    color: var(--cf-text);
+}
+
+.cf-value-chip--selected {
+    border-color: var(--cf-accent);
+    background: var(--cf-accent);
+    color: var(--cf-on-accent);
+}
+
+/* ── AND/OR logic toggle ───────────────────────────────────── */
+
+.cf-logic-toggle {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.cf-logic-toggle__label {
+    display: block;
+    font-size: var(--cf-font-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.cf-logic-toggle__buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.cf-logic-toggle__btn {
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    border: 1px solid var(--cf-border);
+    background: var(--cf-surface);
+    color: var(--cf-text);
+}
+
+.cf-logic-toggle__btn--active {
+    border-color: var(--cf-accent);
+    background: var(--cf-accent);
+    color: var(--cf-on-accent);
+}
+
+/* ── Add-condition tertiary button ─────────────────────────── */
+
+.cf-add-condition-btn.components-button {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* ── Image CL panel (sidebar InspectorControls) ────────────── */
+
+.cf-icl-hint {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    margin-top: 0;
+}
+
+.cf-icl-no-form {
+    font-size: 12px;
+    color: var(--cf-warning-text);
+    background: var(--cf-warning-tint);
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.cf-icl-loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.cf-icl-loading__text {
+    font-size: 12px;
+}
+
+.cf-icl-empty {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.cf-icl-list {
+    margin-bottom: 12px;
+}
+
+.cf-icl-add-btn.components-button {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Form CSS panel — a code field, so it gets code affordances: monospace, no
+   spellcheck squiggles, no autocorrect mangling a property name, and enough
+   height to see a rule without scrolling. */
+.craftforms-form-css-panel .craftforms-form-css-input textarea {
+	font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+	font-size: 12px;
+	line-height: 1.5;
+	tab-size: 2;
+	white-space: pre;
+	overflow-x: auto;
+}
+
+/* Core CodeMirror (wp.codeEditor) in the Form CSS panel — see CssCodeEditor.js. */
+.craftforms-form-css-panel .craftforms-form-css-input .CodeMirror {
+	border: 1px solid var(--cf-border-strong);
+	border-radius: 2px;
+	font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.craftforms-form-css-panel .craftforms-form-css-input .CodeMirror-focused {
+	border-color: var(--cf-accent);
+	box-shadow: 0 0 0 1px var(--cf-accent);
+}
+
+/* The hint dropdown is appended to <body>; keep it above the editor sidebar. */
+.CodeMirror-hints {
+	z-index: 100000;
+}
+
+/* Flow picker (PRO flow builder) in the Submit Actions panel */
+/* Sits below the actions: the flow runs after them (or instead of them). */
+.cf-flow-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cf-border);
+}
+
+.cf-flow-picker__heading {
+    margin: 0;
+    font-size: var(--cf-font-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--cf-text);
+}
+
+.cf-flow-picker .components-radio-control__group-wrapper,
+.cf-flow-picker .components-radio-control__option {
+    gap: 8px;
+}
+
+.cf-flow-picker__link {
+    font-size: 12px;
+}
+
+.cf-flow-picker__error {
+    margin: 0;
+    color: var(--cf-danger);
+    font-size: 12px;
+}
+
+.cf-actions-replaced {
+    opacity: 0.55;
+}
+
+.cf-flow-replaced-note {
+    color: var(--cf-warning-text);
+}
+
+/* Sidebar panel whose controls opt out of WP's default bottom margin
+   (__nextHasNoMarginBottom): the stack supplies even spacing instead. */
+.cf-panel-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Dependent options under a toggle, set apart from it. */
+.cf-panel-stack--group {
+    padding-top: 16px;
+    border-top: 1px solid var(--cf-border);
+}
+
+.cf-panel-stack .components-base-control__help {
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* Role smart variable (RoleRulesEditor) */
+.craftforms-role-var__label {
+    display: block;
+    font-weight: 600;
+    margin: 8px 0 8px;
+}
+.craftforms-role-var__hint {
+    font-size: 12px;
+    color: var(--cf-text-subtle);
+    margin: 8px 0 12px;
+}
+.craftforms-role-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.craftforms-role-picker__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+.craftforms-role-picker__chips:empty {
+    display: none;
+}
+.craftforms-role-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px 2px 12px;
+    border-radius: 12px;
+    background: var(--cf-warning-tint);
+    color: var(--cf-warning-text);
+    font-size: 12px;
+}
+.craftforms-role-chip--missing {
+    background: var(--cf-danger-tint);
+    color: var(--cf-danger);
+    font-family: monospace;
+}
+.craftforms-role-chip__note {
+    font-family: inherit;
+    font-size: var(--cf-font-xs);
+    opacity: .8;
+}
+.craftforms-role-chip__remove {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 4px;
+}
+.craftforms-role-picker__custom {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.craftforms-role-picker__custom input {
+    flex: 1;
+}
+
+.cf-var-badge--role {
+    background: var(--cf-surface-sunken);
+    color: var(--cf-text);
+}
+
+.cf-var-tag--role {
+    background: var(--cf-warning-tint);
+    color: var(--cf-warning-text);
+    border-color: var(--cf-warning-border);
+}
+
+.cf-get-help-panel__link.components-button.is-link {
+    font-size: 12px;
+    color: var(--cf-accent);
+    text-decoration: underline;
+}
+
+/* Field Links modal (FieldLinksModal.js) */
+.craftforms-field-links-modal .cf-field-links {
+    display: grid;
+    gap: var(--cf-space-3);
+}
+.craftforms-field-links-modal .cf-field-link {
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    padding: 12px;
+    background: var(--cf-surface);
+}
+.craftforms-field-links-modal .cf-field-link.is-disabled { opacity: .6; }
+/* Opened from a field: "Links for <field>" / "Other links in this form" */
+.craftforms-field-links-modal .cf-field-links__group {
+    margin: 0 0 var(--cf-space-2);
+    font-size: 13px;
+    font-weight: 600;
+}
+.craftforms-field-links-modal .cf-field-links__others-toggle {
+    margin-bottom: var(--cf-space-3);
+}
+.craftforms-field-links-modal .cf-field-link__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.craftforms-field-links-modal .cf-field-link__line .components-base-control { min-width: 180px; }
+.craftforms-field-links-modal .cf-field-link__word { color: var(--cf-text-muted); white-space: nowrap; }
+.craftforms-field-links-modal .cf-field-link__expression { margin-top: 12px; }
+.craftforms-field-links-modal .cf-field-link__expr-label { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.craftforms-field-links-modal .cf-field-link__expression input { font-family: Menlo, Consolas, monospace; }
+.craftforms-field-links-modal .cf-field-link__problems { margin: 8px 0 0; padding-left: 16px; color: var(--cf-danger); font-size: 12px; }
+.craftforms-field-links-modal .cf-field-link__hint { margin: 8px 0 0; color: var(--cf-text-subtle); font-size: 12px; }
+.craftforms-field-links-modal .cf-field-link__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 12px; }
+.craftforms-field-links-modal .cf-field-link__actions .components-toggle-control { margin: 0; }
+.cf-field-links-summary { margin: 0 0 12px; padding-left: 16px; font-size: 12px; }
+.cf-field-links-summary .is-disabled { opacity: .6; text-decoration: line-through; }
+
+/* ============================================================
+   Build price from options (price-from-options.js)
+   ============================================================ */
+
+.craftforms-price-formula-panel .cf-panel-btn-full + .cf-panel-btn-full {
+    margin-top: 8px;
+}
+
+.cf-price-builder {
+    margin: 0 0 20px;
+    padding: 16px;
+    border: 1px solid var(--cf-border);
+    border-radius: 2px;
+    background: var(--cf-surface);
+}
+
+.cf-price-builder__title {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--cf-text);
+}
+
+.cf-price-builder__text {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--cf-text-muted);
+    max-width: 65ch;
+}
+
+.cf-price-builder__fields {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    max-height: 220px;
+    overflow-y: auto;
+    border-top: 1px solid var(--cf-border);
+}
+
+.cf-price-builder__field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    margin: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--cf-border);
+    font-size: 13px;
+}
+
+.cf-price-builder__field-name {
+    font-weight: 600;
+    color: var(--cf-text);
+    overflow-wrap: anywhere;
+}
+
+.cf-price-builder__field-meta {
+    color: var(--cf-text-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+}
+
+.cf-price-builder__field-var {
+    grid-column: 1 / -1;
+    color: var(--cf-text-muted);
+}
+
+.cf-price-builder__field-var code,
+.cf-price-builder__formulas code {
+    padding: 1px 4px;
+    font-size: 12px;
+    background: var(--cf-surface-sunken);
+    border-radius: 2px;
+    overflow-wrap: anywhere;
+}
+
+.cf-price-builder__field-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 12px;
+    color: var(--cf-warning-text);
+}
+
+p.cf-price-builder__field-note {
+    margin: 0 0 12px;
+}
+
+.cf-price-builder__formulas {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 16px;
+    margin: 0 0 16px;
+    font-size: 13px;
+}
+
+.cf-price-builder__formulas dt {
+    color: var(--cf-text-muted);
+}
+
+.cf-price-builder__formulas dd {
+    margin: 0;
+    color: var(--cf-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.cf-price-builder__example-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--cf-text-muted);
+}
+
+.cf-price-builder__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cf-price-builder__pending {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--cf-text-muted);
+}
+
+.cf-price-builder__title:focus {
+    outline: none;
+}
+
+.cf-price-builder__title:focus-visible {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: 2px;
+}
+
+/* Locked (PRO) sidebar panel body — LockedFeature.js */
+.cf-locked-feature__value {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--cf-text);
+}
+
+.cf-locked-feature__mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-end: 8px;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: var(--cf-pro-bg);
+    color: var(--cf-text);
+    font-size: var(--cf-font-xs);
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1.6;
+    vertical-align: 1px;
+}
+
+.cf-locked-feature__mark svg path {
+    fill: currentColor;
+}
+
+.cf-locked-feature__example {
+    margin: 0 0 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--cf-text-muted);
+}
+
+.cf-locked-feature__example-label {
+    font-weight: 600;
+}
+
+/* What this form already has for the locked feature (stays stored, doesn't run). */
+.cf-locked-feature__existing {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--cf-pro-bg);
+    border-radius: 2px;
+    background: var(--cf-warning-tint);
+}
+
+.cf-locked-feature__existing-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--cf-text);
+}
+
+.cf-locked-feature__existing-code {
+    display: block;
+    margin-top: 8px;
+    padding: 2px 8px;
+    background: var(--cf-surface);
+    border-radius: 2px;
+    font-size: 12px;
+    color: var(--cf-text);
+    overflow-wrap: anywhere;
+}
+
+/* Business Hours: one day per block, times on a fixed two-column grid so the
+   closing time never wraps away from the opening time. */
+.craftforms-biz-hours__day {
+    padding: var(--cf-space-2) 0;
+    border-bottom: 1px solid var(--cf-border);
+}
+
+.craftforms-biz-hours__day:last-child {
+    border-bottom: 0;
+}
+
+.craftforms-biz-hours__range {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--cf-space-2);
+    margin-top: var(--cf-space-2);
+}
+
+.craftforms-biz-hours__range--break {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
+.craftforms-biz-hours__range--break > .craftforms-biz-hours__range {
+    margin-top: 0;
+}
+
+.craftforms-biz-hours__break-label {
+    font-size: var(--cf-font-xs);
+    color: var(--cf-text-subtle);
+}
+
+.craftforms-biz-hours__time {
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    padding: 0 var(--cf-space-2);
+    border: 1px solid var(--cf-border-strong);
+    border-radius: var(--cf-radius);
+    font-size: var(--cf-font-sm);
+}
+
+/* Submit action field warning, e.g. a merge tag in Send Email → From. */
+.cf-modal-field-warning {
+    color: #b45309;
+    font-weight: 500;
+}
+
+/* Full-screen link panel */
+.cf-share-link__urls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.cf-share-link__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    word-break: break-all;
+}
+
+.cf-share-link__note {
+    margin: 12px 0 0;
+    color: #757575;
+}
+
+.cf-after-submit__summary {
+    margin: 12px 0 8px;
+    color: #757575;
+}

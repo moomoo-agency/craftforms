@@ -1,0 +1,26 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "craftforms/qr-barcode",
+    "title": "QR Code / Barcode",
+    "category": "media",
+    "icon": "screenoptions",
+    "description": "A QR code or barcode rendered into the PDF at generation time. The value may contain merge tags (e.g. {{pdf.number}}) so each generated document is unique.",
+    "keywords": ["qr", "barcode", "code128", "ean", "upc", "pdf"],
+    "textdomain": "craftforms",
+    "attributes": {
+        "value":     { "type": "string", "default": "{{pdf.number}}" },
+        "symbology": { "type": "string", "default": "qrcode" },
+        "size":      { "type": "number", "default": 160 },
+        "barHeight": { "type": "number", "default": 60 },
+        "ecLevel":   { "type": "string", "default": "M" },
+        "color":     { "type": "string", "default": "#000000" },
+        "bgColor":   { "type": "string", "default": "#ffffff" },
+        "align":     { "type": "string", "default": "left" }
+    },
+    "supports": {
+        "html": false,
+        "spacing": { "margin": true, "padding": true }
+    },
+    "editorScript": "craftforms-blocks"
+}

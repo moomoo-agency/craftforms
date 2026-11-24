@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/all-form-data",
+  "title": "All Form Data",
+  "description": "Insert every submitted field at once — as a table, a bulleted list, or paragraphs — instead of hardcoding one {{field}} token per row. Fields left empty (including conditionally hidden ones) are skipped automatically, so nothing renders as a blank row. For email and PDF templates.",
+  "category": "craftforms",
+  "attributes": {
+    "format": {
+      "type": "string",
+      "default": "table"
+    },
+    "groupBySteps": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "html": false,
+    "spacing": { "margin": true, "padding": true }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

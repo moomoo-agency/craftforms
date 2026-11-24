@@ -1,0 +1,492 @@
+/* CraftForms "Upgrade to PRO" Page Styles */
+@import 'general.css';
+
+/*
+ * Gold and green accents live here rather than in general.css: they exist to make
+ * one marketing page feel like an offer, and nothing else in the admin should
+ * start borrowing them. Gold matches ProIcon's fill (#c8a000), green matches the
+ * "Request a Feature" button in the top bar.
+ */
+.craftforms-admin-wrapper__page {
+    --craftforms-gold-50: #fdfaec;
+    --craftforms-gold-100: #f6ecc0;
+    --craftforms-gold-300: #e3c751;
+    --craftforms-gold-500: #c8a000;
+    --craftforms-gold-600: #a98700;
+    --craftforms-gold-700: #7c6300;
+    --craftforms-green-50: #f2faeb;
+    --craftforms-green-200: #d3ecba;
+    --craftforms-green-500: #75be2b;
+    --craftforms-green-700: #4d7d1c;
+}
+
+/* ================================
+   SHARED BUTTONS
+   ================================ */
+
+.craftforms-upgrade-btn {
+    font-weight: var(--craftforms-font-semibold);
+}
+
+.craftforms-upgrade-btn--gold {
+    /* Dark text: white on gold-500 is 2.5:1, slate-800 is about 6.9:1. */
+    background: var(--craftforms-gold-500);
+    color: var(--craftforms-slate-800);
+    border-color: var(--craftforms-gold-500);
+}
+
+.craftforms-upgrade-btn--gold:hover,
+.craftforms-upgrade-btn--gold:focus {
+    background: var(--craftforms-gold-300);
+    border-color: var(--craftforms-gold-500);
+    color: var(--craftforms-slate-800);
+}
+
+.craftforms-upgrade-btn--outlined-gold {
+    background: var(--craftforms-white);
+    color: var(--craftforms-gold-700);
+    border-color: var(--craftforms-gold-500);
+}
+
+.craftforms-upgrade-btn--outlined-gold:hover,
+.craftforms-upgrade-btn--outlined-gold:focus {
+    background: var(--craftforms-gold-50);
+    border-color: var(--craftforms-gold-500);
+    color: var(--craftforms-gold-700);
+}
+
+.craftforms-upgrade-btn--lg {
+    padding: var(--craftforms-space-3) var(--craftforms-space-6);
+    font-size: var(--craftforms-text-base);
+}
+
+/* ================================
+   HERO
+   ================================ */
+
+.craftforms-upgrade-hero {
+    padding: var(--craftforms-space-8);
+    margin-bottom: var(--craftforms-space-8);
+    border: 1px solid var(--craftforms-gold-100);
+    border-radius: var(--craftforms-radius-lg);
+    background:
+        radial-gradient(120% 140% at 100% 0%, rgba(200, 160, 0, .14) 0%, rgba(200, 160, 0, 0) 55%),
+        linear-gradient(180deg, var(--craftforms-gold-50) 0%, var(--craftforms-white) 100%);
+    box-shadow: var(--craftforms-shadow-sm);
+}
+
+.craftforms-upgrade-hero__content {
+    max-width: 46rem;
+}
+
+.craftforms-upgrade-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+    padding: var(--craftforms-space-1) var(--craftforms-space-3);
+    margin-bottom: var(--craftforms-space-4);
+    border: 1px solid var(--craftforms-gold-300);
+    border-radius: 9999px;
+    background: var(--craftforms-white);
+    color: var(--craftforms-gold-700);
+    font-size: var(--craftforms-text-xs);
+    font-weight: var(--craftforms-font-semibold);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.craftforms-upgrade-hero__title {
+    margin: 0 0 var(--craftforms-space-3);
+    font-size: var(--craftforms-text-2xl);
+    font-weight: var(--craftforms-font-bold);
+    line-height: 1.25;
+    color: var(--craftforms-slate-800);
+}
+
+.craftforms-upgrade-hero__text {
+    margin: 0 0 var(--craftforms-space-6);
+    font-size: var(--craftforms-text-base);
+    line-height: 1.6;
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-upgrade-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--craftforms-space-3);
+    margin-bottom: var(--craftforms-space-4);
+}
+
+.craftforms-upgrade-hero__meta {
+    margin: 0;
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-500);
+}
+
+/* ================================
+   SECTIONS
+   ================================ */
+
+.craftforms-upgrade-section {
+    margin-bottom: var(--craftforms-space-8);
+}
+
+.craftforms-upgrade-section__title {
+    margin: 0 0 var(--craftforms-space-2);
+    font-size: var(--craftforms-text-xl);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-slate-800);
+}
+
+.craftforms-upgrade-section__intro {
+    margin: 0 0 var(--craftforms-space-6);
+    max-width: 44rem;
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-500);
+}
+
+.craftforms-upgrade-section__footnote {
+    margin: var(--craftforms-space-4) 0 0;
+    font-size: var(--craftforms-text-sm);
+}
+
+.craftforms-upgrade-section__footnote a {
+    color: var(--craftforms-gold-700);
+    font-weight: var(--craftforms-font-medium);
+    text-decoration: none;
+}
+
+.craftforms-upgrade-section__footnote a:hover {
+    color: var(--craftforms-gold-600);
+    text-decoration: underline;
+}
+
+/* ================================
+   FEATURE GRID
+   ================================ */
+
+.craftforms-upgrade-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--craftforms-space-4);
+}
+
+.craftforms-upgrade-feature {
+    padding: var(--craftforms-space-5);
+    background: var(--craftforms-white);
+    border: 1px solid var(--craftforms-gray-200);
+    border-radius: var(--craftforms-radius-lg);
+    box-shadow: var(--craftforms-shadow-sm);
+    transition: border-color .15s ease-in-out, transform .15s ease-in-out;
+}
+
+.craftforms-upgrade-feature:hover {
+    border-color: var(--craftforms-gold-300);
+    transform: translateY(-2px);
+}
+
+.craftforms-upgrade-feature__title {
+    display: flex;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+    margin: 0 0 var(--craftforms-space-2);
+    font-size: var(--craftforms-text-base);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-slate-800);
+}
+
+/* Without this the icon is a shrinkable flex item, so cards whose title wraps to a
+   second line render a visibly smaller crown than their single-line neighbours. */
+.craftforms-upgrade-feature__title > svg,
+.craftforms-upgrade-hero__eyebrow > svg,
+.craftforms-upgrade-table thead .craftforms-upgrade-table__pro-col > svg {
+    flex: 0 0 auto;
+}
+
+.craftforms-upgrade-feature__desc {
+    margin: 0;
+    font-size: var(--craftforms-text-sm);
+    line-height: 1.55;
+    color: var(--craftforms-gray-500);
+}
+
+/* ================================
+   FREE VS PRO TABLE
+   ================================ */
+
+.craftforms-upgrade-table__scroll {
+    overflow-x: auto;
+    border: 1px solid var(--craftforms-gray-200);
+    border-radius: var(--craftforms-radius-lg);
+    background: var(--craftforms-white);
+    box-shadow: var(--craftforms-shadow-sm);
+}
+
+.craftforms-upgrade-table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: var(--craftforms-text-sm);
+}
+
+.craftforms-upgrade-table th,
+.craftforms-upgrade-table td {
+    padding: var(--craftforms-space-3) var(--craftforms-space-4);
+    text-align: left;
+    border-bottom: 1px solid var(--craftforms-gray-100);
+}
+
+.craftforms-upgrade-table thead th {
+    background: var(--craftforms-gray-50);
+    color: var(--craftforms-gray-700);
+    font-weight: var(--craftforms-font-semibold);
+    white-space: nowrap;
+}
+
+.craftforms-upgrade-table tbody th {
+    font-weight: var(--craftforms-font-medium);
+    color: var(--craftforms-slate-800);
+}
+
+.craftforms-upgrade-table tbody tr:last-child th,
+.craftforms-upgrade-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.craftforms-upgrade-table thead th:not(:first-child),
+.craftforms-upgrade-table tbody td {
+    width: 30%;
+}
+
+/* The PRO column is the point of the table — tint it end to end. */
+.craftforms-upgrade-table__pro-col {
+    background: var(--craftforms-gold-50);
+}
+
+.craftforms-upgrade-table thead .craftforms-upgrade-table__pro-col {
+    display: table-cell;
+    background: var(--craftforms-gold-100);
+    color: var(--craftforms-gold-700);
+}
+
+/* Icon + label in the PRO header cell, without breaking table-cell layout. */
+.craftforms-upgrade-table thead .craftforms-upgrade-table__pro-col > svg {
+    vertical-align: -2px;
+    margin-right: var(--craftforms-space-1);
+}
+
+.craftforms-upgrade-table__yes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+}
+
+.craftforms-upgrade-table__yes--free {
+    background: var(--craftforms-green-50);
+    color: var(--craftforms-green-700);
+}
+
+.craftforms-upgrade-table__yes--pro {
+    background: var(--craftforms-gold-500);
+    color: var(--craftforms-slate-800);
+}
+
+.craftforms-upgrade-table__no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--craftforms-gray-300);
+}
+
+.craftforms-upgrade-table__note {
+    color: var(--craftforms-gray-600);
+}
+
+/* ================================
+   PLANS
+   ================================ */
+
+.craftforms-upgrade-plans {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--craftforms-space-6);
+}
+
+.craftforms-upgrade-plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 300px;
+    max-width: 380px;
+    padding: var(--craftforms-space-6);
+    background: var(--craftforms-white);
+    border: 1px solid var(--craftforms-gray-200);
+    border-radius: var(--craftforms-radius-lg);
+    box-shadow: var(--craftforms-shadow-sm);
+}
+
+.craftforms-upgrade-plan--featured {
+    border-color: var(--craftforms-gold-300);
+    background: linear-gradient(180deg, var(--craftforms-gold-50) 0%, var(--craftforms-white) 60%);
+}
+
+.craftforms-upgrade-plan__badge {
+    position: absolute;
+    top: calc(-1 * var(--craftforms-space-3));
+    right: var(--craftforms-space-6);
+    padding: var(--craftforms-space-1) var(--craftforms-space-3);
+    border-radius: 9999px;
+    background: var(--craftforms-gold-500);
+    color: var(--craftforms-slate-800);
+    font-size: var(--craftforms-text-xs);
+    font-weight: var(--craftforms-font-semibold);
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+.craftforms-upgrade-plan__name {
+    margin: 0 0 var(--craftforms-space-2);
+    font-size: var(--craftforms-text-lg);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-slate-800);
+}
+
+.craftforms-upgrade-plan__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--craftforms-space-2);
+    margin-bottom: var(--craftforms-space-3);
+}
+
+.craftforms-upgrade-plan__price {
+    flex-wrap: wrap;
+    row-gap: 0;
+}
+
+.craftforms-upgrade-plan__price strong {
+    font-size: var(--craftforms-text-2xl);
+    font-weight: var(--craftforms-font-bold);
+    color: var(--craftforms-slate-800);
+}
+
+/* Secondary currency: present but clearly subordinate to the EUR figure. */
+.craftforms-upgrade-plan__price-alt {
+    font-size: var(--craftforms-text-sm);
+    font-weight: var(--craftforms-font-medium);
+    color: var(--craftforms-gray-500, #6b7280);
+}
+
+.craftforms-upgrade-plan__price-period {
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-500);
+}
+
+.craftforms-upgrade-plan__tagline {
+    margin: 0 0 var(--craftforms-space-5);
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-500);
+}
+
+.craftforms-upgrade-plan__features {
+    list-style: none;
+    margin: 0 0 var(--craftforms-space-6);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-upgrade-plan__features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--craftforms-space-2);
+    margin: 0;
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-upgrade-plan__features li svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--craftforms-green-500);
+}
+
+/* Keep the CTA flush to the bottom so cards of unequal length still line up. */
+.craftforms-upgrade-plan > .craftforms-upgrade-btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* ================================
+   ACTIVATION STEPS
+   ================================ */
+
+.craftforms-upgrade-steps {
+    list-style: none;
+    counter-reset: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--craftforms-space-4);
+    margin: 0;
+    padding: var(--craftforms-space-6);
+    border: 1px solid var(--craftforms-green-200);
+    border-radius: var(--craftforms-radius-lg);
+    background: var(--craftforms-green-50);
+}
+
+.craftforms-upgrade-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-2);
+    margin: 0;
+}
+
+.craftforms-upgrade-step strong {
+    font-size: var(--craftforms-text-sm);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-green-700);
+}
+
+.craftforms-upgrade-step span {
+    font-size: var(--craftforms-text-sm);
+    line-height: 1.55;
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-upgrade-steps__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--craftforms-space-3);
+    margin-top: var(--craftforms-space-5);
+}
+
+@media screen and (max-width: 782px) {
+    .craftforms-upgrade-hero {
+        padding: var(--craftforms-space-6);
+    }
+
+    .craftforms-upgrade-plan {
+        max-width: none;
+    }
+}
+
+/* Features that fit what the owner said the site is for (Getting Started's goal). */
+.craftforms-upgrade-feature.is-for-you {
+    border-color: var(--craftforms-primary-600, #2271b1);
+}
+
+.craftforms-upgrade-feature__for-you {
+    margin-left: auto;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--craftforms-primary-100, #eaf0fd);
+    color: var(--craftforms-primary-700, #135e96);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}

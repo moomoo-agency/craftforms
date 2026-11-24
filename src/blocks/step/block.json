@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/step",
+  "title": "Step",
+  "description": "One step of a multi-step form. Fields placed here show together on one screen.",
+  "category": "craftforms",
+  "parent": ["craftforms/steps"],
+  "attributes": {
+    "stepId": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "progressLabel": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "nextLabel": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "backLabel": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "rules": {
+      "type": "array",
+      "default": []
+    },
+    "defaultGoTo": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "usesContext": [
+    "craftforms/formClassName",
+    "craftforms/formInstanceId",
+    "craftforms/stepsLayout",
+    "craftforms/stepsShowTitles",
+    "craftforms/stepsNextLabel",
+    "craftforms/stepsBackLabel"
+  ],
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "anchor": true,
+    "spacing": {
+      "padding": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

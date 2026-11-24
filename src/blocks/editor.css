@@ -1,0 +1,934 @@
+@import "../shared/cf-tokens.css";
+
+/**
+ * CraftForms Block Editor Customizations
+ */
+
+/* Reduce CraftForms block icons to 16px (from 24px default) */
+.block-editor-block-types-list__item[data-id^="craftforms/"] .block-editor-block-icon,
+.block-editor-block-card__title .block-editor-block-icon {
+    transform: scale(0.667);
+    transform-origin: center center;
+}
+
+/* Outline icons (fill="none", drawn with strokes: Consent, Date, Time, Phone…): the
+   editor sets fill: currentColor on every block icon's svg, which fills the outline
+   in solid, a black square. Keep them outlines wherever a block icon shows. */
+.block-editor-block-icon svg[fill="none"],
+.block-editor-block-card .block-editor-block-icon svg[fill="none"],
+.block-editor-list-view-block-select-button svg[fill="none"],
+.block-editor-block-switcher__toggle svg[fill="none"] {
+    fill: none;
+}
+
+/* Maintain proper spacing in block inserter */
+.block-editor-block-types-list__item[data-id^="craftforms/"] .block-editor-block-icon {
+    margin: 0 auto;
+}
+
+.craftforms-range-slider-wrapper craftforms-range-slider {
+    --tc-range-slider-marks-font-size: 9px;
+}
+
+/* Counter Storefront theme: margin: auto on .wp-block children — scoped to CraftForms forms only */
+.editor-styles-wrapper .wp-block-craftforms-form > .wp-block {
+    margin-left: unset;
+    margin-right: unset;
+}
+
+.craftforms-repeater-wrapper {
+    display: block;
+    width: 100%;
+}
+
+.editor-styles-wrapper .cf-repeater-add,
+.editor-styles-wrapper .cf-repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font: inherit;
+    cursor: default;
+    opacity: 0.85;
+}
+
+.editor-styles-wrapper .cf-repeater-add svg.cf-repeater-icon,
+.editor-styles-wrapper .cf-repeater-remove svg.cf-repeater-icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+/* Hidden input fields: show a clear greyed dashed placeholder in the editor (mirrors WP core's
+   .wp-block-form-input .is-input-hidden), and collapse the surrounding label / error previews. */
+.editor-styles-wrapper .cf-input-hidden {
+    display: flex;
+    position: relative;
+    font-size: 0.85em;
+    opacity: 0.4;
+    border: 1px dashed;
+    padding: 0.5em;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    background: repeating-linear-gradient(45deg, transparent, transparent 5px, currentColor 5px, currentColor 6px);
+}
+
+.editor-styles-wrapper .cf-input-hidden::before {
+    content: attr(data-message);
+}
+
+.editor-styles-wrapper .cf-field-is-hidden .wp-block-craftforms-label,
+.editor-styles-wrapper .cf-field-is-hidden .wp-block-craftforms-form-error {
+    display: none;
+}
+
+/* PRO-only block upsell placeholder shown in the editor canvas (FREE build).
+   The frontend-only placeholder CSS lives in a PRO-stripped web component
+   stylesheet, so it is duplicated here to render correctly in the editor. */
+.editor-styles-wrapper .craftforms-pro-placeholder {
+    border: 2px dashed var(--cf-border);
+    border-radius: 4px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.editor-styles-wrapper .craftforms-pro-placeholder__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.editor-styles-wrapper .craftforms-pro-placeholder__title {
+    margin: 0;
+}
+
+/* Admin UI inside the canvas: fixed admin type and the admin scheme colour,
+   not the form skin's font and size. */
+.editor-styles-wrapper .craftforms-pro-placeholder__cta {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--cf-accent);
+    color: var(--cf-on-accent);
+    border-radius: 2px;
+    text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.editor-styles-wrapper .craftforms-pro-placeholder__cta:hover,
+.editor-styles-wrapper .craftforms-pro-placeholder__cta:focus {
+    background: var(--cf-accent-strong);
+    color: var(--cf-on-accent);
+}
+
+.editor-styles-wrapper .craftforms-pro-placeholder__cta:focus-visible {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: 2px;
+}
+
+/* The one PRO mark (also ProIcon's crown colour family): dark text on gold, 7:1. */
+.editor-styles-wrapper .craftforms-pro-badge {
+    background: var(--cf-pro-bg);
+    color: var(--cf-text);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    font-size: var(--cf-font-xs);
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1.5;
+}
+
+/* Host-withheld block (PRO build, feature filtered off): neutral badge, not the PRO orange. */
+.editor-styles-wrapper .craftforms-locked-badge {
+    background: var(--cf-text-muted);
+    color: var(--cf-on-accent);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: .75em;
+    font-weight: 700;
+}
+
+/* Rich option label (craftforms/choice-label) lives in InnerBlocks inside each
+   checkbox/radio option. Keep it inline next to the input in the editor preview. */
+.editor-styles-wrapper .cf-choice-label-wrap {
+    display: inline;
+}
+
+.editor-styles-wrapper .cf-choice-label-wrap > * {
+    display: inline;
+    margin: 0;
+}
+
+.cf-choice-label {
+    display: inline;
+}
+
+.cf-choice-label a {
+    text-decoration: underline;
+}
+
+/* Options editor (Radio/Checkboxes/Select "Options" panel) action buttons.
+   The sidebar column is a fixed ~280px width, and long labels like "Add images
+   from Media Library" overflow it because .components-button defaults to
+   white-space: nowrap and a fixed height. Let each button wrap its text and
+   shrink to fit instead of forcing the row wider than the panel. */
+.cf-options-editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    max-width: 100%;
+}
+
+.cf-options-editor-action.components-button {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    min-height: 30px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+}
+
+/* The canvas iframe doesn't load wp-admin's .screen-reader-text. */
+.editor-styles-wrapper .craftforms-pro-placeholder .screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Help popup indicator on labels that have help content (help-popup-panel.js). */
+.editor-styles-wrapper .wp-block-craftforms-label .cf-help-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35em;
+    height: 1.35em;
+    margin-left: 0.4em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.8em;
+    font-weight: 600;
+    line-height: 1;
+    opacity: 0.7;
+    vertical-align: middle;
+}
+
+/* ========================================
+   Steps (multi-step forms) — editor cards
+   All steps stay visible in the editor; each is a card with a header that
+   says what it holds and where it leads.
+   ======================================== */
+.editor-styles-wrapper .cf-steps--editor {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ========================================
+   Structural blocks in the editor (Step, Confirmation, InfoBlock, Notification)
+   They mark structure without changing how the form looks: no fill, no inner
+   padding, content sits where it will on the site. An opaque tab above the block
+   (admin chrome, never the form's colours) names it and holds its controls; a
+   1px frame just outside the content shows its extent. The frame follows the
+   form's own text colour, so it reads on light and dark forms; selected, it takes
+   the admin colour. Dashed means "might not be shown" (unreachable step, Show if).
+   ======================================== */
+.editor-styles-wrapper .cf-struct {
+    --cf-struct-tab-h: 28px;
+    --cf-struct-frame: color-mix(in srgb, currentColor 28%, transparent);
+    position: relative;
+    /* Room for the tab (28px) and the previous block's frame (6px below it), plus air. */
+    margin-block-start: calc(var(--cf-struct-tab-h) + 16px);
+}
+
+/* The frame: outside the content box, so nothing shifts. */
+.editor-styles-wrapper .cf-struct::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid var(--cf-struct-frame);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.editor-styles-wrapper .cf-struct.is-selected::after,
+.editor-styles-wrapper .cf-struct.has-child-selected::after {
+    border-color: var(--wp-admin-theme-color, #3858e9);
+}
+
+/* The tab sits on the frame's top edge, outside the content. */
+.editor-styles-wrapper .cf-struct__chrome {
+    position: absolute;
+    inset-inline-start: -6px;
+    bottom: calc(100% + 6px);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: calc(100% + 12px);
+}
+
+.editor-styles-wrapper .cf-struct__tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    min-height: var(--cf-struct-tab-h);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 4px 0 10px;
+    border: 1px solid #dcdcde;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: #f0f0f1;
+    color: #1e1e1e;
+    font: 400 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.editor-styles-wrapper .cf-struct.is-selected > .cf-struct__chrome > .cf-struct__tab,
+.editor-styles-wrapper .cf-struct.has-child-selected > .cf-struct__chrome > .cf-struct__tab {
+    border-color: var(--wp-admin-theme-color, #3858e9);
+    background: var(--wp-admin-theme-color, #3858e9);
+    color: #fff;
+}
+
+.editor-styles-wrapper .cf-struct__tab .components-button {
+    color: inherit;
+}
+
+.editor-styles-wrapper .cf-struct__icon {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+}
+
+.editor-styles-wrapper .cf-struct__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.editor-styles-wrapper .cf-struct__label {
+    font-weight: 600;
+}
+
+.editor-styles-wrapper .cf-struct__meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #50575e;
+}
+
+.editor-styles-wrapper .cf-struct.is-selected > .cf-struct__chrome .cf-struct__meta,
+.editor-styles-wrapper .cf-struct.has-child-selected > .cf-struct__chrome .cf-struct__meta {
+    color: inherit;
+    opacity: 0.85;
+}
+
+/* In the form and inside a step, a flex gap (2rem) already separates blocks;
+   add only what the tab and the previous frame need. */
+.editor-styles-wrapper .wp-block-craftforms-form.is-layout-flow > .wp-block.cf-struct,
+.editor-styles-wrapper .cf-step--editor > .cf-step__body > .wp-block.cf-struct {
+    margin-block-start: 14px;
+}
+
+/* Collapsed: only the tab. */
+.editor-styles-wrapper .cf-struct.is-collapsed > :not(.cf-struct__chrome) {
+    display: none;
+}
+
+.editor-styles-wrapper .cf-struct.is-collapsed {
+    min-height: 0;
+}
+
+.editor-styles-wrapper .cf-struct.is-collapsed::after {
+    inset-block-end: auto;
+    height: 6px;
+    border-bottom: 0;
+}
+
+/* Step */
+.editor-styles-wrapper .cf-step--editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-form-gap, var(--cf-skin-form-gap, 2rem));
+}
+
+.editor-styles-wrapper .cf-step__meta {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.editor-styles-wrapper .cf-step__leads::before {
+    content: "·";
+    margin-inline-end: 8px;
+}
+
+/* Title in the tab (step titles hidden on the form): a small chrome input. */
+.editor-styles-wrapper .cf-struct__tab .cf-step__title-input.cf-step__title-input {
+    flex: 0 1 14em;
+    min-width: 6em;
+    margin: 0;
+    padding: 1px 4px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    resize: none;
+}
+
+/* PlainText is a textarea; core gives it a resize handle. */
+.editor-styles-wrapper textarea.cf-step__title-input {
+    resize: none !important;
+}
+
+/* Title in the body: as visitors see it, in the form's type (.cf-step__title). */
+.editor-styles-wrapper .cf-step__title-input--body.cf-step__title-input--body {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    resize: none;
+}
+
+.editor-styles-wrapper .cf-step__title-input:hover,
+.editor-styles-wrapper .cf-step__title-input:focus {
+    outline: 1px dashed color-mix(in srgb, currentColor 45%, transparent);
+    outline-offset: 2px;
+}
+
+.editor-styles-wrapper .cf-step--editor > .cf-step__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-form-gap, var(--cf-skin-form-gap, 2rem));
+    min-height: 40px;
+}
+
+.editor-styles-wrapper .cf-step--editor > .cf-step__body > .wp-block {
+    margin-block: 0;
+}
+
+.editor-styles-wrapper .cf-step--editor > .cf-step__nav {
+    display: flex;
+    gap: 0.75rem;
+    pointer-events: none;
+}
+
+.editor-styles-wrapper .cf-step--editor > .cf-step__nav .cf-step__next {
+    margin-inline-start: auto;
+}
+
+.editor-styles-wrapper .cf-steps__add.cf-steps__add {
+    align-self: flex-start;
+    background: #fff;
+}
+
+@media (max-width: 600px) {
+    .editor-styles-wrapper .cf-step__meta {
+        display: none;
+    }
+}
+
+/* Step jump rules (PRO): a chrome strip under the tab, along the frame's top edge. */
+.editor-styles-wrapper .cf-step__logic {
+    box-sizing: border-box;
+    margin: -6px -6px 0;
+    padding: 4px 10px 6px;
+    list-style: none;
+    border-bottom: 1px solid #dcdcde;
+    background: #f0f0f1;
+    color: #3c434a;
+    font: 400 12px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.editor-styles-wrapper .cf-step__logic li {
+    margin: 0;
+    padding: 1px 0 1px 8px;
+    border-left: 1px solid var(--wp-admin-theme-color, #3858e9);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.editor-styles-wrapper .cf-step__logic li:last-child {
+    border-left-color: #8c8f94;
+    color: #50575e;
+}
+
+.editor-styles-wrapper .cf-step__warning {
+    color: #b32d2e;
+    font-weight: 600;
+}
+
+.editor-styles-wrapper .cf-struct.is-selected .cf-step__warning,
+.editor-styles-wrapper .cf-struct.has-child-selected .cf-step__warning {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* No step leads here: the frame turns dashed (might not be shown). */
+.editor-styles-wrapper .cf-step--editor.is-unreachable::after {
+    border-style: dashed;
+}
+
+/* Inspector: "After this step" panel */
+.cf-step-logic__help {
+    margin-top: 0;
+    color: #757575;
+}
+
+.cf-step-logic__rules {
+    margin: 0 0 12px;
+    padding-left: 18px;
+}
+
+.cf-step-logic__rule {
+    margin-bottom: 10px;
+}
+
+.cf-step-logic__text {
+    display: block;
+}
+
+.cf-step-logic__warning {
+    display: block;
+    margin-top: 2px;
+    color: #b32d2e;
+    font-size: 12px;
+}
+
+.cf-step-logic__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.cf-step-logic__otherwise {
+    margin-top: 16px;
+}
+
+/* ========================================
+   Step map: docked strip (canvas) + full map (modal)
+   ======================================== */
+.editor-styles-wrapper .cf-steps-editor.has-strip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.editor-styles-wrapper .cf-step-strip {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    padding: 10px 10px 12px;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    background: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #1e1e1e;
+}
+
+.editor-styles-wrapper .cf-step-strip__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 11px;
+    color: #757575;
+}
+
+.editor-styles-wrapper .cf-step-strip__canvas {
+    position: relative;
+}
+
+.editor-styles-wrapper .cf-step-strip__edges {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.editor-styles-wrapper .cf-step-strip__edge {
+    fill: none;
+    stroke: #8c8f94;
+    stroke-width: 1.5;
+}
+
+.editor-styles-wrapper .cf-step-strip__edge.is-rule {
+    stroke: var(--wp-admin-theme-color, #3858e9);
+    pointer-events: stroke;
+}
+
+.editor-styles-wrapper .cf-step-strip__edge.is-otherwise {
+    stroke-dasharray: 4 3;
+    pointer-events: stroke;
+}
+
+.editor-styles-wrapper .cf-step-strip__node {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.editor-styles-wrapper .cf-step-strip__node:hover {
+    border-color: var(--wp-admin-theme-color, #3858e9);
+}
+
+.editor-styles-wrapper .cf-step-strip__node.is-selected {
+    border-color: var(--wp-admin-theme-color, #3858e9);
+    box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+}
+
+.editor-styles-wrapper .cf-step-strip__node.is-unreachable {
+    border-style: dashed;
+    color: #757575;
+}
+
+.editor-styles-wrapper .cf-step-strip__node.is-end {
+    justify-content: center;
+    border-style: dashed;
+    color: #757575;
+    cursor: default;
+}
+
+.editor-styles-wrapper .cf-step-strip__num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--wp-admin-theme-color, #3858e9);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.editor-styles-wrapper .cf-step-strip__title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Narrow canvas (e.g. tablet preview): the strip would squeeze the steps. */
+@media (max-width: 760px) {
+    .editor-styles-wrapper .cf-steps-editor.has-strip {
+        display: block;
+    }
+
+    .editor-styles-wrapper .cf-step-strip {
+        display: none;
+    }
+}
+
+.cf-step-map-modal .components-modal__content {
+    display: flex;
+    flex-direction: column;
+}
+
+.cf-step-map__hint {
+    margin: 0 0 12px;
+    color: #757575;
+}
+
+/* React Flow takes 100% of its parent (inline style), so the box needs a real height. */
+.cf-step-map {
+    height: max(420px, calc(100vh - 220px));
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cf-map-node {
+    min-width: 180px;
+    max-width: 220px;
+    padding: 8px 10px;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #1e1e1e;
+    cursor: pointer;
+}
+
+.cf-map-node:hover {
+    border-color: var(--wp-admin-theme-color, #3858e9);
+}
+
+.cf-map-node.is-unreachable {
+    border-style: dashed;
+    opacity: 0.8;
+}
+
+.cf-map-node.is-end {
+    min-width: 0;
+    padding: 8px 16px;
+    border-style: dashed;
+    color: #757575;
+    cursor: default;
+}
+
+.cf-map-node__head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.cf-map-node__num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--wp-admin-theme-color, #3858e9);
+    color: #fff;
+    font-size: 11px;
+}
+
+.cf-map-node__meta {
+    margin-top: 2px;
+    color: #757575;
+}
+
+.cf-map-node__warning {
+    margin-top: 4px;
+    color: #b32d2e;
+    font-weight: 600;
+}
+
+.cf-map-edge.is-rule .react-flow__edge-path {
+    stroke: var(--wp-admin-theme-color, #3858e9);
+    stroke-width: 2;
+}
+
+.cf-map-edge.is-otherwise .react-flow__edge-path {
+    stroke-dasharray: 5 4;
+}
+
+.cf-map-edge.selected .react-flow__edge-path {
+    stroke-width: 3;
+}
+
+.cf-map-edge.is-next .react-flow__edge-path,
+.cf-map-edge.is-otherwise .react-flow__edge-path {
+    stroke: #8c8f94;
+    stroke-width: 1.5;
+}
+
+.cf-step-map__flow {
+    width: 100%;
+    height: 100%;
+}
+
+/* Jump labels: real buttons on the arc's top (or bottom) run. */
+.cf-map-chip {
+    position: absolute;
+    z-index: 1;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 2px 8px;
+    border: 1px solid var(--wp-admin-theme-color, #3858e9);
+    border-radius: 4px;
+    background: #fff;
+    color: #1e1e1e;
+    font: 500 12px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    pointer-events: all;
+}
+
+.cf-map-chip.is-otherwise {
+    border-color: #8c8f94;
+    border-style: dashed;
+    color: #50575e;
+}
+
+.cf-map-chip:hover {
+    background: color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 8%, #fff);
+}
+
+.cf-map-chip.is-selected,
+.cf-map-chip:focus-visible {
+    outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+    outline-offset: 1px;
+}
+
+/* Steps: visible keyboard focus and selection. */
+.react-flow__node:focus-visible .cf-map-node,
+.react-flow__node.selected .cf-map-node {
+    border-color: var(--wp-admin-theme-color, #3858e9);
+    box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+}
+
+.react-flow__node:focus-visible {
+    outline: none;
+}
+
+.react-flow__node:focus-visible .cf-map-node {
+    outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+    outline-offset: 3px;
+}
+
+.cf-step-logic__from {
+    margin-top: 0;
+    color: #757575;
+}
+
+.cf-step-logic__remove {
+    margin-top: 12px;
+}
+
+/* Bigger, visible connection handles: dragging a jump starts here. */
+.cf-map-node .react-flow__handle {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    background: var(--wp-admin-theme-color, #3858e9);
+}
+
+.cf-map-node .react-flow__handle-left {
+    background: #8c8f94;
+}
+
+/* Top/bottom anchors only carry the arcs; they aren't drawn. */
+.cf-map-node .react-flow__handle-top,
+.cf-map-node .react-flow__handle-bottom {
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+    opacity: 0;
+}
+
+.cf-steps__note {
+    margin-top: 0;
+    color: #757575;
+}
+
+/* Confirmation: the shared structural chrome (.cf-struct) plus its body. */
+.editor-styles-wrapper .cf-confirmation--editor {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.editor-styles-wrapper .cf-confirmation--editor .cf-confirmation__again {
+    margin: 0;
+    pointer-events: none;
+}
+
+.cf-confirmation__help {
+    margin-top: 0;
+    color: #757575;
+}
+
+/* Notification: the toast preview only; what it does is in the tab. */
+.editor-styles-wrapper .craftforms-notification-editor__preview {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 24px;
+}
+
+/* Block-level "Show if" (shared/show-if-block.js): dashed outline + badge. */
+.editor-styles-wrapper .has-cf-show-if {
+    outline: 1px dashed color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 60%, transparent);
+    outline-offset: 2px;
+    position: relative;
+}
+
+.editor-styles-wrapper .has-cf-show-if::before {
+    content: attr(data-cf-show-if-label);
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    z-index: 2;
+    max-width: 80%;
+    overflow: hidden;
+    padding: 1px 6px;
+    border-radius: 3px 3px 0 0;
+    background: var(--wp-admin-theme-color, #3858e9);
+    color: #fff;
+    font: 500 11px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+
+.cf-show-if__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Steps inspector: the full-screen page of a conversational form. */
+.cf-steps__share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.cf-steps__share-label {
+    font-weight: 500;
+}
+
+.cf-steps__share-off {
+    color: #757575;
+}
+
+/* Full-screen link panel: "Page design" disclosure. */
+.cf-share-link__design-toggle.cf-share-link__design-toggle {
+    width: 100%;
+    justify-content: space-between;
+    padding-inline: 0;
+    font-weight: 500;
+}

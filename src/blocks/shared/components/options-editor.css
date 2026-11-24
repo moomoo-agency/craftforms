@@ -1,0 +1,422 @@
+@import "../../../shared/cf-tokens.css";
+
+/*
+ * Choice options editor (sidebar rows + "Edit as table" modal) and the Value
+ * Presets list. Colours come from WordPress: the admin theme colour for
+ * selection/focus and the core neutrals (var(--cf-text) text, var(--cf-text-muted) secondary
+ * text, var(--cf-text-subtle) borders, var(--cf-text-subtle) hover). Spacing stays on a 4px grid.
+ */
+
+.cf-opt-editor__list,
+.cf-preset-list {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--cf-border);
+    border-radius: 2px;
+}
+
+.cf-opt-row,
+.cf-preset-row {
+    margin: 0;
+    border-top: 1px solid var(--cf-border);
+}
+
+.cf-opt-row:first-child,
+.cf-preset-row:first-child {
+    border-top: 0;
+}
+
+.cf-opt-row__head,
+.cf-preset-row__head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-right: 4px;
+}
+
+.cf-opt-row__summary,
+.cf-preset-row__summary {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 4px 8px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--cf-text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cf-opt-row__summary:hover,
+.cf-preset-row__summary:hover {
+    background: var(--cf-surface-subtle);
+}
+
+.cf-opt-row__summary:focus-visible,
+.cf-preset-row__summary:focus-visible {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: -2px;
+}
+
+.cf-opt-row.is-open > .cf-opt-row__head {
+    box-shadow: inset 3px 0 0 var(--cf-accent);
+}
+
+.cf-opt-row__label,
+.cf-preset-row__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cf-opt-row__price {
+    flex-shrink: 0;
+    color: var(--cf-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.cf-opt-row__tag {
+    flex-shrink: 0;
+    padding: 0 8px;
+    border-radius: 2px;
+    background: var(--cf-surface-sunken);
+    color: var(--cf-text);
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.cf-opt-row__thumb {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+.cf-opt-row__swatch {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+}
+
+.cf-opt-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px 12px 16px;
+    border-top: 1px solid var(--cf-border);
+    background: var(--cf-surface);
+}
+
+.cf-opt-row__body .components-base-control {
+    margin-bottom: 0;
+}
+
+.cf-opt-row__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cf-opt-row__field-label {
+    color: var(--cf-text);
+    font-size: var(--cf-font-xs);
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.cf-opt-row__inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.cf-opt-row__preview {
+    display: block;
+    max-width: 100%;
+    max-height: 80px;
+    border-radius: 2px;
+    object-fit: contain;
+}
+
+.cf-opt-row__swatch-button.components-button {
+    padding: 4px;
+}
+
+.cf-opt-row__body-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cf-opt-editor__empty {
+    margin: 0 0 12px;
+    color: var(--cf-text-muted);
+    font-size: 13px;
+}
+
+.cf-opt-editor__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cf-opt-editor__count {
+    margin: 0 0 var(--cf-space-2);
+    text-align: right;
+    color: var(--cf-text-muted);
+    font-size: 12px;
+}
+
+/* Options settings that follow the list (style, default value…). */
+.cf-opt-settings {
+    margin-top: 16px;
+}
+
+/* ── "Edit as table" modal ─────────────────────────────────────────── */
+
+.cf-opt-table-modal__intro {
+    margin: 0 0 16px;
+    color: var(--cf-text-muted);
+    font-size: 13px;
+}
+
+.cf-opt-table__scroll {
+    overflow-x: auto;
+}
+
+.cf-opt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.cf-opt-table th {
+    padding: 8px;
+    border-bottom: 1px solid var(--cf-border);
+    color: var(--cf-text);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.cf-opt-table td {
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--cf-border);
+    vertical-align: middle;
+}
+
+.cf-opt-table__num {
+    width: 32px;
+    color: var(--cf-text-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.cf-opt-table__price {
+    width: 112px;
+}
+
+.cf-opt-table__row-actions {
+    width: 112px;
+    white-space: nowrap;
+}
+
+.cf-opt-table__input {
+    width: 100%;
+    min-width: 96px;
+    min-height: 32px;
+    padding: 4px 8px;
+    border: 1px solid var(--cf-border-strong);
+    border-radius: 2px;
+    color: var(--cf-text);
+    font-size: 13px;
+}
+
+.cf-opt-table__input:focus {
+    border-color: var(--cf-accent);
+    outline: 0;
+    box-shadow: 0 0 0 1px var(--cf-accent);
+}
+
+.cf-opt-table__image {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cf-opt-table__paste {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--cf-border);
+    border-radius: 2px;
+}
+
+.cf-opt-table__paste-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.cf-opt-table__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+.cf-opt-table__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 16px;
+    border: 1px solid var(--cf-border);
+    border-radius: 2px;
+}
+
+.cf-opt-table__panel-note {
+    margin: 0;
+    color: var(--cf-text-muted);
+    font-size: 13px;
+}
+
+.cf-opt-table__preview {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.cf-opt-table__before {
+    color: var(--cf-text-muted);
+    text-decoration: line-through;
+}
+
+/* ── Value presets ─────────────────────────────────────────────────── */
+
+.cf-preset-row__summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.cf-preset-row__title {
+    width: 100%;
+    font-weight: 600;
+}
+
+.cf-preset-row__targets {
+    width: 100%;
+    overflow: hidden;
+    color: var(--cf-text-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cf-preset-panel__intro,
+.cf-preset-panel__notice {
+    margin: 0 0 12px;
+    color: var(--cf-text-muted);
+    font-size: 12px;
+}
+
+.cf-preset-panel__notice {
+    color: var(--cf-text);
+}
+
+.cf-preset-modal__fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cf-preset-modal__fields .components-base-control {
+    margin-bottom: 0;
+}
+
+.cf-preset-modal__heading {
+    margin: 0 0 4px;
+    color: var(--cf-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cf-preset-modal__hint {
+    margin: 0 0 12px;
+    color: var(--cf-text-muted);
+    font-size: 12px;
+}
+
+.cf-preset-target {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--cf-border);
+}
+
+.cf-preset-target:first-of-type {
+    border-top: 0;
+}
+
+.cf-preset-target__word {
+    color: var(--cf-text);
+    font-size: 13px;
+}
+
+.cf-preset-target .components-base-control {
+    margin-bottom: 0;
+}
+
+.cf-preset-target__note {
+    grid-column: 2 / -1;
+    margin: 0;
+    color: var(--cf-text-muted);
+    font-size: 12px;
+}
+
+.cf-preset-target__note.is-error {
+    color: var(--cf-danger);
+}
+
+@media (max-width: 600px) {
+    .cf-preset-modal__fields {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* "Choices from catalog items" (Radio / Select) */
+.cf-catalog-source {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cf-catalog-source__items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}

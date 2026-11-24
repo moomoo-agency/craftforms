@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/submit-button",
+  "title": "Submit Button",
+  "description": "A submit button for CraftForms",
+  "category": "craftforms",
+  "attributes": {
+    "label": {
+      "role": "content",
+      "type": "string",
+      "default": "Submit"
+    }
+  },
+  "usesContext": ["craftforms/formClassName"],
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true,
+      "__experimentalDefaultControls": {
+        "background": true,
+        "text": true
+      }
+    },
+    "spacing": {
+      "margin": true,
+      "padding": ["horizontal", "vertical"],
+      "__experimentalDefaultControls": {
+        "padding": true
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalTextTransform": true,
+      "__experimentalTextDecoration": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true,
+      "__experimentalDefaultControls": {
+        "color": true,
+        "radius": true,
+        "style": true,
+        "width": true
+      }
+    },
+    "shadow": true
+  },
+  "styles": [
+    { "name": "fill", "label": "Fill", "isDefault": true },
+    { "name": "outline", "label": "Outline" }
+  ],
+  "editorScript": "craftforms-blocks",
+  "editorStyle": "submit-button-editor",
+  "style": "submit-button-style",
+  "textdomain": "craftforms"
+}

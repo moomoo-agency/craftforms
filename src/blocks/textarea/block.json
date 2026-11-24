@@ -1,0 +1,107 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/textarea",
+  "title": "Textarea",
+  "description": "A textarea field for CraftForms",
+  "category": "craftforms",
+  "parent": [
+    "craftforms/textarea-field"
+  ],
+  "usesContext": [
+    "craftforms/fieldName",
+    "craftforms/formInstanceId"
+  ],
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "value": {
+      "type": "string",
+      "default": ""
+    },
+    "placeholder": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "minlength": {
+      "type": "number"
+    },
+    "maxlength": {
+      "type": "number"
+    },
+    "rows": {
+      "type": "number",
+      "default": 4
+    },
+    "cols": {
+      "type": "number",
+      "default": 50
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "autoComplete": {
+      "type": "string"
+    },
+    "resize": {
+      "type": "string",
+      "default": "both"
+    },
+    "requiredMessage": {
+      "role": "content",
+      "type": "string"
+    },
+    "minlengthMessage": {
+      "role": "content",
+      "type": "string"
+    },
+    "maxlengthMessage": {
+      "role": "content",
+      "type": "string"
+    }
+  },
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalTextTransform": true,
+      "__experimentalLetterSpacing": true
+    },
+    "shadow": true,
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

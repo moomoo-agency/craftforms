@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/consent-field",
+  "title": "Consent",
+  "description": "One checkbox with your terms or privacy wording. The exact wording, its version and the time are stored with every submission.",
+  "category": "craftforms",
+  "keywords": ["consent", "terms", "privacy", "gdpr", "agree", "agreement"],
+  "providesContext": {
+    "craftforms/fieldName": "name",
+    "craftforms/fieldRequired": "required"
+  },
+  "usesContext": ["craftforms/formInstanceId"],
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "role": "content",
+      "type": "string",
+      "default": "Consent"
+    },
+    "text": {
+      "role": "content",
+      "type": "string",
+      "default": "I agree to the terms and the privacy policy."
+    },
+    "required": {
+      "type": "boolean",
+      "default": true
+    },
+    "requiredMessage": {
+      "role": "content",
+      "type": "string"
+    }
+  },
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

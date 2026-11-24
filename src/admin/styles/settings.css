@@ -1,0 +1,2214 @@
+/* Settings Page */
+@import './general.css';
+
+/* =============================================
+   Layout
+   ============================================= */
+
+.craftforms-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Wide enough for the Embed keys and Integrations tables; form fields keep
+   their own narrower caps. */
+.craftforms-settings__tab-content {
+    max-width: 1120px;
+}
+
+/* The list of tabs in groups, beside the content. */
+.craftforms-settings--split {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.craftforms-settings-nav__group + .craftforms-settings-nav__group {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--craftforms-gray-200, #e5e7eb);
+}
+
+/* A label, not a link: smaller and lighter than the items under it. */
+.craftforms-settings-nav__heading {
+    margin: 0 0 4px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 400;
+    /* gray-600: the nav's grey background needs it for 4.5:1 (gray-500 was 4.2:1). */
+    color: var(--craftforms-gray-600, #4b5563);
+}
+
+.craftforms-settings-nav ul {
+    margin: 0;
+}
+
+.craftforms-settings-nav li {
+    margin: 0;
+}
+
+.craftforms-settings-nav__item {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--craftforms-gray-700, #374151);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.craftforms-settings-nav__item:hover {
+    background: var(--craftforms-gray-100, #f3f4f6);
+    color: var(--craftforms-gray-900, #111827);
+}
+
+.craftforms-settings-nav__item--active,
+.craftforms-settings-nav__item--active:hover {
+    background: var(--craftforms-primary-100);
+    color: var(--craftforms-primary-800);
+    font-weight: 600;
+}
+
+.craftforms-settings-nav__select {
+    display: none;
+}
+
+.craftforms-settings-nav__select select {
+    width: 100%;
+    max-width: none;
+    min-height: 44px;
+}
+
+@media (max-width: 782px) {
+    .craftforms-settings--split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .craftforms-settings-nav__list {
+        display: none;
+    }
+
+    .craftforms-settings-nav__select {
+        display: block;
+    }
+}
+
+.craftforms-settings__intro {
+    margin: 0 0 16px;
+    max-width: 70ch;
+    color: var(--craftforms-gray-600, #4b5563);
+}
+
+/* Work pages */
+.craftforms-work-pages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.craftforms-work-page {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 8px;
+}
+
+.craftforms-work-page--on {
+    border-color: var(--craftforms-primary-500);
+}
+
+.craftforms-work-page__switch {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 600;
+    color: var(--craftforms-gray-900, #111827);
+}
+
+.craftforms-work-page__name {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.craftforms-work-page__pro {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--craftforms-primary-100);
+    color: var(--craftforms-primary-800);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.craftforms-work-page__purpose,
+.craftforms-work-page__needs {
+    margin: 0;
+    color: var(--craftforms-gray-600, #4b5563);
+}
+
+.craftforms-work-page__foot {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.craftforms-work-page__foot label {
+    display: grid;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+    color: var(--craftforms-gray-600, #4b5563);
+}
+
+/* A save row inside a section: the sections above it put theirs outside. */
+.craftforms-settings-section > .craftforms-settings__footer {
+    padding: 0 20px 20px;
+}
+
+/* Team access */
+/* Up to seven columns of controls beside the role: they have to fit the page. */
+.craftforms-team-access th,
+.craftforms-team-access td {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.craftforms-team-access select {
+    width: 100%;
+    min-width: 88px;
+    max-width: 128px;
+    padding-left: 6px;
+    padding-right: 20px;
+    font-size: 12px;
+    background-position: right 4px top 55%;
+}
+
+.craftforms-team-access th[scope="row"] {
+    min-width: 110px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.craftforms-team-access__who {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.craftforms-team-access__locked {
+    color: var(--craftforms-gray-500, #6b7280);
+}
+
+.craftforms-team-access__legend {
+    width: 100%;
+    margin: 0 0 16px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.craftforms-team-access__legend th,
+.craftforms-team-access__legend td {
+    padding: 6px 12px 6px 0;
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    text-align: left;
+    vertical-align: top;
+}
+
+.craftforms-team-access__legend thead th {
+    color: var(--craftforms-gray-500, #6b7280);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.craftforms-team-access__legend tbody th {
+    width: 90px;
+    font-weight: 600;
+}
+
+.craftforms-team-access__legend td:last-child {
+    width: 110px;
+    color: var(--craftforms-gray-600, #4b5563);
+}
+
+.craftforms-team-access__more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 8px;
+}
+
+.craftforms-team-access__log {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    max-height: 320px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.craftforms-team-access__log:focus-visible {
+    outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+    outline-offset: 2px;
+}
+
+.craftforms-team-access__log li {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+}
+
+.craftforms-team-access__log time {
+    color: var(--craftforms-gray-500, #6b7280);
+    font-size: 12px;
+}
+
+/* =============================================
+   Sections
+   ============================================= */
+
+.craftforms-settings-section-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.craftforms-settings-section {
+    background: #fff;
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    /* clip, not hidden: rounds the corners without becoming a box that cuts
+       a wide table off. The body scrolls a wide table instead (below). */
+    overflow: clip;
+}
+
+.craftforms-settings-section__body:has(> .craftforms-admin-table) {
+    overflow-x: auto;
+}
+
+.craftforms-settings-section__title {
+    margin: 0;
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--craftforms-gray-800, #1f2937);
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    background: var(--craftforms-gray-50, #f9fafb);
+}
+
+.craftforms-settings-section__body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* =============================================
+   Form fields (inherits smtp-servers pattern)
+   ============================================= */
+
+.craftforms-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.craftforms-form-field label {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--craftforms-gray-800, #1f2937);
+}
+
+.craftforms-form-field label .required {
+    color: #dc2626;
+}
+
+.craftforms-form-field input[type="text"],
+.craftforms-form-field input[type="url"],
+.craftforms-form-field input[type="password"] {
+    padding: 8px 34px 8px 12px;
+    border: 1px solid var(--craftforms-gray-300, #d1d5db);
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.craftforms-form-field input:focus {
+    outline: none;
+    border-color: var(--craftforms-primary-600);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.craftforms-settings__select {
+    padding: 8px 12px;
+    border: 1px solid var(--craftforms-gray-300, #d1d5db);
+    border-radius: 4px;
+    font-size: 14px;
+    background: #fff;
+    min-width: 200px;
+    max-width: 360px;
+}
+
+.craftforms-settings__select:focus {
+    outline: none;
+    border-color: var(--craftforms-primary-600);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =============================================
+   Password toggle
+   ============================================= */
+
+.password-field-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 480px;
+}
+
+.password-field-wrapper input {
+    flex: 1;
+    padding-right: 44px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--craftforms-gray-600, #4b5563);
+}
+
+.password-toggle:hover {
+    color: var(--craftforms-primary-600);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--craftforms-primary-600);
+    outline-offset: -2px;
+}
+
+/* =============================================
+   Copy field
+   ============================================= */
+
+.craftforms-settings__copy-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--craftforms-gray-50, #f9fafb);
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 4px;
+    max-width: 600px;
+}
+
+.craftforms-settings__copy-field--large {
+    padding: 12px 16px;
+    border-radius: 6px;
+}
+
+.craftforms-settings__copy-value {
+    flex: 1;
+    font-size: 13px;
+    word-break: break-all;
+    color: var(--craftforms-gray-700, #374151);
+}
+
+/* Provider-sourced credential (e.g. Square location read from the access token) */
+.craftforms-settings__sourced-value {
+    padding: 8px 12px;
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 6px;
+    background: var(--craftforms-gray-50, #f9fafb);
+    font-size: 13px;
+    color: var(--craftforms-gray-700, #374151);
+}
+
+.craftforms-settings__sourced-status {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* =============================================
+   Payment Connection modal — layout
+   ============================================= */
+
+/* Vertical rhythm between fields and sections. The shared .craftforms-form-field
+   has no outer margin (smtp-servers.css adds one, but isn't loaded here), so
+   without this every field and group box sat flush against the next. */
+.craftforms-payment-connection-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.craftforms-payment-connection-modal .craftforms-settings__mode-toggle {
+    align-self: flex-start;
+    flex-wrap: wrap;
+}
+
+.craftforms-payment-connection-modal .craftforms-form-field .field-hint + .field-hint {
+    margin-top: 0;
+}
+
+.craftforms-payment-connection-modal .craftforms-alert {
+    margin: 0;
+}
+
+.craftforms-payment-connection-modal .craftforms-modal-footer {
+    margin-top: 0;
+}
+
+/* Test-card / sandbox-login help, shown while Test/Sandbox is selected */
+.craftforms-settings__test-payment {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--craftforms-primary-200);
+    border-radius: 6px;
+    background: var(--craftforms-primary-50);
+}
+
+.craftforms-settings__test-payment-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--craftforms-primary-800);
+}
+
+.craftforms-settings__test-payment-intro {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--craftforms-gray-700, #374151);
+}
+
+.craftforms-settings__test-payment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+}
+
+.craftforms-settings__test-payment-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+}
+
+.craftforms-settings__test-payment-row dt {
+    font-size: 13px;
+    color: var(--craftforms-gray-600, #4b5563);
+}
+
+.craftforms-settings__test-payment-row dd {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.craftforms-settings__test-payment-row code {
+    padding: 3px 8px;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 4px;
+    user-select: all;
+}
+
+.craftforms-settings__test-payment-link {
+    align-self: flex-start;
+    font-size: 13px;
+}
+
+/* Stripe events to subscribe to — Payment Connection modal */
+.craftforms-settings__webhook-events {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 6px;
+    padding: 0;
+    list-style: none;
+}
+
+.craftforms-settings__webhook-events li {
+    margin: 0;
+}
+
+.craftforms-settings__webhook-events code {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 12px;
+    background: var(--craftforms-gray-50, #f9fafb);
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 4px;
+    user-select: all;
+}
+
+/* =============================================
+   Number format picker
+   ============================================= */
+
+.craftforms-settings__format-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 520px;
+}
+
+.craftforms-settings__format-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 8px;
+    border: 1px solid var(--craftforms-gray-300, #d1d5db);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: #fff;
+}
+
+.craftforms-settings__format-option input[type="radio"] {
+    display: none;
+}
+
+.craftforms-settings__format-option--active {
+    border-color: var(--craftforms-primary-600);
+    background: var(--craftforms-primary-50);
+}
+
+.craftforms-settings__format-preview {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--craftforms-gray-900, #111827);
+}
+
+.craftforms-settings__format-hint {
+    font-size: 11px;
+    color: var(--craftforms-gray-500, #6b7280);
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* =============================================
+   Mode toggle (Test / Live)
+   ============================================= */
+
+.craftforms-settings__mode-toggle {
+    display: inline-flex;
+    border: 1px solid var(--craftforms-gray-300, #d1d5db);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.craftforms-settings__mode-btn {
+    padding: 8px 20px;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--craftforms-gray-600, #4b5563);
+    transition: background 0.15s, color 0.15s;
+}
+
+.craftforms-settings__mode-btn + .craftforms-settings__mode-btn {
+    border-left: 1px solid var(--craftforms-gray-300, #d1d5db);
+}
+
+.craftforms-settings__mode-btn--active {
+    background: var(--craftforms-primary-600);
+    color: #fff;
+}
+
+.craftforms-settings__mode-btn--live-active {
+    background: #16a34a;
+    color: #fff;
+}
+
+/* =============================================
+   Key groups (Stripe keys)
+   ============================================= */
+
+.craftforms-settings__key-group {
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.craftforms-settings__key-group-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--craftforms-gray-500, #6b7280);
+}
+
+/* =============================================
+   Footer / save row
+   ============================================= */
+
+.craftforms-settings__footer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+.craftforms-settings__saved-notice {
+    font-size: 14px;
+    color: #16a34a;
+    font-weight: 500;
+}
+
+.craftforms-settings__error {
+    font-size: 13px;
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin: 0;
+}
+
+.craftforms-settings__loading {
+    padding: 32px;
+    text-align: center;
+    color: var(--craftforms-gray-500, #6b7280);
+    font-size: 14px;
+}
+
+/* =============================================
+   Embed tab
+   ============================================= */
+
+.craftforms-settings__embed-notice {
+    padding: 12px 16px;
+    background: var(--craftforms-primary-50);
+    border: 1px solid var(--craftforms-primary-200);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--craftforms-primary-800);
+    line-height: 1.5;
+}
+
+.craftforms-settings__embed-notice--warn {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.craftforms-settings__embed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--craftforms-space-3, 12px);
+    padding-top: 4px;
+}
+
+.craftforms-settings__empty {
+    margin: 0;
+    font-size: 14px;
+    color: var(--craftforms-gray-500, #6b7280);
+    font-style: italic;
+}
+
+/* Headless backend mode ------------------------------------------------ */
+.craftforms-settings__headless-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 4px 0 16px;
+}
+
+.craftforms-settings__headless-toggle-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.craftforms-settings__headless-status {
+    font-size: 12px;
+    color: var(--craftforms-gray-500, #6b7280);
+    white-space: nowrap;
+    padding-top: 2px;
+}
+
+.craftforms-settings__headless-status--ok {
+    color: #15803d;
+}
+
+.craftforms-settings__modified-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #15803d;
+    background: #dcfce7;
+    border-radius: 10px;
+    vertical-align: middle;
+}
+
+/* Accessible switch built on a native checkbox */
+.craftforms-switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.craftforms-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+.craftforms-switch__track {
+    position: absolute;
+    inset: 0;
+    background: var(--craftforms-gray-300, #d1d5db);
+    border-radius: 999px;
+    transition: background 0.15s ease;
+}
+
+.craftforms-switch__track::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease;
+}
+
+.craftforms-switch input:checked + .craftforms-switch__track {
+    background: var(--craftforms-primary);
+}
+
+.craftforms-switch input:checked + .craftforms-switch__track::before {
+    transform: translateX(18px);
+}
+
+.craftforms-switch input:focus-visible + .craftforms-switch__track {
+    outline: 2px solid var(--craftforms-primary);
+    outline-offset: 2px;
+}
+
+.craftforms-switch input:disabled {
+    cursor: default;
+}
+
+.craftforms-settings__headless-doc {
+    border-top: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    padding-top: 16px;
+}
+
+.craftforms-settings__headless-doc h4 {
+    margin: 16px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--craftforms-gray-800, #1f2937);
+}
+
+.craftforms-settings__headless-doc h4:first-child {
+    margin-top: 0;
+}
+
+.craftforms-settings__headless-doc ul {
+    margin: 0 0 4px;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+.craftforms-settings__headless-doc li,
+.craftforms-settings__headless-doc p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--craftforms-gray-600, #4b5563);
+    margin: 0 0 6px;
+}
+
+.craftforms-admin-table--embed-keys {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.craftforms-admin-table--embed-keys th,
+.craftforms-admin-table--embed-keys td {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 13px;
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+}
+
+.craftforms-admin-table--embed-keys th {
+    font-weight: 600;
+    color: var(--craftforms-gray-700, #374151);
+    background: var(--craftforms-gray-50, #f9fafb);
+    font-size: 13px;
+}
+
+.craftforms-admin-table--embed-keys tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.craftforms-admin-table--validation-translations {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.craftforms-admin-table--validation-translations th,
+.craftforms-admin-table--validation-translations td {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 13px;
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    vertical-align: top;
+}
+
+.craftforms-admin-table--validation-translations th {
+    font-weight: 600;
+    color: var(--craftforms-gray-700, #374151);
+    background: var(--craftforms-gray-50, #f9fafb);
+    font-size: 13px;
+}
+
+.craftforms-admin-table--validation-translations tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Rule name / reference text stay compact; the editable translation gets the bulk
+   of the width since that's what a translator actually spends time in. */
+.craftforms-admin-table--validation-translations th:nth-child(1),
+.craftforms-admin-table--validation-translations td:nth-child(1) {
+    width: 16%;
+}
+
+.craftforms-admin-table--validation-translations th:nth-child(2),
+.craftforms-admin-table--validation-translations td:nth-child(2) {
+    width: 32%;
+    color: var(--craftforms-gray-500, #6b7280);
+}
+
+.craftforms-admin-table--validation-translations th:nth-child(3),
+.craftforms-admin-table--validation-translations td:nth-child(3) {
+    width: 52%;
+}
+
+.craftforms-admin-table--validation-translations td:nth-child(3) input {
+    width: 100%;
+}
+
+.craftforms-settings__masked-key {
+    display: block;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--craftforms-gray-500, #6b7280);
+    cursor: default;
+    position: relative;
+}
+.craftforms-settings__masked-key[data-full]::after {
+    content: attr(data-full);
+    position: absolute;
+    left: 0;
+    top: calc(100% + 4px);
+    z-index: 20;
+    background: #1e1e1e;
+    color: #d1fae5;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    display: none;
+    pointer-events: none;
+}
+.craftforms-settings__masked-key:hover::after {
+    display: block;
+}
+
+.craftforms-settings__date {
+    color: var(--craftforms-gray-500, #6b7280);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* =============================================
+   Key reveal (post-creation)
+   ============================================= */
+
+.craftforms-settings__key-reveal {
+    padding: 8px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.craftforms-settings__key-reveal-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.craftforms-settings__key-reveal h4 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--craftforms-gray-900, #111827);
+}
+
+.craftforms-settings__key-reveal-warning {
+    margin: 0;
+    font-size: 13px;
+    color: #92400e;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 4px;
+    padding: 8px 14px;
+}
+
+.craftforms-settings__key-meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    font-size: 13px;
+    margin: 4px 0 0;
+    text-align: left;
+    width: 100%;
+}
+
+.craftforms-settings__key-meta dt {
+    font-weight: 600;
+    color: var(--craftforms-gray-600, #4b5563);
+}
+
+.craftforms-settings__key-meta dd {
+    margin: 0;
+    color: var(--craftforms-gray-800, #1f2937);
+}
+
+/* =============================================
+   Button size modifier
+   ============================================= */
+
+.craftforms-admin-btn--sm {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.craftforms-admin-btn--success {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #fff;
+}
+
+.craftforms-admin-btn--success:hover:not(:disabled) {
+    background: #15803d;
+    border-color: #15803d;
+}
+
+.craftforms-admin-btn--danger {
+    background: #fff;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    transition: background 0.15s;
+}
+
+.craftforms-admin-btn--danger:hover:not(:disabled) {
+    background: #fee2e2;
+}
+
+/* field hint */
+.field-hint {
+    font-size: 12px;
+    color: var(--craftforms-gray-600, #6b7280);
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+/* =============================================
+   Snippet view (embed code block)
+   ============================================= */
+
+.craftforms-settings__snippet-view {
+    width: 100%;
+}
+
+.craftforms-settings__snippet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.craftforms-settings__snippet-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--craftforms-gray-500, #6b7280);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.craftforms-settings__snippet-code {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    background: #1e1e1e;
+    color: #d1fae5;
+    font-size: 11px;
+    line-height: 1.7;
+    border-radius: 4px;
+    overflow-x: auto;
+    white-space: pre;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.craftforms-settings__row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* =============================================
+   Import WC products tab
+   ============================================= */
+
+.craftforms-wc-import__slot {
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.craftforms-wc-import__slot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.craftforms-wc-import__slot-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--craftforms-gray-600, #4b5563);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.craftforms-wc-import__file-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.craftforms-wc-import__file-name {
+    font-size: 13px;
+    color: var(--craftforms-gray-700, #374151);
+}
+
+.craftforms-wc-import__sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--craftforms-gray-800, #1f2937);
+}
+
+/* Generic admin table (the --embed-keys modifier extends this) */
+.craftforms-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.craftforms-admin-table th,
+.craftforms-admin-table td {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 13px;
+    border-bottom: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    vertical-align: middle;
+}
+
+.craftforms-admin-table th {
+    font-weight: 600;
+    color: var(--craftforms-gray-700, #374151);
+    background: var(--craftforms-gray-50, #f9fafb);
+    font-size: 13px;
+}
+
+.craftforms-admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Payment gateway badges keep the provider's brand colour; status tones
+   (live/test, success/failed…) come from the shared badge in general.css. */
+.craftforms-badge--stripe {
+    background: #f0eefe;
+    color: #4b45c6;
+}
+
+.craftforms-badge--paypal {
+    background: #eaf4ff;
+    color: #003087;
+}
+
+.craftforms-integrations__providers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.craftforms-integrations__provider {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 6px;
+    background: #fff;
+    min-width: 0;
+}
+
+.craftforms-integrations__provider-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.craftforms-integrations__provider p {
+    margin: 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.craftforms-integrations__provider-foot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* Translated statuses ("Attivo — nessuna configurazione necessaria") wrap
+   inside the card instead of overflowing. */
+.craftforms-integrations__provider-foot .craftforms-badge {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-radius: 10px;
+}
+
+.craftforms-integrations__message {
+    max-width: 340px;
+    font-size: 12px;
+    color: #4b5563;
+    word-break: break-word;
+}
+
+.craftforms-integrations__filters {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.craftforms-integrations__filters select {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 28px 0 8px;
+    font-size: 13px;
+    line-height: 28px;
+}
+
+/* In connection modals the secret input spans the modal like every other field
+   (the 480px cap is for the full-width settings pages). */
+.craftforms-payment-connection-modal .password-field-wrapper {
+    max-width: none;
+}
+
+/* ============================================= */
+
+@media (max-width: 768px) {
+    .craftforms-settings__format-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .craftforms-settings__tab-content {
+        max-width: 100%;
+    }
+}
+
+/* Uni CPO Migration tab — per-row warnings list */
+.craftforms-cpo-warnings {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #6b7280;
+    max-width: 520px;
+}
+.craftforms-cpo-warnings li {
+    list-style: disc;
+    margin-bottom: 4px;
+}
+
+/* Uni CPO Migration — target mode selector */
+.craftforms-cpo-target {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 12px 0;
+}
+.craftforms-cpo-target legend {
+    font-weight: 600;
+    font-size: 13px;
+    padding: 0 6px;
+}
+.craftforms-cpo-target label {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: #334155;
+}
+.craftforms-cpo-target input[type="radio"] { margin-top: 2px; }
+
+/* Uni CPO Migration — review table fits its bordered slot (scrolls if too wide) */
+.craftforms-cpo-table-scroll {
+    min-width: 0;        /* allow this flex child to shrink below content width */
+    max-width: 100%;
+    overflow-x: auto;    /* a wide table scrolls inside the slot instead of spilling out */
+}
+.craftforms-cpo-table {
+    /* keep the warnings/notes column from forcing the table wider than the slot */
+}
+.craftforms-cpo-table .craftforms-cpo-warnings {
+    max-width: 320px;
+}
+.craftforms-cpo-table .craftforms-cpo-warnings li {
+    overflow-wrap: anywhere;
+}
+.craftforms-cpo-table .craftforms-settings__select {
+    max-width: 180px;
+}
+.craftforms-cpo-notes-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--craftforms-primary-600);
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+}
+.craftforms-cpo-notes-btn:hover {
+    color: var(--craftforms-primary-700);
+}
+.craftforms-cpo-notes-modal .craftforms-cpo-warnings {
+    margin: 0;
+    padding-left: 18px;
+    max-width: none;
+}
+.craftforms-cpo-notes-modal .craftforms-cpo-warnings li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.craftforms-cpo-table .craftforms-pro-badge {
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: middle;
+    background: #7c3aed;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+/* Uni CPO Migration — post-migration results panel */
+.craftforms-cpo-results {
+    margin-top: 20px;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 13px;
+}
+.craftforms-cpo-results__banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #dcfce7;
+    color: #14532d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.craftforms-cpo-results__banner--partial {
+    background: #fef9c3;
+    color: #713f12;
+    border-color: #fde68a;
+}
+.craftforms-cpo-results__banner-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+.craftforms-cpo-results__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: #fff;
+}
+.craftforms-cpo-results__item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 16px;
+    border-top: 1px solid #f0fdf4;
+    line-height: 1.4;
+}
+.craftforms-cpo-results__item--error {
+    border-top-color: #fee2e2;
+    background: #fff5f5;
+}
+.craftforms-cpo-results__icon {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 14px;
+}
+.craftforms-cpo-results__item--ok .craftforms-cpo-results__icon  { color: #16a34a; }
+.craftforms-cpo-results__item--error .craftforms-cpo-results__icon { color: #dc2626; }
+.craftforms-cpo-results__name {
+    font-weight: 600;
+    color: #1e293b;
+}
+.craftforms-cpo-results__links {
+    color: #6b7280;
+}
+.craftforms-cpo-results__links a {
+    color: var(--craftforms-primary-600);
+    text-decoration: none;
+}
+.craftforms-cpo-results__links a:hover { text-decoration: underline; }
+.craftforms-cpo-results__error-msg {
+    color: #991b1b;
+    font-size: 12px;
+}
+.craftforms-cpo-results__footer {
+    padding: 10px 16px;
+    margin: 0;
+    background: #f0fdf4;
+    border-top: 1px solid #bbf7d0;
+    color: #166534;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =============================================
+   Activate PRO tab (license status + code)
+   ============================================= */
+
+.craftforms-license-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.craftforms-license-banner--active {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.craftforms-license-banner--inactive {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+/* Key/value status table — a plain two-column read-out, not a data grid, so it
+   drops craftforms-admin-table's header styling and just needs row separators. */
+.craftforms-license-table {
+    width: 100%;
+    max-width: 640px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.craftforms-license-table th,
+.craftforms-license-table td {
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--craftforms-gray-100, #f3f4f6);
+}
+
+.craftforms-license-table th {
+    width: 180px;
+    font-weight: 500;
+    color: var(--craftforms-gray-500, #6b7280);
+}
+
+.craftforms-license-table td {
+    color: var(--craftforms-gray-800, #1f2937);
+}
+
+.craftforms-license-table tr:last-child th,
+.craftforms-license-table tr:last-child td {
+    border-bottom: 0;
+}
+
+/* The second step of the detach confirmation, where the outlined danger style this
+   page uses elsewhere would understate what the click actually does. */
+.craftforms-admin-btn--danger.craftforms-license-detach-confirm {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+}
+
+.craftforms-admin-btn--danger.craftforms-license-detach-confirm:hover:not(:disabled) {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+/* Import warnings — submit-action references (email/PDF template, SMTP server,
+   attached files) that no post on this site matches, so the setting is left unset.
+   Same treatment as the catalog importer's warning list, which lives in catalog.css;
+   duplicated here because the two screens load different bundles. */
+.craftforms-catalog-import__warnings {
+    margin: 12px 0 0;
+    padding: 8px 12px 8px 28px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #92400e;
+}
+
+/* ── Files tab (retention) ─────────────────────────────────────────────── */
+.craftforms-form-field .craftforms-files-retention__option {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--craftforms-space-2, 0.5rem);
+    margin-bottom: var(--craftforms-space-2, 0.5rem);
+    font-weight: 400;
+}
+
+.craftforms-files-retention__option input[type="radio"] {
+    margin: 0;
+}
+
+.craftforms-files-retention__days {
+    width: 5.5rem;
+}
+
+.craftforms-files-retention__intro {
+    margin-top: 0;
+}
+
+.craftforms-files-retention__rules {
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-2, 0.5rem);
+    margin: 0 0 var(--craftforms-space-3, 0.75rem);
+    padding: 0;
+    list-style: none;
+}
+
+.craftforms-files-retention__rule {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--craftforms-space-2, 0.5rem);
+    margin: 0;
+}
+
+.craftforms-files-retention__inline {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--craftforms-space-2, 0.5rem);
+}
+
+.craftforms-files-retention__remove {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--craftforms-danger-600, #dc2626);
+    cursor: pointer;
+}
+
+.craftforms-files-retention__links {
+    margin: 0;
+}
+
+/* Field Message Translations: one heading per table (field messages, catalog search…). */
+.craftforms-settings__translations-group {
+    margin: 24px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.craftforms-settings__translations-group:first-child {
+    margin-top: 8px;
+}
+
+/* Visitor message when a form can't be used (Field Message Translations tab) */
+.craftforms-settings__textarea {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    min-height: 72px;
+    padding: 8px 12px;
+    border: 1px solid var(--craftforms-gray-300, #d1d5db);
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--craftforms-gray-900, #111827);
+    background: var(--craftforms-white, #fff);
+    resize: vertical;
+}
+
+.craftforms-settings__textarea::placeholder {
+    color: var(--craftforms-gray-500, #6b7280);
+}
+
+.craftforms-settings__textarea:focus {
+    outline: 2px solid var(--craftforms-primary-600);
+    outline-offset: 1px;
+    border-color: var(--craftforms-primary-600);
+}
+
+.craftforms-settings__textarea + .field-hint {
+    display: block;
+    max-width: 640px;
+    margin-top: 6px;
+}
+
+/* Field Message Translations: find a text across all groups. */
+.craftforms-settings__translations-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cf-space-2) var(--cf-space-3);
+    margin: var(--cf-space-4) 0 var(--cf-space-2);
+}
+
+.craftforms-settings__translations-search label {
+    font-weight: 600;
+    color: var(--cf-text);
+}
+
+.craftforms-settings__translations-search input[type="search"] {
+    flex: 1 1 240px;
+    max-width: 360px;
+    min-height: 36px;
+}
+
+/* Field Message Translations: groups as accordions (TranslationsTab.js) */
+.craftforms-settings__accordions {
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+}
+.craftforms-settings__accordion + .craftforms-settings__accordion {
+    border-top: 1px solid var(--cf-border);
+}
+.craftforms-settings__accordion-heading {
+    margin: 0;
+    font-size: inherit;
+}
+.craftforms-settings__accordion-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--cf-space-2);
+    width: 100%;
+    padding: var(--cf-space-3) var(--cf-space-4);
+    border: 0;
+    background: var(--cf-surface);
+    color: var(--cf-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+.craftforms-settings__accordion-toggle:hover {
+    background: var(--cf-surface-subtle);
+}
+.craftforms-settings__accordion-toggle:focus-visible {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: -2px;
+}
+.craftforms-settings__accordion-chevron {
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform .15s ease;
+    flex: none;
+}
+.craftforms-settings__accordion.is-open .craftforms-settings__accordion-chevron {
+    transform: rotate(45deg);
+}
+.craftforms-settings__accordion-title { flex: 1; }
+.craftforms-settings__accordion-count {
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--cf-surface-sunken);
+    color: var(--cf-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.craftforms-settings__accordion-count.is-complete {
+    background: var(--cf-success-tint);
+    color: var(--cf-success);
+}
+.craftforms-settings__accordion-panel {
+    padding: 0 var(--cf-space-4) var(--cf-space-4);
+}
+.craftforms-settings__accordion-panel > .field-hint:first-child { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .craftforms-settings__accordion-chevron { transition: none; }
+}
+
+/* Glossary rows */
+/* Two text columns of equal weight (the translation tables' 16 / 32 / rest split is
+   for name / reference / wording), plus a narrow Delete column in the site language. */
+.craftforms-admin-table--glossary th:nth-child(1),
+.craftforms-admin-table--glossary td:nth-child(1) { width: 40%; }
+.craftforms-admin-table--glossary th:nth-child(2),
+.craftforms-admin-table--glossary td:nth-child(2) { width: auto; color: inherit; }
+.craftforms-admin-table--glossary th:nth-child(3),
+.craftforms-admin-table--glossary td:nth-child(3) { width: 84px; }
+.craftforms-admin-table--glossary td:nth-child(1) { overflow-wrap: anywhere; }
+.craftforms-admin-table--glossary .craftforms-settings__glossary-actions {
+    text-align: end;
+    vertical-align: middle;
+}
+.craftforms-settings__glossary-add { margin-top: var(--cf-space-3); }
+.craftforms-admin-table--glossary tr.is-outdated input { border-color: var(--cf-warning-border); }
+.craftforms-settings__glossary-outdated {
+    margin: var(--cf-space-1) 0 0;
+    color: var(--cf-warning-text);
+    font-size: 12px;
+}
+.craftforms-admin-table--glossary input[type="text"] { width: 100%; box-sizing: border-box; }
+
+/* Glossary: "Find texts in your forms" */
+.craftforms-settings__glossary-find { margin-top: var(--cf-space-3); display: flex; align-items: center; gap: var(--cf-space-3); }
+.craftforms-settings__glossary-suggestions {
+    margin-top: var(--cf-space-3);
+    padding: var(--cf-space-3);
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    background: var(--cf-surface-subtle);
+}
+.craftforms-settings__glossary-suggestions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cf-space-2) var(--cf-space-4);
+    margin-bottom: var(--cf-space-2);
+}
+.craftforms-settings__glossary-suggestions-bar input[type="search"] { flex: 1 1 220px; max-width: 320px; min-height: 32px; }
+.craftforms-settings__glossary-suggestions-bar label { display: inline-flex; align-items: center; gap: 6px; }
+.craftforms-settings__glossary-suggestion-list {
+    max-height: 320px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--cf-border);
+    border-radius: 4px;
+    background: var(--cf-surface);
+}
+.craftforms-settings__glossary-suggestion-list li { margin: 0; border-bottom: 1px solid var(--cf-border); }
+.craftforms-settings__glossary-suggestion-list li:last-child { border-bottom: 0; }
+.craftforms-settings__glossary-suggestion-list label {
+    display: flex;
+    align-items: center;
+    gap: var(--cf-space-2);
+    padding: 6px var(--cf-space-3);
+    cursor: pointer;
+}
+.craftforms-settings__glossary-suggestion-list label:hover { background: var(--cf-surface-subtle); }
+.craftforms-settings__glossary-suggestion-text { flex: 1; overflow-wrap: anywhere; }
+.craftforms-settings__glossary-suggestion-count { color: var(--cf-text-subtle); font-size: 12px; white-space: nowrap; }
+.craftforms-settings__glossary-suggestions-actions { display: flex; align-items: center; gap: var(--cf-space-3); margin-top: var(--cf-space-3); }
+
+/* Ecommerce → Catalog items on posts: one post type per line */
+.craftforms-settings__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+    font-weight: 400;
+}
+
+.craftforms-settings__checkbox code {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* Full access: a switch under the role's name; its row then reads Full everywhere. */
+.craftforms-team-access__full {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--craftforms-gray-700, #374151);
+    cursor: pointer;
+}
+
+.craftforms-team-access__full input {
+    margin: 0;
+}
+
+/* The CraftForms column's longest choice is "Build + Settings". */
+.craftforms-team-access td:nth-child(2) select {
+    min-width: 128px;
+    max-width: 150px;
+}
+
+/* ── Team Access as role cards (2026-11-03) ── */
+.craftforms-team-access__levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px 24px;
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--craftforms-gray-50, #f9fafb);
+    font-size: 13px;
+}
+
+.craftforms-team-access__levels div {
+    margin: 0;
+}
+
+.craftforms-team-access__levels dt {
+    font-weight: 600;
+    color: var(--craftforms-gray-900, #111827);
+}
+
+.craftforms-team-access__levels dd {
+    margin: 2px 0 0;
+    color: var(--craftforms-gray-700, #374151);
+}
+
+.craftforms-team-access__roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
+    align-items: start;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.craftforms-team-access__role {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.craftforms-team-access__role.is-full {
+    border-color: color-mix(in srgb, var(--craftforms-primary-600) 35%, var(--craftforms-gray-200, #e5e7eb));
+}
+
+.craftforms-team-access__role-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.craftforms-team-access__role-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.craftforms-team-access__role-head .craftforms-team-access__who {
+    display: inline;
+}
+
+.craftforms-team-access__role .craftforms-team-access__full {
+    margin: 0 0 12px;
+    font-size: 13px;
+}
+
+.craftforms-team-access__full-note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--craftforms-gray-700, #374151);
+}
+
+.craftforms-team-access__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 150px);
+    gap: 8px 12px;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--craftforms-gray-100, #f3f4f6);
+}
+
+.craftforms-team-access__grid label {
+    font-size: 13px;
+    color: var(--craftforms-gray-800, #1f2937);
+}
+
+.craftforms-team-access__grid select {
+    width: 100%;
+    max-width: none;
+    font-size: 13px;
+}
+
+/* Activate PRO: what PRO adds, as places to go, and the paste path folded away. */
+.craftforms-license-next {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.craftforms-license-next span {
+    color: var(--cf-text-muted);
+}
+
+.craftforms-license-paste > summary {
+    cursor: pointer;
+    list-style: revert;
+}
+
+.craftforms-team-access__people {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: #646970;
+}
+
+/* Settings → Import Forms: the options above the forms list. */
+.craftforms-import-forms__entries {
+    display: block;
+    margin: 0 0 8px;
+}
+
+.craftforms-import-forms__hint {
+    display: block;
+    margin: 2px 0 0 24px;
+    color: var(--craftforms-gray-600, #4b5563);
+    font-size: 12px;
+}
+
+/* Settings → Clients (kb/craftforms/features/CLIENT_ACCESS.md): one card per client. */
+.craftforms-clients__add,
+.craftforms-clients__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+
+.craftforms-clients__add label {
+    font-weight: 600;
+}
+
+.craftforms-clients__add input,
+.craftforms-clients__row input {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.craftforms-clients__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+    gap: 16px;
+    align-items: start;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.craftforms-clients__client h4 {
+    margin: 16px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.craftforms-clients__forms,
+.craftforms-clients__people {
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.craftforms-clients__forms {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.craftforms-clients__picker {
+    position: relative;
+    margin: 0 0 8px;
+}
+
+.craftforms-clients__picker input {
+    width: 100%;
+}
+
+.craftforms-clients__matches {
+    margin: 4px 0 0;
+    padding: 4px;
+    border: 1px solid var(--craftforms-gray-200, #e5e7eb);
+    border-radius: 8px;
+    list-style: none;
+}
+
+.craftforms-clients__matches li {
+    margin: 0;
+    padding: 4px 8px;
+}
+
+.craftforms-clients__matches button {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.craftforms-clients__matches button:hover,
+.craftforms-clients__matches button:focus-visible {
+    color: var(--craftforms-primary-600, #2271b1);
+}
+
+.craftforms-clients__forms li,
+.craftforms-clients__people li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 0;
+}
+
+.craftforms-clients__forms label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.craftforms-clients__people li span {
+    overflow-wrap: anywhere;
+}
+
+.craftforms-clients__muted {
+    color: var(--craftforms-gray-600, #4b5563);
+    font-size: 12px;
+}
+
+.craftforms-clients__rename {
+    display: flex;
+    gap: 8px;
+}
+
+/* A card's own message, under the part it is about. */
+.craftforms-clients__error,
+.craftforms-clients__ok {
+    margin: 0 0 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.craftforms-clients__error {
+    background: #fcf0f1;
+    color: #8a2424;
+}
+
+.craftforms-clients__ok {
+    background: #edfaef;
+    color: #1e6b30;
+}
+
+.craftforms-clients__danger.button-link {
+    color: #b32d2e;
+}
+
+.craftforms-clients__delete {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--craftforms-gray-200, #e5e7eb);
+}
+
+/* ── Settings → Form styles ─────────────────────────────── */
+.cf-form-styles .cf-fs-intro { margin: 0 0 12px; max-width: 70ch; }
+/* Automatic: one switch above the presets, the line under it says what forms get. */
+.cf-fs-auto { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; }
+.cf-fs-auto.is-on { border-color: var(--cf-accent, #2271b1); }
+.cf-fs-auto__switch { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.cf-fs-auto__switch input { margin: 0; }
+.cf-fs-auto .field-hint { margin: 6px 0 0 24px; }
+.cf-fs-from { color: #50575e; }
+.cf-fs-reset.button-link { font-size: 12px; margin-right: 6px; }
+.cf-fs-preset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 8px; }
+.cf-fs-preset label { font-weight: 600; }
+.cf-fs-preset select { min-width: 260px; }
+.cf-fs-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); gap: 24px; align-items: start; }
+.cf-fs-groups { display: grid; gap: 16px; min-width: 0; }
+.cf-fs-group { margin: 0; min-width: 0; }
+.cf-fs-group__title { padding: 0; }
+.cf-fs-group__title button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 14px 20px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.cf-fs-group__title button:hover { background: var(--craftforms-gray-100, #f3f4f6); }
+.cf-fs-group__title button:focus-visible { outline: 2px solid var(--wp-admin-theme-color, #3858e9); outline-offset: -2px; }
+.cf-fs-group__count { font-size: 12px; font-weight: 500; color: var(--wp-admin-theme-color, #3858e9); background: color-mix(in srgb, var(--wp-admin-theme-color, #3858e9) 10%, #fff); border-radius: 999px; padding: 1px 8px; }
+.cf-fs-group__chevron { margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.15s ease-out; opacity: 0.6; }
+.cf-fs-group.is-folded .cf-fs-group__chevron { transform: rotate(-45deg); }
+.cf-fs-group.is-folded .cf-fs-group__title { border-bottom: 0; }
+.cf-fs-group .craftforms-settings-section__body[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .cf-fs-group__chevron { transition: none; } }
+.cf-fs-row { display: grid; grid-template-columns: minmax(130px, 34%) minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 6px 0; }
+.cf-fs-row label { font-weight: 500; display: grid; gap: 2px; }
+.cf-fs-row label .field-hint { font-weight: 400; }
+.cf-fs-input { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cf-fs-input input { flex: 1; min-width: 0; font-family: Menlo, Consolas, monospace; font-size: 12px; }
+.cf-fs-swatch { flex: none; width: 22px; height: 22px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); background-image: linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%); background-size: 8px 8px; }
+.cf-fs-is { grid-column: 2; font-size: 12px; color: #50575e; min-height: 0; overflow-wrap: anywhere; }
+.cf-fs-is:empty { display: none; }
+.cf-fs-is.is-bad { color: #b32d2e; }
+.cf-fs-preview { position: sticky; top: 46px; display: grid; gap: 8px; min-width: 0; }
+.cf-fs-preview-bar { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cf-fs-preview-bar select { max-width: 60%; }
+.cf-fs-width { display: inline-flex; border: 1px solid #c3c4c7; border-radius: 4px; overflow: hidden; }
+.cf-fs-width button { border: 0; background: #fff; padding: 4px 10px; cursor: pointer; font: inherit; }
+.cf-fs-width button + button { border-left: 1px solid #c3c4c7; }
+.cf-fs-width button[aria-pressed="true"] { background: var(--wp-admin-theme-color, #3858e9); color: #fff; }
+.cf-fs-browser { border: 1px solid #c3c4c7; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 0.08); }
+.cf-fs-browser__bar { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #f0f0f1; border-bottom: 1px solid #dcdcde; }
+.cf-fs-browser__dots { display: inline-flex; gap: 6px; flex: none; }
+.cf-fs-browser__dots i { width: 10px; height: 10px; border-radius: 50%; background: #c3c4c7; }
+.cf-fs-browser__url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #50575e; background: #fff; border-radius: 6px; padding: 4px 10px; }
+.cf-fs-frame { background: #fff; height: min(78vh, 900px); }
+.cf-fs-frame iframe { width: 100%; height: 100%; border: 0; display: block; margin: 0 auto; }
+.cf-fs-frame.is-phone iframe { width: 390px; max-width: 100%; border-inline: 1px solid #dcdcde; }
+@media (max-width: 1100px) {
+    .cf-fs-layout { grid-template-columns: 1fr; }
+    .cf-fs-preview { position: static; order: -1; }
+    .cf-fs-frame { height: 60vh; }
+}
+@media (max-width: 600px) {
+    .cf-fs-row { grid-template-columns: 1fr; }
+    .cf-fs-is { grid-column: 1; }
+}
+
+/* Form styles → Classes: the presets as a row of buttons. */
+.cf-fs-classes-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.cf-fs-classes-intro { margin-top: 0; }
+
+/* Settings → API Keys: presets and the access grid (areas × None / Read / Read and change). */
+.craftforms-access-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.craftforms-access-preset { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--craftforms-gray-200, #e5e7eb); border-radius: 8px; cursor: pointer; }
+.craftforms-access-preset.is-selected { border-color: var(--craftforms-primary-500); background: var(--craftforms-primary-100); }
+.craftforms-access-preset input { margin-top: 3px; }
+.craftforms-access-preset .field-hint { display: block; margin-top: 2px; }
+.craftforms-access-customize { border: 1px solid var(--craftforms-gray-200, #e5e7eb); border-radius: 8px; padding: 8px 12px; }
+.craftforms-access-customize summary { cursor: pointer; font-weight: 600; }
+.craftforms-access-grid { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+.craftforms-access-grid th, .craftforms-access-grid td { padding: 6px 4px; border-top: 1px solid var(--craftforms-gray-200, #e5e7eb); text-align: center; vertical-align: middle; }
+.craftforms-access-grid th { border-top: 0; font-weight: 600; color: var(--craftforms-gray-600, #4b5563); }
+.craftforms-access-grid th:first-child, .craftforms-access-grid td:first-child { text-align: left; }
+.craftforms-access-grid td:first-child .field-hint { display: block; }
+.craftforms-access-grid__na { color: var(--craftforms-gray-600, #4b5563); }
+.craftforms-access-grid .craftforms-access-grid__level { display: block; margin-top: 2px; font-size: 11px; line-height: 1.2; }
+.craftforms-access-list { max-height: 200px; overflow-y: auto; padding: 4px 0 0 24px; }
+.craftforms-access-list label { display: block; margin: 2px 0; }
+.craftforms-access-list__group { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--craftforms-gray-600, #4b5563); margin: 8px 0 2px; }
+.craftforms-access-list > div:first-child .craftforms-access-list__group { margin-top: 0; }

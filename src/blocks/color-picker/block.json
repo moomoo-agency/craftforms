@@ -1,0 +1,47 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "craftforms/color-picker",
+    "title": "Color Picker",
+    "description": "The color picker input for a Color Picker Field",
+    "category": "craftforms",
+    "parent": ["craftforms/color-picker-field"],
+    "usesContext": ["craftforms/fieldName", "craftforms/fieldRequired", "craftforms/formInstanceId"],
+    "attributes": {
+        "name": {
+            "type": "string",
+            "default": ""
+        },
+        "required": {
+            "type": "boolean",
+            "default": false
+        },
+        "swatches": {
+            "type": "array",
+            "default": []
+        },
+        "defaultValue": {
+            "type": "string",
+            "default": ""
+        },
+        "format": {
+            "type": "string",
+            "default": "hex"
+        },
+        "hideInput": {
+            "type": "boolean",
+            "default": false
+        },
+        "cfRequired": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "viewScript": "file:../../webcomponents/craftforms-colorpicker.js",
+    "viewStyle": "file:../../webcomponents/craftforms-colorpicker.css",
+    "editorStyle": "file:../../webcomponents/craftforms-colorpicker.css",
+    "supports": {
+        "html": false
+    },
+    "textdomain": "craftforms"
+}
