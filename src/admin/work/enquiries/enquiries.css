@@ -5,7 +5,9 @@
  */
 
 .craftforms-work .cfe-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto 110px; }
-.craftforms-work .cfe-row.is-new .who b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--craftforms-work-accent); }
+/* The unread dot hangs in the row's left padding, so names line up whether read or not. */
+.craftforms-work .cfe-row.is-new .who b { position: relative; }
+.craftforms-work .cfe-row.is-new .who b::before { content: ""; position: absolute; left: calc(-1 * var(--space-4)); top: 50%; transform: translateY(-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--craftforms-work-accent); }
 .craftforms-work .cfe-form-filter { width: auto; max-width: 220px; }
 
 /* The drawer: every answer, label over value, so a long message reads as one. */

@@ -176,6 +176,9 @@ const webcomponentsConfig = (env, argv, variant = 'free') => {
         },
         plugins: [
             new SourceListPlugin(),
+            // Which folder this build's on-demand parts sit in (shared/public-path.js):
+            // the full PRO versions in build/pro/webcomponents/, the rest in build/webcomponents/.
+            new (require('webpack').DefinePlugin)({ __CRAFTFORMS_FULL_PRO__: JSON.stringify(variant === 'pro') }),
             ...(isDevelopment ? [] : [
                 new MiniCssExtractPlugin({
                     filename: '[name].css'
