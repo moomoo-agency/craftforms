@@ -44,7 +44,7 @@ const BRAND_PREFIX = 'craftforms'; // whitelabel: CSS class prefix (craftforms-s
 
 // URL prefill parts for components holding an object value: ?{field}.{part}=…
 // (booking datepicker ranges, dates, slots and durations; two-handle range sliders).
-const STRUCTURED_PREFILL_PARTS = ['checkin', 'checkout', 'date', 'time', 'start', 'end', 'count', 'from', 'to'];
+const STRUCTURED_PREFILL_PARTS = ['checkin', 'checkout', 'date', 'time', 'length', 'start', 'end', 'count', 'from', 'to'];
 // =========================
 
 // The proof-of-work solver (shared/proof-of-work.js) is a separate file too, fetched
