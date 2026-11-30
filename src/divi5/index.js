@@ -146,12 +146,14 @@ const CraftFormsFormEdit = ({ attrs, id, name, elements, isLooped, loopIndex }) 
 		const timer = setTimeout(() => {
 			diviFetch({ restRoute: data.restRoute || '/craftforms/v1/divi5/form', method: 'POST', data: { props, scope } })
 				.then((response) => {
-					const out = 'string' === typeof response?.html ? response.html : `<div class="craftforms-divi-empty">${escapeHtml(i18n.failed || '')}</div>`;
+					const out = 'string' === typeof response?.html
+						? { html: response.html, css: 'string' === typeof response?.css ? response.css : '' }
+						: { html: `<div class="craftforms-divi-empty">${escapeHtml(i18n.failed || '')}</div>`, css: '' };
 					cache.set(request, out);
 					if (live) setHtml(out);
 				})
 				.catch(() => {
-					if (live) setHtml(`<div class="craftforms-divi-empty">${escapeHtml(i18n.failed || '')}</div>`);
+					if (live) setHtml({ html: `<div class="craftforms-divi-empty">${escapeHtml(i18n.failed || '')}</div>`, css: '' });
 				});
 		}, null === html ? 0 : 250);
 		return () => {
@@ -172,10 +174,11 @@ const CraftFormsFormEdit = ({ attrs, id, name, elements, isLooped, loopIndex }) 
 			loopIndex={loopIndex}
 		>
 			{elements.styleComponents({ attrName: 'module' })}
+			{html?.css ? <style>{html.css}</style> : null}
 			<div
 				className={`craftforms-divi5-preview ${scope}`}
 				// Server-rendered form markup (the same render as the front end).
-				dangerouslySetInnerHTML={{ __html: null === html ? `<div class="craftforms-divi-empty">${escapeHtml(i18n.loading || '')}</div>` : html }}
+				dangerouslySetInnerHTML={{ __html: null === html ? `<div class="craftforms-divi-empty">${escapeHtml(i18n.loading || '')}</div>` : html.html }}
 			/>
 		</ModuleContainer>
 	);

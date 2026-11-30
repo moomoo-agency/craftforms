@@ -2312,12 +2312,14 @@ export class CraftFormsFormBase extends HTMLElement {
             const cfg = this._withRestNonce(requestCfg);
 
             // An old token is refused once with code cf_form_token (12 hours, or a
-            // site whose salts changed): fetch a new one and send again.
+            // site whose salts changed), an expired page nonce with cf_nonce (a tab left
+            // open for a day): fetch a new token, which brings a new nonce, and send again.
             const send = (retried) => this._withSpamChecks(data)
                 .then(body => this._withTurnstile(body))
                 .then(body => this._callApi(this.sfAction, method, body, cfg))
                 .catch((err) => {
-                    if (!retried && err?.response?.data?.data?.code === 'cf_form_token') {
+                    const code = err?.response?.data?.data?.code;
+                    if (!retried && (code === 'cf_form_token' || code === 'cf_nonce')) {
                         this._formTokenPromise = null;
                         return send(true);
                     }
@@ -3060,10 +3062,22 @@ export class CraftFormsFormBase extends HTMLElement {
         if (this._formTokenPromise) return this._formTokenPromise;
         const url = this._formTokenUrl();
         if (!url) return Promise.resolve(null);
-        const promise = fetchWithRestFallback(url, { credentials: 'same-origin', cache: 'no-store' })
+        // On this site the REST nonce signs a logged-in visitor in, so the page nonce
+        // that comes back is minted for them (as the one in the HTML was). Not for an
+        // embed on another website: a custom header there would need a CORS preflight.
+        let sameOrigin = false;
+        try { sameOrigin = new URL(url).origin === window.location.origin; } catch (e) { /* bad URL */ }
+        const opts = { credentials: 'same-origin', cache: 'no-store' };
+        const promise = fetchWithRestFallback(url, sameOrigin ? this._withRestNonce(opts) : opts)
             .then(r => (r.ok ? r.json() : null))
             .then(d => (d && d.token ? {
                 token: d.token,
+                // A fresh page nonce: the one in the HTML may come from a cached page
+                // older than the nonce's 12–24 hours (FlyingPress, WP Rocket, a CDN…).
+                // Kept on data-nonce, so drafts (abandoned-form capture) use it as well.
+                nonce: (typeof d.nonce === 'string' && d.nonce && this.dataset)
+                    ? (this.dataset.nonce = d.nonce)
+                    : '',
                 wait: Number(d.wait) || 0,
                 at: Date.now(),
                 // Starts now, so the answer is usually ready long before the visitor is.
@@ -3091,6 +3105,7 @@ export class CraftFormsFormBase extends HTMLElement {
         return this._fetchFormToken().then((t) => {
             if (!t) return body;
             body = set(body, '_cf_token', t.token);
+            if (t.nonce) body = set(body, '_nonce', t.nonce);
             return Promise.resolve(t.pow).then((answer) => {
                 if (answer !== null && answer !== undefined) body = set(body, '_cf_pow', String(answer));
                 const left = t.at + t.wait * 1000 + 250 - Date.now();
