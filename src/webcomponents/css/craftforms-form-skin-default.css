@@ -73,6 +73,15 @@
         line-height: 1.5;
     }
 
+    /* Focus in the form's focus colour (Form styles → Focus, or the theme's Form input
+       focus colour), not the browser's own ring. Low specificity: the valid and invalid
+       focus states in craftforms-form.css keep their green and red. */
+    :where(.wp-block-craftforms-text-input, .wp-block-craftforms-textarea, .wp-block-craftforms-select):focus {
+        border-color: var(--cf-focus-color);
+        outline: 2px solid var(--cf-focus-color);
+        outline-offset: -1px;
+    }
+
     /* ========================================
        Datepicker & Color Picker — Border + Padding
        ======================================== */
