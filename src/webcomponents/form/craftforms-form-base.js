@@ -20,6 +20,7 @@ import isMergeableObject from 'is-mergeable-object';
 import equal from 'fast-deep-equal';
 import observable from 'proxy-observable';
 import { flatten, unflatten } from 'flat';
+import { omitField } from '../shared/repeater-rows';
 import debounceFn from 'debounce-fn';
 import { createListenerTracker } from '../../helpers/listenerTracker';
 import { needsTemplateLogic, loadedTemplateLogic, loadTemplateLogic } from '../shared/template-logic-loader';
@@ -2139,8 +2140,8 @@ export class CraftFormsFormBase extends HTMLElement {
         pool.form = Object.fromEntries(
             Object.entries(this._externalMeta).map(([k, v]) => [k.startsWith('_') ? k.slice(1) : k, v])
         );
-        for (const f of hiddenFields) delete pool[f];
-        for (const f of disabledFields) delete pool[f];
+        for (const f of hiddenFields) omitField(pool, f);
+        for (const f of disabledFields) omitField(pool, f);
         return pool;
     }
 
@@ -3882,8 +3883,8 @@ export class CraftFormsFormBase extends HTMLElement {
         // label must not show a value the form is ignoring. Their state is kept, so the
         // value is back when the field is shown again.
         const fieldState = { ...this._getterFormState() };
-        for (const f of (this.hiddenFields || [])) delete fieldState[f];
-        for (const f of (this.disabledFields || [])) delete fieldState[f];
+        for (const f of (this.hiddenFields || [])) omitField(fieldState, f);
+        for (const f of (this.disabledFields || [])) omitField(fieldState, f);
 
         const exposedVars = this._exposedVars();
         const { rawPrice, form: priceForm } = this._priceData();

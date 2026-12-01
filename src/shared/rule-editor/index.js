@@ -42,6 +42,9 @@ const ICON_CHECK = 'M16.7 7.1 10.5 15l-3.3-2.6-.9 1.2 4.5 3.6L17.9 8l-1.2-.9Z';
 const ICON_PLUS = 'M11 12.5V17.5H12.5V12.5H17.5V11H12.5V6H11V11H6V12.5H11Z';
 
 /* translators: %s: a field name saved in a rule that the form no longer has */
+/** Real tag names: "div" or "fieldset" as a selector is deliberate, "delivery" is not. */
+const HTML_TAGS = new Set(['a', 'article', 'aside', 'button', 'details', 'div', 'fieldset', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'img', 'input', 'label', 'li', 'main', 'nav', 'ol', 'p', 'section', 'select', 'span', 'summary', 'table', 'textarea', 'ul']);
+
 const missingLabel = (name) => sprintf(__('%s (not in this form)', 'craftforms'), name);
 
 /**
@@ -54,7 +57,9 @@ function fieldChoices(fields) {
     return fields.map((f) => {
         const l = f.label || f.name;
         /* translators: 1: field label, 2: field name (shown when two fields share a label) */
-        return { value: f.name, label: counts[l] > 1 && f.label ? sprintf(__('%1$s · %2$s', 'craftforms'), l, f.name) : l };
+        const label = counts[l] > 1 && f.label ? sprintf(__('%1$s · %2$s', 'craftforms'), l, f.name) : l;
+        /* translators: 1: field label, 2: the Repeater the field is in */
+        return { value: f.name, label: f.repeater ? sprintf(__('%1$s (in %2$s)', 'craftforms'), label, f.repeater.label) : label };
     });
 }
 
@@ -530,6 +535,28 @@ function RuleBody({ draft, mode, fields, smartVariables, showErrors, problems, o
         })
         .filter(Boolean);
 
+    // Fields inside a Repeater: each row is checked with its own answers, so a row's
+    // answer changes only the fields of that row.
+    const repeaterOf = (name) => fields.find((f) => f.name === name)?.repeater || null;
+    const conditionRepeaters = draft.conditions.map((c) => repeaterOf(c.field)).filter(Boolean)
+        .filter((r, i, all) => all.findIndex((x) => x.name === r.name) === i);
+    const targetRepeaterNames = new Set(targeted.map(repeaterOf).filter(Boolean).map((r) => r.name));
+    const repeaterNotes = mode !== MODE_FORM ? [] : conditionRepeaters.map((r) => {
+        if (targetRepeaterNames.has(r.name)) {
+            /* translators: %s: Repeater label */
+            return { warning: false, text: sprintf(__('Checked in each row of “%s” on its own: the answer in a row shows or hides the fields of that row only.', 'craftforms'), r.label) };
+        }
+        if (isElementAction(action)) {
+            /* translators: %s: Repeater label */
+            return { warning: false, text: sprintf(__('An element inside “%s” is checked in each row on its own. An element outside it can’t read a row’s answer.', 'craftforms'), r.label) };
+        }
+        if (targeted.length) {
+            /* translators: %s: Repeater label */
+            return { warning: true, text: sprintf(__('This condition reads a field inside “%s”. A row’s answer can only change fields of the same Repeater: pick the target fields there.', 'craftforms'), r.label) };
+        }
+        return null;
+    }).filter(Boolean);
+
     let target;
     if (mode === MODE_FORM && isBlockAction(action)) {
         target = (
@@ -544,14 +571,21 @@ function RuleBody({ draft, mode, fields, smartVariables, showErrors, problems, o
             />
         );
     } else if (isElementAction(action)) {
+        // A class or id typed without its "." or "#" ("delivery") is a tag selector that
+        // matches nothing, so the element never changes: say what to type instead.
+        const bare = String(cssSelector || '').split(',').map((p) => p.trim())
+            .find((p) => /^[A-Za-z_][\w-]*$/.test(p) && !HTML_TAGS.has(p.toLowerCase()));
         target = (
             <Input
                 className="cf-rules-control--grow"
                 label={__('CSS Selector', 'craftforms')}
                 value={cssSelector}
-                invalid={targetInvalid}
+                invalid={targetInvalid || !!bare}
                 placeholder=".my-class, #my-id, [data-section='summary']"
-                hint={__('Target any element on the page by CSS selector.', 'craftforms')}
+                hint={bare
+                    /* translators: 1: what was typed, 2: as a class, 3: as an id */
+                    ? sprintf(__('“%1$s” matches no element. For a class type %2$s, for an id %3$s.', 'craftforms'), bare, `.${bare}`, `#${bare}`)
+                    : __('A class starts with a dot (.delivery), an id with # (#delivery): add it to a Group block under Advanced → Additional CSS class or HTML anchor. Fields inside a hidden element aren’t sent and aren’t required.', 'craftforms')}
                 onChange={(v) => set({ cssSelector: v })}
             />
         );
@@ -621,6 +655,10 @@ function RuleBody({ draft, mode, fields, smartVariables, showErrors, problems, o
                 problemKeys={problemKeys}
                 onChange={({ conditions, conditionLogic }) => set({ conditions, conditionLogic })}
             />
+
+            {repeaterNotes.map((n, i) => (
+                <p key={`rep${i}`} className={n.warning ? 'cf-rules-note cf-rules-note--warning' : 'cf-rules-note'}>{n.text}</p>
+            ))}
 
             {circular.map((w, i) => (
                 <p key={i} className="cf-rules-note cf-rules-note--warning">
