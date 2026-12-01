@@ -113,9 +113,12 @@ const FormEditor = () => {
         'craftforms/consent-field',
         ];
         const discovered = [];
-        const walk = (blockList) => blockList.forEach(block => {
+        // `repeater`: the Repeater a field sits in ({ name, label }); Field Conditions
+        // check such a field row by row.
+        const walk = (blockList, repeater = null) => blockList.forEach(block => {
             if (fieldTypes.includes(block.name) && block.attributes.name) {
                 discovered.push({
+                    repeater,
                     name: block.attributes.name,
                     label: block.attributes.label || block.attributes.name,
                     type: block.name,
@@ -132,7 +135,10 @@ const FormEditor = () => {
                     multiple: !!block.attributes.multiple,
                 });
             }
-            walk(block.innerBlocks || []);
+            const inRepeater = block.name === 'craftforms/repeater-field' && block.attributes.name
+                ? { name: block.attributes.name, label: block.attributes.label || block.attributes.name }
+                : repeater;
+            walk(block.innerBlocks || [], inRepeater);
         });
         walk(select('core/block-editor').getBlocks());
 

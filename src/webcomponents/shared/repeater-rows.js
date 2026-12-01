@@ -1,0 +1,68 @@
+/**
+ * Field Conditions inside a Repeater, row by row.
+ *
+ * Every row of a Repeater is a copy of the same fields: "arbeit" in the second row is
+ * named "reisender.1.arbeit", and the form's data holds the rows as a list
+ * (reisender: [{arbeit: 'ja', beruf: '…'}, …]). A rule "Show Beruf when Arbeit is Ja"
+ * read "arbeit" from the whole form, where it doesn't exist, and changed every row's
+ * Beruf at once. A target inside a row is now checked with that row's own answers
+ * (customer eta24.de, 2026-12-01). The server does the same:
+ * Submission_Fields_Pro_Hooks::row_exclusions().
+ */
+
+/**
+ * The Repeater row an element sits in.
+ *
+ * @param {Element} element
+ * @param {Element} root    The form; rows outside it don't count.
+ * @return {{group: string, index: number}|null}
+ */
+export function repeaterRowOf(element, root) {
+    const item = element && typeof element.closest === 'function' ? element.closest('.cf-repeater-item') : null;
+    if (!item || (root && !root.contains(item))) return null;
+    // The <…-repeater data-name="reisender"> element (its tag carries the brand prefix).
+    let repeater = item.parentElement;
+    while (repeater && !(repeater.localName.endsWith('-repeater') && repeater.dataset.name)) {
+        repeater = repeater.parentElement;
+    }
+    if (!repeater) return null;
+    const index = Array.from(item.parentElement.children)
+        .filter(el => el.classList.contains('cf-repeater-item'))
+        .indexOf(item);
+    return index < 0 ? null : { group: repeater.dataset.name, index };
+}
+
+/**
+ * The values a condition reads for one row: the form's values, with that row's
+ * answers on top ("arbeit" is this row's Arbeit).
+ *
+ * @param {Object} pool
+ * @param {{group: string, index: number}|null} row
+ * @return {Object}
+ */
+export function rowScope(pool, row) {
+    if (!row || !pool) return pool;
+    const rows = pool[row.group];
+    const values = rows ? rows[row.index] : null;
+    return values && typeof values === 'object' && !Array.isArray(values) ? { ...pool, ...values } : pool;
+}
+
+/**
+ * Remove a field's value: a top-level name ("beruf") or a row's field
+ * ("reisender.1.beruf", read from the list of rows). Changes `data` in place.
+ *
+ * @param {Object} data
+ * @param {string} name
+ */
+export function omitField(data, name) {
+    if (!data || typeof name !== 'string') return;
+    if (Object.prototype.hasOwnProperty.call(data, name)) {
+        delete data[name];
+        return;
+    }
+    const m = name.match(/^(.+)\.(\d+)\.([^.]+)$/);
+    if (!m) return;
+    const rows = data[m[1]];
+    const row = rows ? rows[m[2]] : null;
+    if (row && typeof row === 'object') delete row[m[3]];
+}
