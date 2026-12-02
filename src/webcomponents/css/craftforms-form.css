@@ -1015,6 +1015,64 @@ craftforms-form:not([data-cf-no-valid-state]) .wp-block-craftforms-form {
     margin-inline-start: auto;
 }
 
+/* Collapsing rows: the head is a button (title, answers summary, chevron); a folded
+   row shows only its head */
+.cf-repeater-item-toggle {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    cursor: pointer;
+    padding-block: 0.25rem;
+    border-radius: 4px;
+}
+
+.cf-repeater-item-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.cf-repeater-item-summary {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.75;
+}
+
+.cf-repeater-item-summary:empty {
+    display: none;
+}
+
+.cf-repeater-item-chevron {
+    margin-inline-start: auto;
+    flex: none;
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(0.1em) rotate(-135deg);
+    transition: transform 0.2s ease;
+    align-self: center;
+}
+
+.cf-repeater-item.is-collapsed .cf-repeater-item-chevron {
+    transform: translateY(-0.15em) rotate(45deg);
+}
+
+.cf-repeater-item.is-collapsed > :not(.cf-repeater-item-head) {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cf-repeater-item-chevron {
+        transition: none;
+    }
+}
+
 /* At the minimum count Remove is hidden; skins set display on the button itself */
 .cf-repeater-item .cf-repeater-remove[hidden] {
     display: none;

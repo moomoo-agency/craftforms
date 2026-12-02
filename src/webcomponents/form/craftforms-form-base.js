@@ -21,6 +21,7 @@ import equal from 'fast-deep-equal';
 import observable from 'proxy-observable';
 import { flatten, unflatten } from 'flat';
 import { omitField } from '../shared/repeater-rows';
+import { uniqueIds } from '../shared/unique-ids';
 import debounceFn from 'debounce-fn';
 import { createListenerTracker } from '../../helpers/listenerTracker';
 import { needsTemplateLogic, loadedTemplateLogic, loadTemplateLogic } from '../shared/template-logic-loader';
@@ -313,6 +314,10 @@ export class CraftFormsFormBase extends HTMLElement {
 
     connectedCallback() {
         this.formElId = this.uid;
+
+        // Another form earlier on the page may use the same field ids (two forms with
+        // an Email field): give this one its own, before anything reads them.
+        uniqueIds(this);
 
         this._connectEarly();
 
@@ -908,6 +913,14 @@ export class CraftFormsFormBase extends HTMLElement {
      * a parent, validation-scheme keys) are skipped.
      */
     _revealFirstInvalidField(errorKeys) {
+        // A Repeater row folded into its summary line hides its fields: open the rows
+        // with an error first, so the error can be seen and its field focused.
+        errorKeys.forEach((name) => {
+            const el = this.fieldEls[name];
+            const node = is(Node, el) ? el : (is(Object, el) ? Object.values(el).find(n => is(Node, n)) : null);
+            const row = node?.closest?.('.cf-repeater-item.is-collapsed');
+            row?.closest('craftforms-repeater')?.expandRowOf?.(node);
+        });
         const targets = errorKeys
             .map((name) => {
                 const el = this.fieldEls[name];
@@ -1006,7 +1019,34 @@ export class CraftFormsFormBase extends HTMLElement {
         // reset restores the prefilled value rather than an empty one.
         const queryParams = new URLSearchParams(window.location.search);
         const structuredPrefill = {};
+        const groupsPrefilled = new Set();
         for (const [key, value] of queryParams.entries()) {
+            if (groupsPrefilled.has(key)) continue; // ?extras=a&extras=b: read once, as a list
+            // Radio and Checkboxes groups, ticked by default or not, take only their own
+            // choices. A group with nothing ticked has no state yet (an empty answer isn't
+            // stored), so ?size=large used to leave it unticked: only groups with a default
+            // took the link's value.
+            const group = elements.fields[key];
+            if (group && !is(Node, group) && is(Object, group)) {
+                const input = group[String(value)];
+                if (is(Node, input) && input.type === 'radio') {
+                    elements.state[key] = input.value;
+                    groupsPrefilled.add(key);
+                    continue;
+                }
+                if (is(Node, input) && input.type === 'checkbox') {
+                    elements.state[key] = queryParams.getAll(key).filter(v => is(Node, group[v]));
+                    groupsPrefilled.add(key);
+                    continue;
+                }
+            }
+            // A multi-select holds a list: ?extras=a&extras=b, its own options only.
+            if (is(Node, group) && group.type === 'select-multiple') {
+                const own = Array.from(group.options).map(o => o.value).filter(v => v !== '');
+                elements.state[key] = queryParams.getAll(key).filter(v => own.includes(v));
+                groupsPrefilled.add(key);
+                continue;
+            }
             if (Object.prototype.hasOwnProperty.call(elements.state, key)) {
                 elements.state[key] = String(value).slice(0, 500);
                 continue;
@@ -1522,11 +1562,18 @@ export class CraftFormsFormBase extends HTMLElement {
                                 value = oldVal;
                             }
                         }
+                        // Nothing ticked any more: no value, as on page load. An empty list is
+                        // "not empty" to the expression engine (!![] is true), so an "is not
+                        // empty" condition (a Consent box) kept its field shown after unticking.
+                        if (!value.length) {
+                            value = '';
+                        }
                     } else if ('select-multiple' === target.type) {
                         let selectedOptions = [];
 
                         for (const option of target.options) {
-                            if (option.selected) {
+                            // '' is the "— Select —" placeholder, not a choice
+                            if (option.selected && option.value !== '') {
                                 selectedOptions.push(option.value);
                             }
                         }
@@ -1587,8 +1634,11 @@ export class CraftFormsFormBase extends HTMLElement {
         let validationElement = element;
         if (['checkbox', 'radio'].includes(element.type)) {
             const fieldset = element.closest('[data-fieldname]');
-            // Normalize field name by removing [] suffix for comparison with fieldset
-            const baseFieldName = fieldName.replace(/\[\]$/, '');
+            // Normalize field name by removing [] suffix for comparison with fieldset.
+            // In a Repeater row the inputs are renamed (travellers.0.extras) but the
+            // wrapper keeps data-fieldname="extras": compare without the row prefix, or
+            // the group's rules (Minimum selection…) were never read inside a Repeater.
+            const baseFieldName = fieldName.replace(/\[\]$/, '').replace(/^(?:[^.]+\.\d+\.)+/, '');
             if (fieldset && fieldset.getAttribute('data-fieldname') === baseFieldName) {
                 validationElement = fieldset;
             }
@@ -1878,12 +1928,19 @@ export class CraftFormsFormBase extends HTMLElement {
                 return true;
             },
             'select-multiple': (node, value) => {
-                const arrayValue = is(Array, value) ? value.map(v => String(v)) : [String(value)];
+                const exact = is(Array, value);
+                const arrayValue = exact ? value.map(v => String(v)) : [String(value)];
+                // A list selects exactly its options; a single value (one item of a list
+                // being set) adds to the selection. Either way the "— Select —"
+                // placeholder ('') goes, or it was sent along with the real choices.
                 for (const option of node.options) {
-                    if (arrayValue.includes(option.value)) {
+                    const on = arrayValue.includes(option.value) || (!exact && option.value !== '' && option.selected);
+                    if (on) {
                         option.setAttribute('selected', true);
-                        option.selected = true;
+                    } else {
+                        option.removeAttribute('selected');
                     }
+                    option.selected = on;
                 }
                 return true;
             },

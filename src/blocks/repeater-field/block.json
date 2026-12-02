@@ -93,6 +93,14 @@
       "type": "string",
       "default": ""
     },
+    "collapseRows": {
+      "type": "boolean",
+      "default": false
+    },
+    "rowSummary": {
+      "type": "string",
+      "default": ""
+    },
     "addButtonColor": {
       "type": "string",
       "default": ""

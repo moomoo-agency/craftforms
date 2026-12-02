@@ -5,6 +5,7 @@ import { useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 import blockMetadata from './block.json';
+import { freeConsentName } from './consent-name';
 import { ReInitButton, translateBlockMetadata } from '../shared';
 import sanitizeFieldName from '../../helpers/sanitizeFieldName';
 
@@ -15,12 +16,13 @@ import sanitizeFieldName from '../../helpers/sanitizeFieldName';
  */
 const ICON = <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M8 12.5l2.8 2.8L16.5 9" /></svg>;
 
-function ConsentFieldEdit({ attributes, setAttributes }) {
+function ConsentFieldEdit({ attributes, setAttributes, clientId }) {
     const blockProps = useBlockProps({ className: 'wp-block-craftforms-field form-field cf-consent-field' });
 
     useEffect(() => {
-        if (!attributes.name) {
-            setAttributes({ name: 'consent' });
+        const name = freeConsentName(clientId, attributes.name);
+        if (name !== attributes.name) {
+            setAttributes({ name });
         }
     }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
