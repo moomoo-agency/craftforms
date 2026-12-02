@@ -14,7 +14,7 @@ var _Node = _interopRequireDefault(require('expression-language/lib/Node/Node'))
 
 var _BinaryNode = _interopRequireDefault(require('./Node/BinaryNode'));
 
-var _UnaryNode = _interopRequireDefault(require('expression-language/lib/Node/UnaryNode'));
+var _UnaryNode = _interopRequireDefault(require('./Node/UnaryNode'));
 
 var _ConstantNode = _interopRequireDefault(require('expression-language/lib/Node/ConstantNode'));
 

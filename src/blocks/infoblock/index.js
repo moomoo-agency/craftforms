@@ -15,13 +15,6 @@ registerBlockType(blockMetadata.name, {
     edit: ({ attributes, setAttributes, clientId }) => {
         const blockProps = useBlockProps({ className: 'cf-struct cf-infoblock--editor' });
 
-        // Check if block has inner blocks
-        const hasInnerBlocks = useSelect((select) => {
-            const { getBlock } = select('core/block-editor');
-            const block = getBlock(clientId);
-            return block?.innerBlocks?.length > 0;
-        }, [clientId]);
-
         // Get all registered blocks except InfoBlock itself to prevent nesting
         const allowedBlocks = useSelect((select) => {
             const { getBlockTypes } = select('core/blocks');
@@ -30,9 +23,12 @@ registerBlockType(blockMetadata.name, {
                 .filter(name => name !== 'craftforms/infoblock');
         }, []);
 
-        // Conditionally set renderAppender - false when showing placeholder, ButtonBlockAppender when has blocks
+        // A new InfoBlock starts with an empty paragraph to type into, and the + button is always
+        // there. Before, an empty InfoBlock had no appender and the inserter put blocks after it,
+        // so there was no way to add text without dragging a block in (found recording T1, 2026-12).
         const innerBlocksProps = useInnerBlocksProps({ className: 'cf-infoblock__body', style: { minHeight: '50px' } }, {
-            renderAppender: !hasInnerBlocks ? false : InnerBlocks.ButtonBlockAppender,
+            template: [['core/paragraph', { placeholder: __('Type here. Show answers with tags like {{form.price}}.', 'craftforms') }]],
+            renderAppender: InnerBlocks.ButtonBlockAppender,
             allowedBlocks: allowedBlocks,
             __experimentalDirectInsert: true
         });

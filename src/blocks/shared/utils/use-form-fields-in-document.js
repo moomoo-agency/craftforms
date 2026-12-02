@@ -1,4 +1,5 @@
 import { useSelect } from '@wordpress/data';
+import { __ } from '@wordpress/i18n';
 
 /**
  * Discovers named field blocks anywhere in the current post's block tree.
@@ -48,7 +49,11 @@ export function collectFormFields(blocks) {
         if (FIELD_BLOCK_TYPES.includes(block.name) && block.attributes?.name) {
             discovered.push({
                 name: block.attributes.name,
-                label: block.attributes.label || block.attributes.name,
+                // A Consent box shows its wording, not its label, so several share the
+                // default label "Consent": the name tells them apart in pickers.
+                label: 'craftforms/consent-field' === block.name
+                    ? `${block.attributes.label || __('Consent', 'craftforms')} (${block.attributes.name})`
+                    : (block.attributes.label || block.attributes.name),
                 type: block.name,
                 inputType: block.attributes.type || null,
                 options: block.attributes.options || [],

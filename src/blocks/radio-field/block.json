@@ -29,6 +29,7 @@
     "optionsSource": { "type": "string", "default": "" },
     "catalogItems": { "type": "array", "default": [], "items": { "type": "integer" } },
     "catalogShowFree": { "type": "boolean", "default": true },
+    "catalogHideSingle": { "type": "boolean", "default": false },
     "catalogPriceVar": { "type": "string", "default": "" },
     "catalogPriceSuffix": { "role": "content", "type": "string", "default": "" },
     "options": {
