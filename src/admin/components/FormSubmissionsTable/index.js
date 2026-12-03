@@ -1024,7 +1024,7 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
                                                 {/* file-field entries carry a download url — one file or a
                                                     list of them. See helpers/fileFieldLinks. */}
                                                 {hasFiles(fieldData?.value)
-                                                    ? <FileLinks value={fieldData.value} />
+                                                    ? <FileLinks value={fieldData.value} thumbnails />
                                                     : displayValue
                                                 }
                                                 {/* Consent field: what the visitor agreed to, word for word

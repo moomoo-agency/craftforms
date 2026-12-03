@@ -101,7 +101,7 @@
        Select — chevron icon
        ======================================== */
 
-    .wp-block-craftforms-select {
+    .wp-block-craftforms-select:not([multiple]) {
         appearance: none;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
         background-position: right max(0.75rem, 12px) center;
@@ -261,7 +261,7 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 0 1px color-mix(in srgb, var(--cf-color-invalid, #c44d4d) 15%, transparent);
         padding: 0.35em 0.6em;
         line-height: 1.4;
-        width: auto;
+        width: max-content;
     }
 
     button[type="submit"]:focus-visible {

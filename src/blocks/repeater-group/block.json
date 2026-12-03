@@ -6,6 +6,10 @@
   "description": "Template area for repeatable field blocks — blocks added here will be cloned on the frontend.",
   "category": "craftforms",
   "parent": ["craftforms/repeater-field"],
+  "providesContext": {
+    "craftforms/fieldName": "fieldName",
+    "craftforms/fieldRequired": "fieldRequired"
+  },
   "usesContext": [
     "craftforms/removeButtonText",
     "craftforms/removeButtonIcon",
@@ -31,6 +35,14 @@
     "craftforms/addButtonBorderRadius"
   ],
   "attributes": {
+    "fieldName": {
+      "type": "string",
+      "default": ""
+    },
+    "fieldRequired": {
+      "type": "boolean",
+      "default": false
+    },
     "layout": {
       "type": "object",
       "default": { "type": "flex", "orientation": "vertical" }
