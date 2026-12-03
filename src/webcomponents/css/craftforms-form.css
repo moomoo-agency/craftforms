@@ -911,7 +911,11 @@ craftforms-form:not([data-cf-no-valid-state]) .wp-block-craftforms-form {
     min-height:       var(--cf-swatch-height,   auto);
     width:            auto;
     height:           auto;
-    white-space:      nowrap;
+    /* A long option ("Ich war niemals beteiligt …") wraps inside the form's width;
+       short ones stay on one line, as before. */
+    max-width:        100%;
+    white-space:      normal;
+    overflow-wrap:    anywhere;
     overflow:         visible;
 }
 
@@ -1110,7 +1114,11 @@ craftforms-form:not([data-cf-no-valid-state]) .wp-block-craftforms-form {
     display: none;
     position: fixed;
     z-index: var(--cf-error-z-index, 99);
-    width: auto;
+    /* As wide as its text, never wider than the field (max-width set by JS), so it covers
+       as little as possible of the field below it. The Popover API's own `inset: 0`
+       stretched it across the whole field. */
+    inset: auto;
+    width: max-content;
     box-sizing: border-box;
     margin: 0;
     padding: 0.35em 0.6em;
@@ -2101,4 +2109,13 @@ craftforms-form .cf-option-unavailable[data-cf-unavailable]::after {
    layouts (name | email) fell to one column. Zero specificity: a width set in the builder wins. */
 :where(.brxe-craftforms-form) {
     width: 100%;
+}
+
+/* A multi-select is a list, not a dropdown. Themes that give every <select> a fixed
+   height and an arrow (Blocksy: 40px) cut it to one clipped line, in every skin. */
+.wp-block-craftforms-form select[multiple] {
+    height: auto;
+    min-height: 0;
+    background-image: none;
+    padding-inline-end: 0.5em;
 }

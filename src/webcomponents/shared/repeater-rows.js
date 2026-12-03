@@ -66,3 +66,18 @@ export function omitField(data, name) {
     const row = rows ? rows[m[2]] : null;
     if (row && typeof row === 'object') delete row[m[3]];
 }
+
+/**
+ * The selector that finds an element of a Repeater row by the id its author gave it.
+ * Every row renames its ids ("div-x" → "div-x-r2", for unique ids) and keeps the
+ * author's id in data-cf-id, so "#div-x" becomes '[data-cf-id="div-x"]'. Null when
+ * the selector names no id.
+ *
+ * @param {string} selector
+ * @return {string|null}
+ */
+export function repeaterIdSelector(selector) {
+    if (typeof selector !== 'string' || selector.indexOf('#') === -1) return null;
+    const out = selector.replace(/#((?:[A-Za-z_-]|\\.)(?:[\w-]|\\.)*)/g, (m, id) => `[data-cf-id="${id.replace(/\\(.)/g, '$1').replace(/["\\]/g, '\\$&')}"]`);
+    return out === selector ? null : out;
+}

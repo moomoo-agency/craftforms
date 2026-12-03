@@ -23,7 +23,8 @@
  * says what was uploaded and that it is gone.
  *
  * @param {*} value Raw `value` from a transformed field entry.
- * @return {Array<{url: string, name: string, legacyId: number|null, removed: boolean}>}
+ * @return {Array<{url: string, name: string, legacyId: number|null, removed: boolean, previewUrl: string}>}
+ *         `previewUrl` is the inline (view) link of an image file, '' for other files.
  *         Empty when the value isn't a file upload, or carries no servable URL (e.g.
  *         a temp upload that was never promoted into protected storage).
  */
@@ -43,6 +44,12 @@ export function fileEntries( value ) {
 			name: f.name || f.file_id || '',
 			legacyId: f.attachment_id ? Number( f.attachment_id ) : null,
 			removed: Boolean( f.removed ),
+			previewUrl:
+				! f.removed &&
+				f.inline_url &&
+				/^image\//.test( f.mime || '' )
+					? f.inline_url
+					: '',
 		} ) );
 }
 

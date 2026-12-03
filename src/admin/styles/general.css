@@ -1761,6 +1761,36 @@ body {
     font-style: italic;
 }
 
+/* Image files in submission details: a picture with the file name under it. */
+.craftforms-admin-file-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--craftforms-space-3);
+}
+
+.craftforms-admin-file-thumb {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-1);
+    max-width: 240px;
+    font-size: var(--craftforms-text-sm);
+    word-break: break-all;
+}
+
+.craftforms-admin-file-thumb img {
+    display: block;
+    max-width: 240px;
+    max-height: 240px;
+    object-fit: contain;
+    background: var(--craftforms-gray-100);
+    border: 1px solid var(--craftforms-gray-200);
+    border-radius: var(--craftforms-radius-sm);
+}
+
+.craftforms-admin-file-thumb--plain {
+    align-self: flex-end;
+}
+
 .craftforms-admin-table-toolbar .craftforms-admin-table__total-count {
     font-size: 13px;
     color: var(--craftforms-gray-500, #6b7280);

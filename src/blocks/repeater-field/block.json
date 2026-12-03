@@ -101,6 +101,10 @@
       "type": "string",
       "default": ""
     },
+    "singleOpen": {
+      "type": "boolean",
+      "default": false
+    },
     "addButtonColor": {
       "type": "string",
       "default": ""
