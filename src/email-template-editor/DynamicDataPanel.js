@@ -6,6 +6,7 @@ import { createBlock, parse } from '@wordpress/blocks';
 import apiFetch from '@wordpress/api-fetch';
 import { generateEmailTagOptions, generateSiteTagOptions, extractFieldsFromRawContent } from '../blocks/shared/utils/field-discovery';
 import { getPdfDocumentTags } from '../blocks/shared/utils/pdf-tags';
+import { getEmailSystemTokenGroup } from '../blocks/shared/utils/dynamic-data-tokens';
 import TokenList from '../shared/token-list';
 import useTemplateForm from '../shared/use-template-form';
 import { collectFormFields } from '../blocks/shared/utils/use-form-fields-in-document';
@@ -235,6 +236,12 @@ const DynamicDataPanel = ({ metaKey = '_craftforms_linked_form_id' } = {}) => {
                 ],
             });
         }
+    }
+    // Submission / order / quote / catalog item (2.5.4): the same group as the toolbar's
+    // tag picker, so {{quote.*}} and {{catalog.title}} can be found here too.
+    const systemGroup = getEmailSystemTokenGroup(!!window.craftformsBlocksData?.features);
+    if (systemGroup.tokens.length) {
+        groups.push({ key: systemGroup.key, label: systemGroup.label, tokens: systemGroup.tokens.map((t) => ({ value: t.value, label: t.label })) });
     }
     const siteTags = generateSiteTagOptions();
     if (siteTags.length) {

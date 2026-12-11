@@ -509,7 +509,8 @@ const FormEditor = () => {
                 )}
             </PluginDocumentSettingPanel>
 
-            <PluginDocumentSettingPanel
+            {/* Hosts where nobody logs in switch it off: `form_access` (2.5.4). */}
+            {window.craftformsBlocksData?.featureFlags?.form_access !== false && <PluginDocumentSettingPanel
                 name="craftforms-form-access"
                 title={__('Who can send this form', 'craftforms')}
                 className="craftforms-form-access-panel"
@@ -519,7 +520,7 @@ const FormEditor = () => {
                     access={formMeta.access || {}}
                     onChange={(value) => updateFormMeta('access', value)}
                 />
-            </PluginDocumentSettingPanel>
+            </PluginDocumentSettingPanel>}
 
             <PluginDocumentSettingPanel
                 name="craftforms-form-after-submit"
