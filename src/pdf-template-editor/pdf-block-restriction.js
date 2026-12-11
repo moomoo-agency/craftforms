@@ -31,6 +31,7 @@
         'craftforms/qr-barcode',
         'craftforms/all-form-data',
         'craftforms/order-items',
+        'craftforms/payment-details',
     ];
 
     addFilter(

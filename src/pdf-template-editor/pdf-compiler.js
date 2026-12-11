@@ -56,14 +56,25 @@ class PdfCompiler extends EmailCompiler {
      * @param {HTMLElement} container
      */
     applyRootTypography(container) {
-        const fam = (this._rootFontFamily || '').trim();
-        if (fam === '') {
-            return;
-        }
+        const root = {
+            fontFamily: (this._rootFontFamily || '').trim(),
+            // The canvas is drawn at the PDF's scale (96 dpi), so px sizes carry over.
+            fontSize: (this._rootFontSize || '').trim(),
+            lineHeight: (this._rootLineHeight || '').trim(),
+            color: (this._rootColor || '').trim(),
+        };
+        // A value the block doesn't really set itself: the copied computed style
+        // writes `revert` / `inherit` for a size it inherits.
+        const unset = (v) => !v || /^(revert|revert-layer|inherit|initial|unset)$/i.test(String(v).trim());
         Array.from(container.children).forEach((el) => {
-            if (el.nodeType === 1 && !(el.style && el.style.fontFamily)) {
-                el.style.fontFamily = fam;
+            if (el.nodeType !== 1 || !el.style) {
+                return;
             }
+            Object.keys(root).forEach((prop) => {
+                if (root[prop] !== '' && unset(el.style[prop])) {
+                    el.style[prop] = root[prop];
+                }
+            });
         });
     }
 

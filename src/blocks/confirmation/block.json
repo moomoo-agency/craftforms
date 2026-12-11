@@ -6,7 +6,6 @@
   "description": "The message shown in place of the form after it's sent. Use headings, text and images, dynamic tags like {{field.name}} and {{#if …}} sections.",
   "category": "craftforms",
   "keywords": ["thank you", "success", "message"],
-  "parent": ["craftforms/form"],
   "attributes": {
     "againButton": {
       "type": "boolean",

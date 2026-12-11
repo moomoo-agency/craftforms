@@ -41,6 +41,7 @@
       "items": {
         "type": "object",
         "properties": {
+          "group": { "type": "string" },
           "label": { "type": "string" },
           "value": { "type": "string" },
           "price": { "type": "number" },

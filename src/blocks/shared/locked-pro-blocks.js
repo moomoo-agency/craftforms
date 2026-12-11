@@ -23,6 +23,7 @@ import { save as repeaterGroupSave, deprecated as repeaterGroupDeprecated } from
 import catalogSearch from '../catalog-search/block.json';
 import catalogListing from '../catalog-listing/block.json';
 import orderSummary from '../order-summary/block.json';
+import account from '../account/block.json';
 import payment from '../payment/block.json';
 import bookingDatepickerField from '../booking-datepicker-field/block.json';
 import bookingDatepicker from '../booking-datepicker/block.json';
@@ -41,6 +42,8 @@ import imageCropper from '../image-cropper/block.json';
 import chart from '../chart/block.json';
 import valuePresets from '../value-presets/block.json';
 import orderItems from '../order-items/block.json';
+import paymentDetails from '../payment-details/block.json';
+import coupon from '../coupon/block.json';
 
 const saveNull = () => null;
 const saveInner = () => <InnerBlocks.Content />;
@@ -160,5 +163,16 @@ registerLocked(valuePresets, {
     title: __('Value Presets', 'craftforms'),
     cta: __('Upgrade to unlock Value Presets →', 'craftforms'),
 });
+registerLocked(account, {
+    feature: 'payments',
+    title: __('My Account', 'craftforms'),
+    cta: __('Upgrade to unlock the customer account page →', 'craftforms'),
+});
+registerLocked(coupon, {
+    feature: 'payments',
+    title: __('Coupon', 'craftforms'),
+    cta: __('Upgrade to unlock discount codes →', 'craftforms'),
+});
 // Email / PDF template block (no server placeholder): hidden from the inserter by pro-title-filter.js.
 registerLocked(orderItems);
+registerLocked(paymentDetails);

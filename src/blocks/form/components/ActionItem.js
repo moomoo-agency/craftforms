@@ -1,4 +1,4 @@
-import { Button } from '@wordpress/components';
+import { Button, FormToggle } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { useState, useEffect } from '@wordpress/element';
 
@@ -8,6 +8,7 @@ const ActionItem = ({
     actionsSchema,
     onEdit,
     onRemove,
+    onToggle,
     onMoveUp,
     onMoveDown,
     canMoveUp,
@@ -18,6 +19,8 @@ const ActionItem = ({
     // plugin/licence is gone). The server skips it; say so instead of a bare slug.
     const unavailable = Object.keys(actionsSchema).length > 0 && !actionsSchema[action.type];
     const title = schema.title || action.type;
+    // Off: kept in the list, skipped when the form is sent.
+    const isOff = false === action.enabled;
     const icon = schema.icon || 'dashicons-admin-generic';
     const [resolvedValues, setResolvedValues] = useState({});
 
@@ -141,11 +144,22 @@ const ActionItem = ({
             border: '1px solid var(--cf-border, #dcdcde)',
             borderRadius: '4px',
             marginBottom: '8px',
-            backgroundColor: 'var(--cf-surface-subtle, #f6f7f7)'
+            backgroundColor: 'var(--cf-surface-subtle, #f6f7f7)',
+            opacity: isOff ? 0.65 : 1
         }}>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '8px' }}>
                 <span className={`dashicons ${icon}`} style={{ marginRight: '8px', fontSize: '16px' }} />
-                <strong style={{ flex: 1 }}>{title}</strong>
+                <strong style={{ flex: 1, textDecoration: isOff ? 'line-through' : 'none' }}>{title}</strong>
+                {onToggle && (
+                    <span style={{ display: 'inline-flex', marginRight: '10px' }}>
+                        <FormToggle
+                            checked={!isOff}
+                            onChange={onToggle}
+                            /* translators: %s: submit action name */
+                            aria-label={sprintf(isOff ? __('Turn %s on', 'craftforms') : __('Turn %s off', 'craftforms'), title)}
+                        />
+                    </span>
+                )}
                 <span style={{
                     fontSize: '12px',
                     color: 'var(--cf-text-muted, #50575e)',
@@ -161,6 +175,11 @@ const ActionItem = ({
                 marginBottom: '8px',
                 wordBreak: 'break-word'
             }}>
+                {isOff && (
+                    <div style={{ marginBottom: '4px', fontWeight: 600 }}>
+                        {__('Off: skipped when the form is sent.', 'craftforms')}
+                    </div>
+                )}
                 {unavailable
                     ? __('Not available on this site — this action is skipped when the form is submitted. You can remove it.', 'craftforms')
                     : getSettingsSummary()}

@@ -8,12 +8,12 @@ if (postType !== 'craftforms_form') {
     // Blocks that are standalone and should be insertable on any page type
     // (a widget someone might embed on an arbitrary page/post, not just a
     // form).
-    const standaloneBlocks = ['craftforms/order-summary', 'craftforms/catalog-search', 'craftforms/catalog-listing'];
+    const standaloneBlocks = ['craftforms/order-summary', 'craftforms/account', 'craftforms/catalog-search', 'craftforms/catalog-listing'];
     // Blocks with their OWN, more specific visibility rule below (or in
     // email-block-restriction.js / pdf-block-restriction.js) — exempted here
     // so this generic filter doesn't fight with that more specific one over
     // the same `inserter` property.
-    const handledElsewhere = ['craftforms/all-form-data', 'craftforms/order-items', 'craftforms/qr-barcode'];
+    const handledElsewhere = ['craftforms/all-form-data', 'craftforms/order-items', 'craftforms/payment-details', 'craftforms/qr-barcode'];
 
     addFilter(
         'blocks.registerBlockType',
@@ -41,7 +41,7 @@ if (postType !== 'craftforms_form') {
 // resolve inside a regular form"). Hide it everywhere else — including the
 // craftforms_form editor, which the filter above deliberately leaves alone —
 // so this runs unconditionally as its own filter regardless of post type.
-const EMAIL_PDF_ONLY_BLOCKS = ['craftforms/all-form-data', 'craftforms/order-items'];
+const EMAIL_PDF_ONLY_BLOCKS = ['craftforms/all-form-data', 'craftforms/order-items', 'craftforms/payment-details'];
 if (!isEmailOrPdfEditor) {
     addFilter(
         'blocks.registerBlockType',

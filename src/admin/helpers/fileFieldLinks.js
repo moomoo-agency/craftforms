@@ -28,6 +28,10 @@
  *         Empty when the value isn't a file upload, or carries no servable URL (e.g.
  *         a temp upload that was never promoted into protected storage).
  */
+function isWebUrl( url ) {
+	return typeof url === 'string' && /^(https?:)?\/\//i.test( url.trim() );
+}
+
 export function fileEntries( value ) {
 	const candidates = Array.isArray( value ) ? value : [ value ];
 
@@ -39,6 +43,9 @@ export function fileEntries( value ) {
 				( ( f.url && ( f.file_id || f.attachment_id ) ) ||
 					( f.removed && f.file_id ) )
 		)
+		// Only web links: a stored value is never a javascript:/data: URL, so one
+		// that is can only have been made up and must not become a clickable link.
+		.filter( ( f ) => f.removed || isWebUrl( f.url ) )
 		.map( ( f ) => ( {
 			url: f.removed ? '' : f.url,
 			name: f.name || f.file_id || '',
@@ -47,7 +54,8 @@ export function fileEntries( value ) {
 			previewUrl:
 				! f.removed &&
 				f.inline_url &&
-				/^image\//.test( f.mime || '' )
+				/^image\//.test( f.mime || '' ) &&
+				isWebUrl( f.inline_url )
 					? f.inline_url
 					: '',
 		} ) );

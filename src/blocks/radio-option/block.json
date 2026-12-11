@@ -55,6 +55,10 @@
     "facets": {
       "type": "object",
       "default": {}
+    },
+    "group": {
+      "type": "string",
+      "default": ""
     }
   },
   "usesContext": [

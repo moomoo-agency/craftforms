@@ -40,19 +40,54 @@ export function isConditionalContext() {
     });
 }
 
+/**
+ * The payment the customer chose, for conditions in the Confirmation and in email /
+ * PDF templates (server: Template_Logic::scope() reads payment.* with a dot). Compared
+ * by the gateway's slug, so a renamed bank transfer ("Überweisung") still matches.
+ */
+const PAYMENT_GATEWAY_FIELD = {
+    name: 'payment.gateway',
+    label: __('Payment method', 'craftforms'),
+    type: 'craftforms/radio-field',
+    options: [
+        { label: 'PayPal', value: 'paypal' },
+        { label: __('Card (Stripe)', 'craftforms'), value: 'stripe' },
+        { label: __('Bank transfer', 'craftforms'), value: 'bank_transfer' },
+        { label: __('Offline payment', 'craftforms'), value: 'offline' },
+        { label: 'Mollie', value: 'mollie' },
+        { label: 'Square', value: 'square' },
+        { label: 'Razorpay', value: 'razorpay' },
+        { label: 'Paddle', value: 'paddle' },
+        { label: 'monobank', value: 'monobank' },
+        { label: 'WayForPay', value: 'wayforpay' },
+    ],
+};
+
+function hasPaymentBlock(blocks) {
+    return (blocks || []).some(b => b.name === 'craftforms/payment' || hasPaymentBlock(b.innerBlocks));
+}
+
 export function useConditionSources() {
     return useSelect((sel) => {
         const postType = sel('core/editor')?.getCurrentPostType();
         if (postType === 'craftforms_form') {
             const meta = sel('core/editor').getEditedPostAttribute('meta')?._craftforms_form_meta;
+            const be = sel('core/block-editor');
+            const blocks = be.getBlocks();
+            const fields = collectFormFields(blocks);
+            // Only the Confirmation is shown after the payment; an InfoBlock runs live, before it.
+            const selected = be.getSelectedBlockClientId();
+            const inConfirmation = !!selected && [selected, ...be.getBlockParents(selected)]
+                .some(id => be.getBlockName(id) === 'craftforms/confirmation');
             return {
-                fields: collectFormFields(sel('core/block-editor').getBlocks()),
+                fields: inConfirmation && hasPaymentBlock(blocks) ? [...fields, PAYMENT_GATEWAY_FIELD] : fields,
                 smartVariables: (meta && typeof meta === 'object' && meta.transformations) || [],
             };
         }
         // Email/PDF templates: the linked form (Dynamic Data panel).
+        const linked = window.craftformsConditionFields || [];
         return {
-            fields: window.craftformsConditionFields || [],
+            fields: linked.length ? [...linked, PAYMENT_GATEWAY_FIELD] : linked,
             smartVariables: window.craftformsConditionVars || [],
         };
     }, []);

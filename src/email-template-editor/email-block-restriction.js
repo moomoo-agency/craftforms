@@ -23,7 +23,8 @@
         'core/group',
         'core/quote',
         'craftforms/all-form-data',
-        'craftforms/order-items'
+        'craftforms/order-items',
+        'craftforms/payment-details'
     ];
 
     // Hide non-allowed blocks from inserter (but keep them in registry)

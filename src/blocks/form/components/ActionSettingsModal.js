@@ -288,9 +288,10 @@ const ActionSettingsModal = ({
     const shouldShowField = (field) => {
         if (!field.conditional) return true;
 
-        const { field: condField, value: condValue } = field.conditional;
+        // One condition, or a list that must all hold (e.g. "editing" and "chosen roles").
+        const conditions = Array.isArray(field.conditional) ? field.conditional : [field.conditional];
         // A checkbox nobody has touched is unset, which a condition on `false` must match.
-        return (settings[condField] ?? false) === condValue;
+        return conditions.every(({ field: condField, value: condValue }) => (settings[condField] ?? false) === condValue);
     };
 
     const renderField = (field) => {
@@ -501,6 +502,27 @@ const ActionSettingsModal = ({
                         onChange={(value) => handleSettingChange(field.id, value)}
                     />
                 );
+
+            case 'multiselect': {
+                // A list of checkboxes over fixed options; saves the chosen values.
+                const chosen = Array.isArray(settings[field.id]) ? settings[field.id].map(String) : [];
+                return (
+                    <div key={field.id} className="cf-modal-pdf-multiselect">
+                        <span className="cf-inspector-label">{fieldLabel(field)}</span>
+                        {field.help && <p className="cf-modal-info-field-text">{field.help}</p>}
+                        {(field.options || []).map(opt => (
+                            <CheckboxControl
+                                key={opt.value}
+                                label={opt.label}
+                                checked={chosen.includes(String(opt.value))}
+                                onChange={(checked) => handleSettingChange(field.id, checked
+                                    ? [...new Set([...chosen, String(opt.value)])]
+                                    : chosen.filter(v => v !== String(opt.value)))}
+                            />
+                        ))}
+                    </div>
+                );
+            }
 
             case 'pdf_multiselect': {
                 const pdfOptions = field.options_source

@@ -38,6 +38,23 @@ const TextAreaFieldPanels = ({ attributes, setAttributes }) => {
                     value={attributes.value || ''}
                     onChange={(value) => setAttributes({ value: value })}
                 />
+                <ToggleControl
+                    label={__('Rich text editor', 'craftforms')}
+                    checked={!!attributes.richText}
+                    onChange={(value) => setAttributes({ richText: value })}
+                    help={__('Visitors can format their text: bold, italic, lists and links, and with the Full toolbar headings and quotes. Good for content sent to Create Post. The text is cleaned on the server; emails show it as plain text.', 'craftforms')}
+                />
+                {attributes.richText && (
+                    <SelectControl
+                        label={__('Toolbar', 'craftforms')}
+                        value={attributes.richToolbar || 'basic'}
+                        options={[
+                            { label: __('Basic: bold, italic, lists, link', 'craftforms'), value: 'basic' },
+                            { label: __('Full: also headings, quote, underline, strikethrough, undo', 'craftforms'), value: 'full' },
+                        ]}
+                        onChange={(value) => setAttributes({ richToolbar: value })}
+                    />
+                )}
                 <RangeControl
                     label={__('Rows', 'craftforms')}
                     value={attributes.rows || 4}

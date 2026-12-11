@@ -140,3 +140,35 @@
 .craftforms-admin-table__row--fail:hover {
     background-color: #fff0f0;
 }
+
+/* Send again (2.5.3) */
+.craftforms-email-log-resend {
+    margin: 0 0 24px;
+    padding: 16px;
+    border: 1px solid #e2e4e7;
+    border-radius: 6px;
+}
+.craftforms-email-log-resend h3 {
+    margin: 0 0 6px;
+}
+.craftforms-email-log-resend__hint {
+    margin: 0 0 12px;
+    color: #50575e;
+}
+.craftforms-email-log-resend__row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.craftforms-email-log-resend__row .craftforms-admin-input {
+    flex: 1 1 auto;
+    max-width: 360px;
+}
+.craftforms-email-log-resend__done {
+    margin: 10px 0 0;
+    color: #00703c;
+}
+.craftforms-email-log-resend__error {
+    margin: 10px 0 0;
+    color: #b32d2e;
+}

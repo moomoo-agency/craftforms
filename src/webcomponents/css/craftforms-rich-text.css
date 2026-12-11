@@ -1,0 +1,142 @@
+/* Rich text editor for a Textarea Field (craftforms-rich-text.js). */
+
+/* The textarea stays in the form (it carries the value), out of sight. */
+.cf-rich-text__source {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    border: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cf-rich-text {
+    box-sizing: border-box;
+    width: 100%;
+    border: var(--cf-form-border-width, 1px) solid var(--cf-input-border-color, #c0c4c9);
+    border-radius: var(--cf-input-border-radius, 4px);
+    background: var(--cf-form-field-bg, #fff);
+    color: var(--cf-form-text, inherit);
+}
+
+.cf-rich-text.is-focused {
+    border-color: var(--cf-focus-color, currentColor);
+    outline: 2px solid var(--cf-focus-color, currentColor);
+    outline-offset: -1px;
+}
+
+.cf-rich-text.is-invalid {
+    border-color: var(--cf-color-invalid, #c44d4d);
+}
+
+.cf-rich-text__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px;
+    border-bottom: 1px solid var(--cf-input-border-color, #c0c4c9);
+}
+
+.cf-rich-text__button {
+    min-width: 2em;
+    height: 2em;
+    padding: 0 0.45em;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9em;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cf-rich-text__button:hover:not(:disabled),
+.cf-rich-text__button:focus-visible {
+    border-color: var(--cf-input-border-color, #c0c4c9);
+}
+
+.cf-rich-text__button.is-active {
+    background: color-mix(in srgb, var(--cf-focus-color, currentColor) 14%, transparent);
+    border-color: color-mix(in srgb, var(--cf-focus-color, currentColor) 40%, transparent);
+}
+
+.cf-rich-text__button--bold { font-weight: 700; }
+.cf-rich-text__button--italic { font-style: italic; }
+.cf-rich-text__button--underline { text-decoration: underline; }
+.cf-rich-text__button--strike { text-decoration: line-through; }
+
+.cf-rich-text__link {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-bottom: 1px solid var(--cf-input-border-color, #c0c4c9);
+}
+
+.cf-rich-text__link[hidden] {
+    display: none;
+}
+
+.cf-rich-text__link-input {
+    flex: 1 1 12em;
+    min-width: 0;
+    padding: 0.3em 0.5em;
+    border: 1px solid var(--cf-input-border-color, #c0c4c9);
+    border-radius: 3px;
+    font: inherit;
+}
+
+.cf-rich-text__link-apply,
+.cf-rich-text__link-remove {
+    padding: 0.3em 0.7em;
+    border: 1px solid var(--cf-input-border-color, #c0c4c9);
+    border-radius: 3px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cf-rich-text__content {
+    min-height: calc(var(--cf-rich-text-rows, 4) * 1.5em);
+    padding: var(--cf-input-padding, 0.5em);
+    font-size: var(--cf-input-font-size, inherit);
+    line-height: 1.5;
+    outline: none;
+}
+
+.cf-rich-text__content > * + * {
+    margin-top: 0.6em;
+}
+
+.cf-rich-text__content > :first-child {
+    margin-top: 0;
+}
+
+.cf-rich-text__content p,
+.cf-rich-text__content h2,
+.cf-rich-text__content h3,
+.cf-rich-text__content ul,
+.cf-rich-text__content ol,
+.cf-rich-text__content blockquote {
+    margin-bottom: 0;
+}
+
+.cf-rich-text__content blockquote {
+    margin-left: 0;
+    padding-left: 0.8em;
+    border-left: 3px solid var(--cf-input-border-color, #c0c4c9);
+}
+
+.cf-rich-text__content p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    color: var(--cf-form-text-muted, #8a8f98);
+    pointer-events: none;
+}

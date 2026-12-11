@@ -10,6 +10,8 @@ const PURPOSE = () => ({
     schedule: __('Appointments, tours and classes: who is coming, and when.', 'craftforms'),
     orders: __('Orders taken by your forms: what to make, and what is done.', 'craftforms'),
     products: __('What you sell through your forms: prices, stock and status.', 'craftforms'),
+    quotes: __('Quote requests: what still needs a price, and what customers answered.', 'craftforms'),
+    members: __('Memberships: who is a member, and which pages are for members only.', 'craftforms'),
 });
 
 /**

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/account",
+  "title": "CraftForms My Account",
+  "description": "The customer's own page: their subscriptions, bookings, orders with documents and downloads, and messages. Customers sign in with their account or a link sent to their email; a link in an order email opens that one order.",
+  "category": "craftforms",
+  "keywords": ["account", "my account", "customer", "subscription", "membership", "bookings", "orders"],
+  "attributes": {
+    "showSubscriptions": { "type": "boolean", "default": true },
+    "showBookings": { "type": "boolean", "default": true },
+    "showOrders": { "type": "boolean", "default": true },
+    "showMessages": { "type": "boolean", "default": false },
+    "loginUrl": { "type": "string", "default": "" },
+    "showPosts": { "type": "boolean", "default": false },
+    "postsType": { "type": "string", "default": "post" },
+    "postsEditPage": { "type": "integer", "default": 0 }
+  },
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "color": { "text": true, "background": true },
+    "spacing": { "margin": true, "padding": true },
+    "typography": { "fontSize": true }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

@@ -60,6 +60,11 @@ const RULE_CONTROLS = {
         label: __('Pattern', 'craftforms'),
         help: __('Shown when the value does not match the required format.', 'craftforms'),
     },
+    match: {
+        attr: 'matchMessage',
+        label: __('Must Match', 'craftforms'),
+        help: __('Shown when the value differs from the field it must match. {{matchLabel}} = that field\'s label.', 'craftforms'),
+    },
     email: {
         attr: 'emailMessage',
         label: __('Email Format', 'craftforms'),

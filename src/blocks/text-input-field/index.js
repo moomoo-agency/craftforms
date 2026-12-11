@@ -13,7 +13,7 @@ const SYNCED_ATTRIBUTES = [
     'type', 'placeholder', 'required', 'disabled', 'readOnly', 'minlength', 'maxlength',
     'pattern', 'min', 'max', 'step', 'autoComplete', 'value',
     'cfMin', 'cfMax', 'cfMinlength', 'cfMaxlength', 'cfStep', 'cfRequired',
-    'phoneCountryPicker', 'phoneDefaultCountry', 'phonePreferred', 'phoneOnly'
+    'phoneCountryPicker', 'phoneDefaultCountry', 'phonePreferred', 'phoneOnly', 'match'
 ];
 
 const TEMPLATE = [
@@ -207,12 +207,12 @@ registerBlockType(blockMetadata.name, {
                 // Sync custom validation messages down to the inner text-input,
                 // which is the block that emits data-validate-*-message to the DOM.
                 // Phone field settings (type "tel") are read by the inner input's render.
-                ['phoneCountryPicker', 'phoneDefaultCountry', 'phonePreferred', 'phoneOnly'].forEach((k) => {
+                ['phoneCountryPicker', 'phoneDefaultCountry', 'phonePreferred', 'phoneOnly', 'match'].forEach((k) => {
                     if (attributes[k] !== undefined && textInputBlock.attributes[k] !== attributes[k]) {
                         updates[k] = attributes[k];
                     }
                 });
-                ['requiredMessage', 'minlengthMessage', 'maxlengthMessage', 'minMessage', 'maxMessage', 'patternMessage', 'emailMessage', 'phoneMessage'].forEach((k) => {
+                ['requiredMessage', 'minlengthMessage', 'maxlengthMessage', 'minMessage', 'maxMessage', 'patternMessage', 'emailMessage', 'phoneMessage', 'matchMessage'].forEach((k) => {
                     if (attributes[k] !== undefined && textInputBlock.attributes[k] !== attributes[k]) {
                         updates[k] = attributes[k];
                     }
@@ -254,6 +254,8 @@ registerBlockType(blockMetadata.name, {
             attributes.phoneDefaultCountry,
             attributes.phonePreferred,
             attributes.phoneOnly,
+            attributes.match,
+            attributes.matchMessage,
             innerBlocks,
             updateBlockAttributes
         ]);

@@ -81,6 +81,7 @@ const CheckboxesFieldPanels = ({ attributes, setAttributes }) => {
                     optionStyle={attributes.optionStyle || 'default'}
                     facets={attributes.choiceFilter?.enabled ? (attributes.choiceFilter.facets || []).filter(f => f.key) : []}
                     onGenerate={(generated) => setAttributes(applyGeneratedChoices(attributes, generated))}
+                    withGroups
                 />
                 )}
                 <div className="cf-opt-settings">

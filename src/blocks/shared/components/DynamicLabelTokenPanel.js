@@ -17,6 +17,12 @@ const FORM_TAGS = [
     { value: '{{form.price_excl_tax}}', label: __('Price excl. tax', 'craftforms'), category: 'form' },
     { value: '{{form.tax_amount}}', label: __('Tax amount', 'craftforms'), category: 'form' },
     { value: '{{form.price_suffix}}', label: __('Price suffix (WC)', 'craftforms'), category: 'form' },
+    { value: '{{form.subtotal}}', label: __('Price before coupon', 'craftforms'), category: 'form' },
+    { value: '{{form.discount}}', label: __('Coupon discount', 'craftforms'), category: 'form' },
+    { value: '{{form.coupon_code}}', label: __('Coupon code', 'craftforms'), category: 'form' },
+    { value: '{{form.due_now}}', label: __('Due now (deposit or full price)', 'craftforms'), category: 'form' },
+    { value: '{{form.deposit}}', label: __('Deposit', 'craftforms'), category: 'form' },
+    { value: '{{form.balance}}', label: __('Balance due later', 'craftforms'), category: 'form' },
 ];
 
 const WP_DYNAMIC_DATA_GROUPS = getServerTokenGroups(['post', 'term', 'custom_fields', 'site', 'user', 'date']);

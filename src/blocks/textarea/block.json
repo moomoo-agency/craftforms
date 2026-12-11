@@ -70,6 +70,18 @@
     "maxlengthMessage": {
       "role": "content",
       "type": "string"
+    },
+    "richText": {
+      "type": "boolean",
+      "default": false
+    },
+    "richToolbar": {
+      "type": "string",
+      "default": "basic",
+      "enum": [
+        "basic",
+        "full"
+      ]
     }
   },
   "example": {},

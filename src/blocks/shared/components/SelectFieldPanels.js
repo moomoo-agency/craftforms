@@ -56,6 +56,7 @@ const SelectFieldPanels = ({ attributes, setAttributes }) => {
                     options={attributes.options || []}
                     onChange={(options) => setAttributes({ options })}
                     plainList
+                    withGroups
                     onGenerate={(generated) => {
                         // A select has no option style or filters: only the list and the sync.
                         const { options: opts, sync } = generated;

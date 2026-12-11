@@ -4,6 +4,7 @@ import { CatalogItemsSource, CustomFieldSource, PostChoicesSource } from '../pro
 import sanitizeFieldName from '../../../helpers/sanitizeFieldName';
 import { useState } from '@wordpress/element';
 import OptionsEditor from './OptionsEditor';
+import { radioOptionsWithDefault, radioDefaultFromRows } from '../utils/radio-default-option';
 import ChoiceFilterPanel from './ChoiceFilterPanel';
 import { applyGeneratedChoices } from '../utils/apply-generated-choices';
 import CollapsibleSection from './CollapsibleSection';
@@ -76,16 +77,15 @@ const RadioFieldPanels = ({ attributes, setAttributes }) => {
                 <PostChoicesSource attributes={attributes} setAttributes={setAttributes} />
                 {!['catalog', 'custom_field', 'posts'].includes(attributes.optionsSource) && (
                 <OptionsEditor
-                    options={attributes.options || []}
-                    onChange={(options) => {
-                        setAttributes({ options });
-                        if (attributes.defaultValue && !options.find(o => o.value === attributes.defaultValue)) {
-                            setAttributes({ defaultValue: '' });
-                        }
-                    }}
+                    // Radio options store no `checked`: the field's defaultValue is the
+                    // option shown as "Checked by default".
+                    options={radioOptionsWithDefault(attributes.options || [], attributes.defaultValue || '')}
+                    withChecked={true}
+                    onChange={(rows) => setAttributes(radioDefaultFromRows(rows, attributes.defaultValue || ''))}
                     optionStyle={attributes.optionStyle || 'default'}
                     facets={attributes.choiceFilter?.enabled ? (attributes.choiceFilter.facets || []).filter(f => f.key) : []}
                     onGenerate={(generated) => setAttributes(applyGeneratedChoices(attributes, generated))}
+                    withGroups
                 />
                 )}
                 <div className="cf-opt-settings">

@@ -241,13 +241,31 @@ const CHOICE_TYPES = [
  * "Run only if [choice field] is [one of its options]". Deliberately one field + one
  * value, compared server-side by option value — see Abstract_Submit_Action::run_if_result().
  */
+// Request a Quote (2.5.3, PRO): what the submit was, set by the server (_cf_request).
+// "A quote request" runs an action only for quotes, "Anything else" never for them.
+const REQUEST_TYPE = '_cf_request';
+
 export const RunIfControl = ({ field, value, onChange, formFields = [] }) => {
     const current = value && typeof value === 'object' ? value : { field: '', value: '' };
-    const choiceFields = formFields.filter(f => CHOICE_TYPES.includes(f.type));
+    const quotes = !!window.craftformsBlocksData?.quotes;
+    const requestType = {
+        name: REQUEST_TYPE,
+        label: __('Request type', 'craftforms'),
+        options: [{ label: __('A quote request', 'craftforms'), value: 'quote' }],
+    };
+    const choiceFields = [
+        ...formFields.filter(f => CHOICE_TYPES.includes(f.type)),
+        ...(quotes || current.field === REQUEST_TYPE ? [requestType] : []),
+    ];
     const chosen = choiceFields.find(f => f.name === current.field);
     const missing = current.field && !chosen;
 
-    const valueOptions = chosen
+    const valueOptions = chosen?.name === REQUEST_TYPE
+        ? [
+            { label: __('A quote request', 'craftforms'), value: 'quote' },
+            { label: __('Anything else', 'craftforms'), value: '__empty__' },
+        ]
+        : chosen
         ? [
             ...(chosen.options || []).map(o => ({ label: o.label || o.value, value: String(o.value ?? o.label) })),
             { label: __('(any value)', 'craftforms'), value: '__any__' },

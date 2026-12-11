@@ -68,6 +68,23 @@ export function omitField(data, name) {
 }
 
 /**
+ * Sets a field to '' in a data object: a top-level name or a Repeater row's
+ * `group.N.name` (as omitField() finds them). Missing names are left alone.
+ */
+export function blankField(data, name) {
+    if (!data || typeof name !== 'string') return;
+    if (Object.prototype.hasOwnProperty.call(data, name)) {
+        data[name] = '';
+        return;
+    }
+    const m = name.match(/^(.+)\.(\d+)\.([^.]+)$/);
+    if (!m) return;
+    const rows = data[m[1]];
+    const row = rows ? rows[m[2]] : null;
+    if (row && typeof row === 'object' && Object.prototype.hasOwnProperty.call(row, m[3])) row[m[3]] = '';
+}
+
+/**
  * The selector that finds an element of a Repeater row by the id its author gave it.
  * Every row renames its ids ("div-x" → "div-x-r2", for unique ids) and keeps the
  * author's id in data-cf-id, so "#div-x" becomes '[data-cf-id="div-x"]'. Null when

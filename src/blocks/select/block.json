@@ -41,6 +41,9 @@
           },
           "value": {
             "type": "string"
+          },
+          "group": {
+            "type": "string"
           }
         }
       }

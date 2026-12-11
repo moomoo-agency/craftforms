@@ -60,6 +60,97 @@ function detectCraftFormsPattern(patternPost) {
         && patternPost.content.raw.includes('wp:craftforms/form');
 }
 
+// ─── Placement: WooCommerce product and On submit (2.5.3, PRO) ───────────────
+//
+// Saved next to the catalog item, in `_craftforms_placements`:
+// { craftformsInstanceId: { product, mode } } (CraftForms\Quotes\Placement). Loaded
+// from the PRO route; without it (free) nothing shows.
+
+const _placementCache = {};
+
+function loadPlacementOptions(formId) {
+    if (!formId) return Promise.resolve(null);
+    if (!_placementCache[formId]) {
+        _placementCache[formId] = apiFetch({ path: `/craftforms/v1/work/quotes/placement?form=${formId}` })
+            .catch(() => null);
+    }
+    return _placementCache[formId];
+}
+
+const PlacementControls = ({ formId, instanceKey, catalogItemId }) => {
+    const [options, setOptions] = useState(null);
+    useEffect(() => {
+        let live = true;
+        loadPlacementOptions(formId).then(o => { if (live) setOptions(o); });
+        return () => { live = false; };
+    }, [formId]);
+
+    const { postId, postType, map } = useSelect(select => {
+        const editor = select('core/editor');
+        const pId    = editor.getCurrentPostId();
+        const pType  = editor.getCurrentPostType();
+        const edited = select('core').getEditedEntityRecord('postType', pType, pId);
+        let parsed = {};
+        try { parsed = JSON.parse(edited?.meta?._craftforms_placements ?? '{}') || {}; } catch (e) {}
+        return { postId: pId, postType: pType, map: parsed };
+    }, []);
+    const { editEntityRecord } = useDispatch('core');
+
+    if (!options) return null;
+
+    const here    = map[instanceKey] || {};
+    const product = catalogItemId ? 0 : (parseInt(here.product, 10) || 0);
+    const mode    = here.mode === 'quote' ? 'quote' : '';
+    const priced  = options.priced || !!catalogItemId || !!product;
+
+    const save = (next) => {
+        const row = { product: catalogItemId ? 0 : (next.product ?? product), mode: next.mode ?? mode };
+        const updated = { ...map };
+        if (!row.product && !row.mode) delete updated[instanceKey];
+        else updated[instanceKey] = row;
+        editEntityRecord('postType', postType, postId, {
+            meta: { _craftforms_placements: JSON.stringify(updated) },
+        });
+    };
+
+    const defaultLabel = product
+        ? __('Add to the cart', 'craftforms')
+        : (catalogItemId ? __('Create an order', 'craftforms') : __('Send the form', 'craftforms'));
+
+    return (
+        <>
+            {!catalogItemId && options.products?.length > 0 && (
+                <SelectControl
+                    label={__('WooCommerce product', 'craftforms')}
+                    value={product ? String(product) : ''}
+                    options={[
+                        { value: '', label: __('— None —', 'craftforms') },
+                        ...options.products.map(p => ({ value: String(p.id), label: p.title })),
+                    ]}
+                    onChange={(v) => save({ product: parseInt(v, 10) || 0, mode: mode })}
+                    help={__('Prices the form as this product, with its formulas and options.', 'craftforms')}
+                    __nextHasNoMarginBottom
+                />
+            )}
+            {priced && (
+                <SelectControl
+                    label={__('On submit', 'craftforms')}
+                    value={mode}
+                    options={[
+                        { value: '', label: defaultLabel },
+                        { value: 'quote', label: __('Request a quote', 'craftforms') },
+                    ]}
+                    onChange={(v) => save({ mode: v })}
+                    help={mode === 'quote'
+                        ? __('Saves a quote on the Quotes page instead. The form’s emails can include {{quote.order_link}} to order it later.', 'craftforms')
+                        : undefined}
+                    __nextHasNoMarginBottom
+                />
+            )}
+        </>
+    );
+};
+
 const CatalogInstancePanel = () => {
     const [catalogItems, setCatalogItems] = useState(_catalogCache ?? []);
     const [loading, setLoading]           = useState(_catalogCache === null);
@@ -171,7 +262,7 @@ const CatalogInstancePanel = () => {
     return (
         <PluginDocumentSettingPanel
             name="craftforms-instance-settings"
-            title={__('CraftForms Catalog', 'craftforms')}
+            title={__('CraftForms', 'craftforms')}
             className="craftforms-instance-panel"
             initialOpen={true}
         >
@@ -186,6 +277,11 @@ const CatalogInstancePanel = () => {
                     help={__('Select a catalog item to extend this form with its pricing, options, and smart variables.', 'craftforms')}
                 />
             )}
+            <PlacementControls
+                formId={patternPost?.meta?._craftforms_source_form_id || 0}
+                instanceKey={instanceKey}
+                catalogItemId={resourceId || 0}
+            />
         </PluginDocumentSettingPanel>
     );
 };
