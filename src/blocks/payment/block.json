@@ -1,40 +1,127 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "craftforms/payment",
-  "title": "CraftForms Payment",
-  "description": "Enables online payments for a CraftForms form. Select a payment mode and configure gateway keys in CraftForms → Payment Settings.",
-  "category": "craftforms",
-  "attributes": {
-    "mode": {
-      "type": "string",
-      "default": "checkout"
-    },
-    "gateways": {
-      "type": "array",
-      "default": ["stripe"]
-    },
-    "stripeConnectionId": {
-      "type": "string",
-      "default": ""
-    },
-    "paypalConnectionId": {
-      "type": "string",
-      "default": ""
-    },
-    "connectionIds": {
-      "type": "object",
-      "default": {}
-    },
-    "customerMapping": {
-      "type": "object",
-      "default": {}
-    }
-  },
-  "example": {},
-  "supports": {
-    "html": false
-  },
-  "editorScript": "craftforms-blocks",
-  "textdomain": "craftforms"
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "craftforms/payment",
+	"title": "CraftForms Payment",
+	"description": "Enables online payments for a CraftForms form. Select a payment mode and configure gateway keys in CraftForms → Payment Settings.",
+	"category": "craftforms",
+	"attributes": {
+		"mode": {
+			"type": "string",
+			"default": "checkout"
+		},
+		"gateways": {
+			"type": "array",
+			"default": [
+				"stripe"
+			]
+		},
+		"stripeConnectionId": {
+			"type": "string",
+			"default": ""
+		},
+		"paypalConnectionId": {
+			"type": "string",
+			"default": ""
+		},
+		"connectionIds": {
+			"type": "object",
+			"default": {}
+		},
+		"hintText": {
+			"type": "string",
+			"default": ""
+		},
+		"customerMapping": {
+			"type": "object",
+			"default": {}
+		},
+		"depositType": {
+			"type": "string",
+			"enum": [
+				"off",
+				"fixed",
+				"percent"
+			],
+			"default": "off"
+		},
+		"depositAmount": {
+			"type": "number",
+			"default": 0
+		},
+		"depositChoice": {
+			"type": "boolean",
+			"default": false
+		},
+		"billing": {
+			"type": "string",
+			"enum": [
+				"once",
+				"recurring",
+				"choice"
+			],
+			"default": "once"
+		},
+		"interval": {
+			"type": "string",
+			"enum": [
+				"week",
+				"month",
+				"year"
+			],
+			"default": "month"
+		},
+		"intervalCount": {
+			"type": "number",
+			"default": 1
+		},
+		"paymentsLimit": {
+			"type": "number",
+			"default": 0
+		},
+		"perPayment": {
+			"type": "string",
+			"enum": [
+				"price",
+				"split"
+			],
+			"default": "price"
+		},
+		"trialDays": {
+			"type": "number",
+			"default": 0
+		},
+		"setupFee": {
+			"type": "number",
+			"default": 0
+		},
+		"memberRole": {
+			"type": "string",
+			"default": ""
+		},
+		"downloads": {
+			"type": "array",
+			"default": []
+		},
+		"downloadsOnly": {
+			"type": "boolean"
+		},
+		"billingOnceLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"billingRecurringLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"paymentConditions": {
+			"type": "object"
+		}
+	},
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "craftforms-blocks",
+	"textdomain": "craftforms"
 }

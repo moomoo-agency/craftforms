@@ -475,6 +475,21 @@ export const emailLogsAPI = {
 
         return response.json();
     },
+
+    /**
+     * Send a logged email again (2.5.3).
+     * @param {number} id
+     * @param {string} [to] Another address; empty for the original recipient.
+     * @returns {Promise<{resent: boolean, log: Object}>}
+     */
+    async resendEmailLog(id, to = '') {
+        const response = await apiRequest(`email-logs/${id}/resend`, {}, {
+            method: 'POST',
+            body: JSON.stringify({ to }),
+        });
+
+        return response.json();
+    },
 };
 
 /**

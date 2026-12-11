@@ -12,6 +12,7 @@ import ModalPagination from '../ModalPagination';
 import StatusBadge from '../StatusBadge';
 import { formatDateTime } from '../../helpers/format';
 import TablePagination from '../TablePagination';
+import ResendEmail from './ResendEmail';
 
 // lang
 const {__, _n, sprintf} = wp.i18n;
@@ -441,6 +442,14 @@ function EmailLogsTable({onTotalItemsChange}) {
                             </div>
                         </div>
                     </DetailsSection>
+
+                    {selectedLog.id && (
+                        <ResendEmail
+                            key={selectedLog.id}
+                            log={selectedLog}
+                            onSent={() => fetchLogs()}
+                        />
+                    )}
 
                     {/* Email Content */}
                     <div className="craftforms-email-log-modal__content">

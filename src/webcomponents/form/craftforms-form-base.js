@@ -20,7 +20,7 @@ import isMergeableObject from 'is-mergeable-object';
 import equal from 'fast-deep-equal';
 import observable from 'proxy-observable';
 import { flatten, unflatten } from 'flat';
-import { omitField } from '../shared/repeater-rows';
+import { omitField, blankField } from '../shared/repeater-rows';
 import { uniqueIds } from '../shared/unique-ids';
 import debounceFn from 'debounce-fn';
 import { createListenerTracker } from '../../helpers/listenerTracker';
@@ -170,6 +170,9 @@ export class CraftFormsFormBase extends HTMLElement {
         // click re-attempts and re-reports whatever is still invalid
         this.isSubmissionAttempted = false;
         this.isSubmitting = false;
+        // Fields whose message shows before any submit attempt: the visitor left them
+        // holding a value the form refuses (2.5.3). Typing in one hides it again.
+        this.revealedErrors = new Set();
 
         // Abandoned-form capture: only beacon once the visitor has actually
         // interacted with the form — see _setupAbandonedCapture()/_resetAbandonedIdleTimer().
@@ -184,6 +187,7 @@ export class CraftFormsFormBase extends HTMLElement {
         this.resolvedDataPool = {};
         this.formErrors = {};
         this.formErrorsArr = [];
+        this.revealedErrors = new Set();
         this.formPriceCalc = 0;
         this.formPaymentData = {};
 
@@ -1384,8 +1388,11 @@ export class CraftFormsFormBase extends HTMLElement {
         this._registerFieldsProcess(this.fieldEls);
 
         // Keep initial snapshot in sync with DOM mutations so newly added fields
-        // (e.g. dynamically injected hidden inputs) also survive post-submit reset
-        this.initialFieldValues = Object.assign(this.initialFieldValues || {}, localState);
+        // (e.g. dynamically injected hidden inputs) also survive post-submit reset.
+        // Only fields not seen before: a re-scan (adding a Repeater row) happens after
+        // the visitor typed, and taking their answers as "initial" kept them in the
+        // form after a successful submit.
+        this.initialFieldValues = Object.assign({}, localState, this.initialFieldValues || {});
         // form fields update ended
 
         // state update started
@@ -1441,10 +1448,11 @@ export class CraftFormsFormBase extends HTMLElement {
     /**
      *
      * @param input {Node}  HTML element
-     * @param subname {string} Checkboxes: values of individual elements
+     * @param subname {string|null} Key of one input in a radio/checkbox group (its value).
+     *   '' is a real key (an option whose value is empty), so "no key" is null.
      * @private
      */
-    _registerField(input, subname = '') {
+    _registerField(input, subname = null) {
         const name = this._getElName(input);
         //console.log('reg:', name, input, this._is(input, 'blur', `event-blur-${this.formElId}`));
 
@@ -1452,10 +1460,12 @@ export class CraftFormsFormBase extends HTMLElement {
         this._parseDataValidationAttributes(input, name);
 
         if (!this._is(input, 'blur', `event-blur-${this.formElId}`)) {
-            this._on(input, 'blur', () => {
+            this._on(input, 'blur', (e) => {
+                this._revealOnLeave(e.target, name);
             }, `event-blur-${this.formElId}`);
 
             this._on(input, 'input', (e) => {
+                this.revealedErrors.delete(name);
                 this._onFieldValueChanged();
                 const isCustomElLocal = startsWith(TAG_PREFIX, e.target.nodeName);
                 let value = (isCustomElLocal && typeof e.target.getValue === 'function')
@@ -1515,15 +1525,23 @@ export class CraftFormsFormBase extends HTMLElement {
                 this.spamSignals.keystrokes++;
             }, `event-keydown-${this.formElId}`);
 
-            if (!isEmpty(subname)) {
-                if (isNil(this.fieldObservers[name])) {
+            // A group's observers sit in a map keyed by option value; a single field's is
+            // the observer itself. An option with an empty value ('') once took the single
+            // branch and replaced the whole map: the other options' observers were never
+            // disconnected again and fed a never-ending update loop after a submit.
+            if (!isNil(subname)) {
+                const group = this.fieldObservers[name];
+                if (isNil(group) || !isNil(group.disconnect)) {
+                    group?.disconnect();
                     this.fieldObservers[name] = {};
                 }
+                this.fieldObservers[name][subname]?.disconnect();
                 this.fieldObservers[name][subname] = this.setObserver(input, name);
                 if (input && input.nodeType === Node.ELEMENT_NODE) {
                     this.fieldObservers[name][subname].observe(input, this.observerCfg);
                 }
             } else {
+                this.fieldObservers[name]?.disconnect?.();
                 this.fieldObservers[name] = this.setObserver(input, name);
                 if (input && input.nodeType === Node.ELEMENT_NODE) {
                     this.fieldObservers[name].observe(input, this.observerCfg);
@@ -1568,6 +1586,14 @@ export class CraftFormsFormBase extends HTMLElement {
                         if (!value.length) {
                             value = '';
                         }
+                    } else if ('radio' === target.type && !target.checked) {
+                        // Unchecked option: the group's value is whichever option is still
+                        // checked, or none. Its own value would select it again, and as a
+                        // set 'checked' attribute can't re-check an option the visitor
+                        // already clicked, that repeated without end.
+                        const group = this.fieldEls[name];
+                        const nodes = is(Node, group) ? [group] : Object.values(group || {});
+                        value = nodes.find(n => n && n.checked)?.value ?? '';
                     } else if ('select-multiple' === target.type) {
                         let selectedOptions = [];
 
@@ -1829,7 +1855,9 @@ export class CraftFormsFormBase extends HTMLElement {
         try {
             if (!isNil(value)) {
                 if (!is(Node, maybeFieldNode) && is(Object, maybeFieldNode)) {
-                    if (!isNil(maybeFieldNode[value])) {
+                    // '' clears the group, so every option is visited (an option whose value
+                    // is '' would otherwise take it alone and the checked one stayed checked).
+                    if ('' !== value && !isNil(maybeFieldNode[value])) {
                         this._setFieldAttrAndVal(maybeFieldNode[value], value);
                     } else {
                         Object.values(maybeFieldNode).forEach(f => this._setFieldAttrAndVal(f, value));
@@ -1896,6 +1924,8 @@ export class CraftFormsFormBase extends HTMLElement {
                 const stringValue = String(value);
                 if (!node.checked && node.value && equals(stringValue, nodeValue)) {
                     node.setAttribute('checked', true);
+                    // The attribute alone doesn't check an option the visitor clicked before.
+                    node.checked = true;
                 } else if (node.checked && !equals(stringValue, nodeValue)) {
                     node.removeAttribute('checked');
                     node.checked = false;
@@ -2034,6 +2064,55 @@ export class CraftFormsFormBase extends HTMLElement {
             this._performUiUpdate(this.changedErrorKeys);
             this.changedErrorKeys = [];
         }
+    }
+
+    /**
+     * The visitor left a field holding a value the form refuses (a number above its
+     * maximum, a malformed email): show that field's message now, as the browser already
+     * marks it red. Only that field; an empty field and every other field still wait for
+     * the submit, and nothing shows while typing.
+     */
+    _revealOnLeave(input, name) {
+        if (!name || !input || !this.formEl || !this._isValidatedSilently()) {
+            return;
+        }
+        const type = String(input.type || '').toLowerCase();
+        if (['checkbox', 'radio', 'file', 'hidden', 'submit', 'button'].includes(type)) {
+            return;
+        }
+        const value = typeof input.getValue === 'function' ? input.getValue() : input.value;
+        if (value === '' || value === null || value === undefined) {
+            return;
+        }
+        this._performValidationStateUpdate();
+        if (!this._getFormErrors()[name]) {
+            return;
+        }
+        this.revealedErrors.add(name);
+        this._performUiUpdate([name]);
+        this._dispatchEvent('oninput', {
+            data: this._getDataForEvent(),
+            uid: this.uid
+        });
+    }
+
+    /**
+     * Number fields holding a value outside their minimum / maximum (the browser's own
+     * check, so a min / max set by a condition counts too). Calculations read them as
+     * empty until corrected, so a total or InfoBlock never shows a price for an amount
+     * the form refuses (2.5.3).
+     */
+    _outOfRangeNames() {
+        if (!this.formEl) return [];
+        return [...this.formEl.querySelectorAll('input[type="number"], input[type="range"]')]
+            .filter(el => el.name && el.value !== '' && el.validity && (el.validity.rangeOverflow || el.validity.rangeUnderflow))
+            .map(el => this._getElName(el));
+    }
+
+    /** Sets the out-of-range numbers (see _outOfRangeNames()) to '' in a data pool. */
+    _blankOutOfRange(pool) {
+        for (const name of this._outOfRangeNames()) blankField(pool, name);
+        return pool;
     }
 
     // Validation messages/invalid styling stay hidden until the user actually
@@ -2199,7 +2278,7 @@ export class CraftFormsFormBase extends HTMLElement {
         );
         for (const f of hiddenFields) omitField(pool, f);
         for (const f of disabledFields) omitField(pool, f);
-        return pool;
+        return this._blankOutOfRange(pool);
     }
 
     /** Rebuilds the data pool. The full version adds smart variables and Field Conditions. */
@@ -2268,6 +2347,11 @@ export class CraftFormsFormBase extends HTMLElement {
             });
 
         if (this._isValidatedSilently()) {
+            // Before a submit attempt only the fields the visitor left with a wrong value.
+            const errors = this._getFormErrors();
+            this.revealedErrors.forEach((k) => {
+                if (errors[k]) this._setValidationClass(this.fieldEls[k], errors[k]);
+            });
             return;
         }
 
@@ -2637,6 +2721,31 @@ export class CraftFormsFormBase extends HTMLElement {
         }
     }
 
+    /**
+     * A Deliver File action's file ({ url, name } in the response): start the
+     * download. Same-origin files honour `download`; elsewhere the browser opens
+     * the file, which is still the file. Dispatches `file-delivered` (window: `craftforms-form-file-delivered`).
+     */
+    _startDownload(download) {
+        const url = pathOr('', ['url'], download);
+        if (!is(String, url) || isEmpty(url)) return;
+        try {
+            const target = new URL(url, window.location.href);
+            if (!['http:', 'https:'].includes(target.protocol)) return;
+            const link = document.createElement('a');
+            link.href = target.href;
+            link.download = pathOr('', ['name'], download) || '';
+            link.rel = 'noopener';
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            this._dispatchEvent('file-delivered', { url: target.href, uid: this.uid });
+        } catch (e) {
+            // A malformed address: the confirmation's {{file.url}} link still works.
+        }
+    }
+
     _processResponse(resp) {
         // Handle all redirects (payment gateway and form-level) — must be checked first
         const redirectUrl = pathOr(null, ['redirect'], resp);
@@ -2733,9 +2842,21 @@ export class CraftFormsFormBase extends HTMLElement {
         }
 
         const confirmationHtml = pathOr(null, ['data', 'confirmation'], resp);
-        const confirmationEl = this.formEl?.querySelector('[data-cf-confirmation]');
+        let confirmationEl = this.formEl?.querySelector('[data-cf-confirmation]');
+        // A message the server wrote for a form without a Confirmation block (how to
+        // pay an order paid offline): give it a place to show.
+        if (success && is(String, confirmationHtml) && !confirmationEl && this.formEl) {
+            confirmationEl = document.createElement('div');
+            confirmationEl.setAttribute('data-cf-confirmation', '');
+            confirmationEl.setAttribute('tabindex', '-1');
+            confirmationEl.setAttribute('role', 'status');
+            confirmationEl.className = 'cf-confirmation';
+            confirmationEl.hidden = true;
+            this.formEl.appendChild(confirmationEl);
+        }
 
         if (success) {
+            this._startDownload(pathOr(null, ['data', 'download'], resp));
             if (is(String, confirmationHtml) && confirmationEl) {
                 // The message replaces the form, so no success toast on top of it.
                 this._showConfirmation(confirmationEl, confirmationHtml);
@@ -2886,6 +3007,8 @@ export class CraftFormsFormBase extends HTMLElement {
 
         this.pendingFiles = {};
         this.formSteps?.reset();
+        // Repeaters back to their starting rows; each re-scan then drops the old rows.
+        this.querySelectorAll(`${TAG_PREFIX.toLowerCase()}-repeater`).forEach(rep => rep.reset?.());
         this.querySelectorAll('.craftforms-file-preview-list').forEach(list => {
             list.innerHTML = '';
             list.setAttribute('hidden', '');
@@ -3568,6 +3691,30 @@ export class CraftFormsFormBase extends HTMLElement {
                         });
                         break;
 
+                    case 'match': {
+                        // "Must match field" (Confirm email → email). Empty is left to "required";
+                        // emails compare without case or surrounding spaces.
+                        const other = values[value];
+                        let a = isNil(fieldValue) ? '' : String(fieldValue);
+                        let b = isNil(other) ? '' : String(other);
+                        const el = sampleEl || element;
+                        if (el && el.type === 'email') {
+                            a = a.trim().toLowerCase();
+                            b = b.trim().toLowerCase();
+                        }
+                        isValid = a === '' || a === b;
+                        const otherEl = is(Node, this.fieldEls[value])
+                            ? this.fieldEls[value]
+                            : Object.values(this.fieldEls[value] || {})[0];
+                        errorMessage = this._renderMessage(errorMessage, {
+                            ...values,
+                            fieldLabel,
+                            matchLabel: otherEl ? this._getGroupLabel(value, otherEl) : value,
+                            field: values
+                        });
+                        break;
+                    }
+
                     case 'maxsize': {
                         const maxBytes = parseFloat(value) * 1024 * 1024;
                         const fileInput = this.fieldEls[fieldName];
@@ -3594,9 +3741,13 @@ export class CraftFormsFormBase extends HTMLElement {
 
                     case 'maxfiles': {
                         const max = parseInt(value, 10);
-                        const currentVal = fieldValue;
-                        const count = (Array.isArray(currentVal) ? currentVal.length : (currentVal ? 1 : 0))
-                            + this._keptFiles(fieldName).length;
+                        // The files chosen are in pendingFiles; the field's state holds only the
+                        // input's value (the first file's name), so three files counted as one.
+                        const pending = this.pendingFiles?.[fieldName];
+                        const chosen = pending !== undefined
+                            ? (Array.isArray(pending) ? pending.length : (pending ? 1 : 0))
+                            : (Array.isArray(fieldValue) ? fieldValue.length : (fieldValue ? 1 : 0));
+                        const count = chosen + this._keptFiles(fieldName).length;
                         if (count > max) isValid = false;
                         errorMessage = errorMessage.replace('{{max}}', max).replace('{{fieldLabel}}', fieldLabel);
                         break;
@@ -3808,6 +3959,7 @@ export class CraftFormsFormBase extends HTMLElement {
         minlength: 'The {{fieldLabel}} field must be at least {{minlength}} characters.',
         maxlength: 'The {{fieldLabel}} field must be no more than {{maxlength}} characters.',
         pattern: 'Please match the requested format for {{fieldLabel}}.',
+        match: 'The {{fieldLabel}} field must match {{matchLabel}}.',
         min: 'The {{fieldLabel}} value must be {{min}} or more.',
         max: 'The {{fieldLabel}} value must be {{max}} or less.',
         date_min: 'The {{fieldLabel}} must be {{min}} or later.',
@@ -3951,9 +4103,10 @@ export class CraftFormsFormBase extends HTMLElement {
         const inScope = name => !scope || scope.has(name);
         const visibleErrors = Object.fromEntries(Object.entries(this._getFormErrors()).filter(([k]) => inScope(k)));
 
+        const revealed = name => !shouldValidateSilently || this.revealedErrors.has(name);
         return {
-            error: shouldValidateSilently ? {} : visibleErrors,
-            errors: shouldValidateSilently ? [] : this._getFormErrorsArr().filter(e => inScope(e.name)),
+            error: Object.fromEntries(Object.entries(visibleErrors).filter(([k]) => revealed(k))),
+            errors: (this._getFormErrorsArr() || []).filter(e => inScope(e.name) && revealed(e.name)),
             field: { ...fieldState, ...exposedVars },
             formatted: this._getFormattedValues(),
             transformations: this._getTransformationsState(),
@@ -4022,6 +4175,7 @@ export class CraftFormsFormBase extends HTMLElement {
         this.pendingFiles = {};
         this.formErrors = {};
         this.formErrorsArr = [];
+        this.revealedErrors = new Set();
         this.formPriceCalc = 0;
         this.formPaymentData = {};
 

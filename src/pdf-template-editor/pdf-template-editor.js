@@ -1,5 +1,6 @@
 import { registerPlugin } from '@wordpress/plugins';
 import { PluginDocumentSettingPanel } from '@wordpress/edit-post';
+import { pdfFont, pdfFontOptions, pdfFontCssUrl } from './pdf-fonts';
 import { SelectControl, TextControl, TextareaControl, Notice, Button, Flex, FlexItem } from '@wordpress/components';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { useEffect, useState, useRef } from '@wordpress/element';
@@ -79,6 +80,10 @@ const PdfTemplateEditor = () => {
     const marginR = parseFloat(safeMeta._craftforms_pdf_margin_right ?? 15);
     const marginB = parseFloat(safeMeta._craftforms_pdf_margin_bottom ?? 15);
     const marginL = parseFloat(safeMeta._craftforms_pdf_margin_left ?? 15);
+    // Document font ('' = the theme's). Set on the canvas root, so the compiler
+    // captures it like a theme font and inlines it on the top-level blocks.
+    const fontSlug = safeMeta._craftforms_pdf_font || '';
+    const font = pdfFont(fontSlug);
 
     const generateHash = async (content) => {
         const data = new TextEncoder().encode(content);
@@ -236,7 +241,10 @@ const PdfTemplateEditor = () => {
                     rgba(214,54,56,0.45) ${guidePx - 1}px,
                     rgba(214,54,56,0.45) ${guidePx}px
                 );
+                ${font ? `font-family: ${font.stack} !important;` : ''}
             }`;
+        const fontCss = pdfFontCssUrl(font);
+        const FONT_LINK_ID = 'craftforms-pdf-font';
 
         const STYLE_ID = 'craftforms-pdf-page-canvas';
 
@@ -251,6 +259,18 @@ const PdfTemplateEditor = () => {
                     doc.head.appendChild(style);
                 }
                 style.innerHTML = cssText;
+                let link = doc.getElementById(FONT_LINK_ID);
+                if (fontCss) {
+                    if (!link) {
+                        link = doc.createElement('link');
+                        link.id = FONT_LINK_ID;
+                        link.rel = 'stylesheet';
+                        doc.head.appendChild(link);
+                    }
+                    if (link.getAttribute('href') !== fontCss) link.setAttribute('href', fontCss);
+                } else if (link) {
+                    link.remove();
+                }
             } else {
                 let style = document.getElementById(STYLE_ID);
                 if (!style) {
@@ -269,9 +289,10 @@ const PdfTemplateEditor = () => {
             const iframe = document.querySelector('iframe[name="editor-canvas"]');
             const doc = iframe && iframe.contentDocument ? iframe.contentDocument : null;
             doc?.getElementById(STYLE_ID)?.remove();
+            doc?.getElementById(FONT_LINK_ID)?.remove();
             document.getElementById(STYLE_ID)?.remove();
         };
-    }, [size, orientation, customW, customH, marginT, marginR, marginB, marginL]);
+    }, [size, orientation, customW, customH, marginT, marginR, marginB, marginL, fontSlug]);
 
     // The modal fetches and renders the preview (optionally with sample or submission data).
     const handlePreview = () => setIsPreviewOpen(true);
@@ -351,6 +372,14 @@ const PdfTemplateEditor = () => {
                         </FlexItem>
                     </Flex>
                 )}
+
+                <SelectControl
+                    label={__('Font', 'craftforms')}
+                    value={fontSlug}
+                    options={pdfFontOptions()}
+                    onChange={(v) => setMeta({ _craftforms_pdf_font: v })}
+                    help={__('For the whole document. Text you give its own font keeps it. Fonts like Inter or Lora are downloaded once from Google Fonts when the first PDF is made.', 'craftforms')}
+                />
 
                 <p style={{ margin: '12px 0 4px', fontWeight: 500 }}>{__('Margins (mm)', 'craftforms')}</p>
                 <Flex wrap>

@@ -1,5 +1,6 @@
 import upper from './upper';
 import lower from './lower';
+import url_encode from './url_encode.js';
 import includes from './array-functions/includes.js';
 import round from './round.js';
 import max from './max.js';
@@ -35,11 +36,12 @@ import date from './date.js';
 import strtotime from './strtotime.js';
 import number_format from './number_format.js';
 import format_price from './format_price.js';
+import format_date from './format_date.js';
 
 const fns = {
     ceil, floor, round, abs, sqrt, pow, count, count_nights, is_date_between, is_time_between, min, max, is_empty, lower, upper, words_count,
     is_url, is_numeric, is_email, is_null, is_int, is_float, includes, intval, floatval, sum, merge, push,
-    month, year, day, week_day, hour, date, strtotime, number_format, format_price
+    month, year, day, week_day, hour, date, strtotime, number_format, format_price, format_date, url_encode
 };
 
 export default fns;

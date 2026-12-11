@@ -10,7 +10,7 @@ import { ReInitButton, TextAreaFieldPanels, translateBlockMetadata, collectAdopt
 // upward heal below and the downward sync can never disagree about the set.
 const SYNCED_ATTRIBUTES = [
     'placeholder', 'required', 'disabled', 'readOnly', 'rows', 'cols',
-    'minlength', 'maxlength', 'autoComplete', 'value', 'resize'
+    'minlength', 'maxlength', 'autoComplete', 'value', 'resize', 'richText', 'richToolbar'
 ];
 
 const TEMPLATE = [
@@ -125,6 +125,11 @@ registerBlockType(blockMetadata.name, {
                 if (attributes.resize !== undefined && textareaBlock.attributes.resize !== attributes.resize) {
                     updates.resize = attributes.resize;
                 }
+                ['richText', 'richToolbar'].forEach((k) => {
+                    if (attributes[k] !== undefined && textareaBlock.attributes[k] !== attributes[k]) {
+                        updates[k] = attributes[k];
+                    }
+                });
                 // Sync custom validation messages to the inner textarea (the DOM emitter).
                 ['requiredMessage', 'minlengthMessage', 'maxlengthMessage'].forEach((k) => {
                     if (attributes[k] !== undefined && textareaBlock.attributes[k] !== attributes[k]) {
@@ -148,6 +153,8 @@ registerBlockType(blockMetadata.name, {
             attributes.autoComplete,
             attributes.value,
             attributes.resize,
+            attributes.richText,
+            attributes.richToolbar,
             attributes.requiredMessage,
             attributes.minlengthMessage,
             attributes.maxlengthMessage,

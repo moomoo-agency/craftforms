@@ -20,6 +20,7 @@ import './blocks/signature-field';
 import './blocks/consent-field';
 import './blocks/steps';
 import './blocks/step';
+import './blocks/section';
 import './blocks/step-progress';
 import './blocks/confirmation';
 import './blocks/submit-button';

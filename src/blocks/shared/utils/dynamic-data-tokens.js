@@ -87,6 +87,18 @@ export const SERVER_TOKEN_GROUPS = {
             // WooCommerce-connected form — WC orders are created via WooCommerce's
             // own checkout-time hooks, outside this context bus entirely.
             { label: 'Order ID', value: '{{order.id}}', hint: 'CraftForms Catalog order only — resolves automatically for a Catalog-connected form. Not available for WooCommerce-connected forms. Premium only.', premium: true },
+            // Coupons (2.5): published by Create_Order_Action next to order.id.
+            { label: 'Order total', value: '{{order.total}}', hint: 'What the customer pays, after any coupon. CraftForms Catalog order only. Premium only.', premium: true },
+            { label: 'Order subtotal (before coupon)', value: '{{order.subtotal}}', hint: 'The price before a coupon; the same as the total when no code was used. CraftForms Catalog order only. Premium only.', premium: true },
+            { label: 'Order discount', value: '{{order.discount}}', hint: 'The amount a coupon took off (0 when none). CraftForms Catalog order only. Premium only.', premium: true },
+            { label: 'Coupon code', value: '{{coupon.code}}', hint: 'The code used on this order, empty when none. Premium only.', premium: true },
+            // Deposits (2.5).
+            { label: 'Deposit', value: '{{order.deposit}}', hint: 'The deposit taken at checkout; 0 when the full price was paid. CraftForms Catalog order only. Premium only.', premium: true },
+            { label: 'Amount paid', value: '{{order.amount_paid}}', hint: 'What the customer paid at checkout: the deposit, or the full total. Premium only.', premium: true },
+            // Booking changes (2.5): readable times, for reschedule emails.
+            { label: 'Booking time', value: '{{order.when}}', hint: 'The booking’s date and time as people read it (a stay: arrival – departure). Premium only.', premium: true },
+            { label: 'Booking time before the move', value: '{{order.previous_when}}', hint: 'In a flow on “A booking is moved”: the date and time it had before. Premium only.', premium: true },
+            { label: 'Balance due', value: '{{order.balance}}', hint: 'What is still to pay after the deposit; 0 when paid in full. Premium only.', premium: true },
             // Resolved directly from the submission data (build_catalog_context()),
             // not the context bus — always available if the form is resource/
             // product-connected, regardless of action order. Works for both a
@@ -94,6 +106,23 @@ export const SERVER_TOKEN_GROUPS = {
             // order.id, which is Catalog-only).
             { label: 'Catalog Title', value: '{{catalog.title}}' },
             { label: 'Catalog ID', value: '{{catalog.id}}' },
+            // From the context bus, published by a Deliver File action that ran earlier.
+            { label: 'Delivered file URL', value: '{{file.url}}', hint: 'Resolves once a Deliver File action has run earlier in this form\'s action list.' },
+            { label: 'Delivered file name', value: '{{file.name}}', hint: 'Resolves once a Deliver File action has run earlier in this form\'s action list.' },
+            // 2.5.3: the answers as a link back to the form (Prefill_Link).
+            { label: 'Prefill link', value: '{{form.prefill_link}}', hint: 'The page the form was sent from, with every answer filled in again.' },
+            { label: 'Prefill query', value: '{{form.prefill_query}}', hint: 'Only the answers (?width=400&…), to put after any address: https://shop.example/product/awning/{{form.prefill_query}}' },
+            // Request a Quote (2.5.3): published by the quote step where a form asks for quotes.
+            { label: 'Quote number', value: '{{quote.number}}', hint: 'Where the form asks for a quote. Premium only.', premium: true },
+            { label: 'Quote order link', value: '{{quote.order_link}}', hint: 'Opens the form with the quote’s choices filled in, to order it. Premium only.', premium: true },
+            { label: 'Quote total', value: '{{quote.total}}', hint: 'The quoted price with its currency, for the whole quantity. Premium only.', premium: true },
+            { label: 'Quote quantity', value: '{{quote.quantity}}', hint: 'How many (the WooCommerce product’s quantity field), else 1. Premium only.', premium: true },
+            { label: 'Quote price of one', value: '{{quote.unit_price}}', hint: 'The price of one, with its currency. Premium only.', premium: true },
+            { label: 'Quote validity', value: '{{quote.validity}}', hint: '“Valid until 12 January 2027.”, or the no-end-date text from Quotes → Setup. Premium only.', premium: true },
+            { label: 'Quote valid until', value: '{{quote.valid_until}}', hint: 'The quote’s last valid day; empty when quotes have no end date. Premium only.', premium: true },
+            { label: 'Quote: still to choose', value: '{{quote.missing}}', hint: 'Fields left empty in the quote, e.g. “Fabric, Valance”. Premium only.', premium: true },
+            { label: 'Quote: still to choose (sentence)', value: '{{quote.missing_note}}', hint: '“Still to choose: Fabric, Valance.”, empty when nothing is left to choose. Premium only.', premium: true },
+            { label: 'Quote date', value: '{{quote.date}}', hint: 'The day the quote was asked. Premium only.', premium: true },
         ],
     },
     source: {

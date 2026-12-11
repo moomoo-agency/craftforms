@@ -55,12 +55,13 @@ export const renameFacetValue = (options, key, from, to) => {
  *
  * @return {Array<{header: string, kind: string, facetKey?: string, readOnly?: boolean}>}
  */
-export const csvColumns = ({ facets = [], showImage = false, showDescription = false } = {}) => [
+export const csvColumns = ({ facets = [], showImage = false, showDescription = false, showGroup = false } = {}) => [
     { header: 'Value', kind: 'value' },
     { header: 'Label', kind: 'label' },
     { header: 'Price', kind: 'price' },
     ...(showImage ? [{ header: 'Image URL', kind: 'image', readOnly: true }] : []),
     ...(showDescription ? [{ header: 'Description', kind: 'description' }] : []),
+    ...(showGroup ? [{ header: 'Group', kind: 'group' }] : []),
     ...facets.map((f) => ({ header: f.label || f.key, kind: 'facet', facetKey: f.key })),
 ];
 
@@ -71,6 +72,7 @@ const cellFor = (option, column) => {
         case 'price': return option.price ?? '';
         case 'image': return option.image?.url || '';
         case 'description': return option.description || '';
+        case 'group': return option.group || '';
         case 'facet': return joinFacetValues(splitFacetValues(option.facets?.[column.facetKey]));
         default: return '';
     }

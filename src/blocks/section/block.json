@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "craftforms/section",
+  "title": "Section",
+  "description": "A group of fields with an optional heading. Field Conditions can show or hide the whole section at once.",
+  "category": "craftforms",
+  "keywords": [
+    "section",
+    "group",
+    "fieldset",
+    "fields",
+    "conditional"
+  ],
+  "ancestor": [
+    "craftforms/form"
+  ],
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "legend": {
+      "role": "content",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "craftforms-blocks",
+  "textdomain": "craftforms"
+}

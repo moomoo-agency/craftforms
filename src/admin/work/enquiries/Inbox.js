@@ -525,9 +525,11 @@ export function EnquiryDrawer( { id, onClose, onChanged, onContact, notify } ) {
 					{ e.fields.map( ( f, i ) => (
 						<div key={ i } className="cfe-answer">
 							<dt>{ f.label }</dt>
-							<dd>{ f.value === e.email && e.email ? <a href={ `mailto:${ e.email }` }>{ f.value }</a>
-								: f.value === e.phone && e.phone ? <PhoneLinks phone={ e.phone } />
-									: f.value || '—' }</dd>
+							<dd>{ f.rows ? <AnswerRows rows={ f.rows } />
+								: f.files ? <AnswerFiles files={ f.files } />
+									: f.value === e.email && e.email ? <a href={ `mailto:${ e.email }` }>{ f.value }</a>
+										: f.value === e.phone && e.phone ? <PhoneLinks phone={ e.phone } />
+											: f.value || '—' }</dd>
 						</div>
 					) ) }
 				</dl>
@@ -613,5 +615,31 @@ export function EnquiryDrawer( { id, onClose, onChanged, onContact, notify } ) {
 				{ composing && <ReplyPicker control={ replyControl } enquiry={ e } start={ composing } notify={ notify } onClose={ () => setComposing( null ) } onSent={ () => { setComposing( null ); setAsked( true ); } } onDelivered={ delivered } /> }
 			</Dialog>
 		</>
+	);
+}
+
+/** Uploaded files as download links, one per line. */
+function AnswerFiles( { files } ) {
+	return files.map( ( file, i ) => (
+		<span key={ i } className="cfe-file">{ file.url ? <a href={ file.url } target="_blank" rel="noopener noreferrer">{ file.name }</a> : file.name }</span>
+	) );
+}
+
+/** A Repeater's answers: each row's title, then its answers. */
+function AnswerRows( { rows } ) {
+	return (
+		<div className="cfe-rep-rows">
+			{ rows.map( ( row, i ) => (
+				<div key={ i } className="cfe-rep-row">
+					<strong className="cfe-rep-title">{ row.title }</strong>
+					{ row.fields.length ? row.fields.map( ( f, j ) => (
+						<div key={ j } className="cfe-rep-field">
+							<span className="cfe-rep-label">{ f.label }</span>
+							<span>{ f.files ? <AnswerFiles files={ f.files } /> : f.value }</span>
+						</div>
+					) ) : <span>—</span> }
+				</div>
+			) ) }
+		</div>
 	);
 }

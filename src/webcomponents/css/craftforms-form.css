@@ -288,6 +288,25 @@ craftforms-form:not([data-cf-no-valid-state]) .wp-block-craftforms-form {
     align-items: center;
 }
 
+/* Option groups (2.5): a heading before each group's options, on a row of its own
+   in every layout (vertical, horizontal, grid, cards, swatches). */
+.craftforms-options-group > .cf-option-group-heading {
+    /* width, not flex-basis: in a vertical (column) group a basis would be a height. */
+    width: 100%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    margin-top: 0.5em;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+.craftforms-options-group > .cf-option-group-heading:first-child {
+    margin-top: 0;
+}
+.craftforms-options-group > .cf-option-group-heading[hidden] {
+    display: none;
+}
+
 /* ---------------------------------------------------------------------------
    Core Gutenberg Columns layout (for the embed).
    Forms use core wp:columns/wp:column to place fields side by side. Inside
@@ -923,12 +942,13 @@ craftforms-form:not([data-cf-no-valid-state]) .wp-block-craftforms-form {
     border-radius: var(--cf-ts-border-radius, 9999px);
 }
 
-/* Selected state */
+/* Selected state: the field's own Text Swatch Style colours first, then the form's
+   accent (Settings → Form styles, or the theme's in auto mode), then black. */
 .wp-block-craftforms-checkbox-option.cf-is-swatch-text input[type="checkbox"]:checked ~ .cf-swatch-visual,
 .wp-block-craftforms-radio-option.cf-is-swatch-text input[type="radio"]:checked ~ .cf-swatch-visual {
-    color:            var(--cf-ts-color-checked, #fff);
-    background-color: var(--cf-ts-bg-checked,    var(--cf-ts-color, #000));
-    border-color:     var(--cf-ts-border-color,  var(--cf-ts-color, currentColor));
+    color:            var(--cf-ts-color-checked, var(--cf-form-on-accent, #fff));
+    background-color: var(--cf-ts-bg-checked,    var(--cf-ts-color, var(--cf-form-accent, #000)));
+    border-color:     var(--cf-ts-border-color,  var(--cf-ts-color, var(--cf-form-accent, currentColor)));
 }
 
 /* Focus ring */
@@ -993,6 +1013,8 @@ craftforms-form:not([data-cf-no-valid-state]) .wp-block-craftforms-form {
     display: flex;
     flex-direction: column;
     gap: var(--cf-field-gap, max(0.5rem, 8px));
+    /* A new row scrolled into view stays clear of a sticky site header. */
+    scroll-margin-top: 96px;
 }
 
 /* A line between items, so it's clear which fields (and which Remove) belong together */
@@ -1148,8 +1170,134 @@ craftforms-form .cf-gateway-chooser {
    picker sat above two invisible panes and selecting one did nothing visible.
    data-cf-payable is written by reflectPayable() in payments/prepayment-checks.
    Absent attribute = no gateway has reported yet, so stay hidden until one does. */
-craftforms-form [data-has="payment"]:not([data-cf-payable="true"]) .cf-gateway-chooser {
+craftforms-form [data-has="payment"]:not([data-cf-payable="true"]):not([data-cf-needs-input="true"]) .cf-gateway-chooser {
     display: none;
+}
+
+/* 2.5.2: while required fields are missing the methods stay in view, with the hint,
+   so the visitor knows how they can pay; payment buttons and card fields still wait. */
+craftforms-form [data-has="payment"][data-cf-needs-input="true"] .cf-gateway-chooser {
+    margin-top: 0;
+}
+
+/* An online method's "Text in the form" (2.5.2), the picked one only (form script). */
+craftforms-form .cf-method-text {
+    margin: 0 0 16px;
+}
+
+craftforms-form .cf-method-text[hidden],
+craftforms-form [data-has="payment"]:not([data-cf-payable="true"]):not([data-cf-needs-input="true"]) .cf-method-text {
+    display: none;
+}
+
+craftforms-form .cf-method-text > :first-child {
+    margin-top: 0;
+}
+
+craftforms-form .cf-method-text > :last-child {
+    margin-bottom: 0;
+}
+
+/* Deposit (2.5): "deposit now, balance later", or the deposit / full choice.
+   Hidden with the chooser while there is nothing to charge; the form script
+   sets [hidden] when no deposit applies to the current price. */
+craftforms-form .cf-deposit {
+    margin-bottom: 16px;
+}
+
+craftforms-form .cf-deposit[hidden],
+craftforms-form [data-has="payment"]:not([data-cf-payable="true"]) .cf-deposit {
+    display: none;
+}
+
+craftforms-form .cf-deposit__summary {
+    margin: 0;
+}
+
+craftforms-form .cf-deposit__choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+craftforms-form .cf-deposit__option {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 10px;
+    flex: 1 1 200px;
+    padding: 12px 14px;
+    border: 2px solid var(--cf-gw-border, #d5d8dd);
+    border-radius: var(--cf-gw-radius, 8px);
+    background: var(--cf-gw-bg, #fff);
+    cursor: pointer;
+}
+
+craftforms-form .cf-deposit__option:has(input:checked) {
+    border-color: var(--cf-gw-accent, #635bff);
+}
+
+craftforms-form .cf-deposit__amount {
+    font-weight: 600;
+}
+
+craftforms-form .cf-deposit__note {
+    grid-column: 2 / -1;
+    font-size: 0.85em;
+    opacity: 0.75;
+}
+
+/* Recurring payments (2.5): the plan, and the Pay once / Subscribe choice. Same
+   card look as the deposit choice. */
+craftforms-form .cf-billing {
+    margin-bottom: 16px;
+}
+
+craftforms-form .cf-billing[hidden],
+craftforms-form [data-has="payment"]:not([data-cf-payable="true"]) .cf-billing {
+    display: none;
+}
+
+craftforms-form .cf-billing__summary,
+craftforms-form .cf-billing__today {
+    margin: 0;
+}
+
+craftforms-form .cf-billing__today {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+craftforms-form .cf-billing__choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+craftforms-form .cf-billing__option {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 10px;
+    flex: 1 1 200px;
+    padding: 12px 14px;
+    border: 2px solid var(--cf-gw-border, #d5d8dd);
+    border-radius: var(--cf-gw-radius, 8px);
+    background: var(--cf-gw-bg, #fff);
+    cursor: pointer;
+}
+
+craftforms-form .cf-billing__option:has(input:checked) {
+    border-color: var(--cf-gw-accent, #635bff);
+}
+
+craftforms-form .cf-billing__amount {
+    font-weight: 600;
+}
+
+craftforms-form .cf-billing__plan {
+    grid-column: 2 / -1;
+    font-size: 0.9em;
 }
 
 /* "Fill in the required fields" hint — shown only while there is a price but the
@@ -1252,8 +1400,57 @@ craftforms-form .cf-gateway-pane {
 
 craftforms-form [data-has="payment"][data-active-gateway="stripe"] .cf-gateway-pane[data-gateway="stripe"],
 craftforms-form [data-has="payment"][data-active-gateway="paypal"] .cf-gateway-pane[data-gateway="paypal"],
-craftforms-form [data-has="payment"][data-active-gateway="square"] .cf-gateway-pane[data-gateway="square"] {
+craftforms-form [data-has="payment"][data-active-gateway="square"] .cf-gateway-pane[data-gateway="square"],
+craftforms-form [data-has="payment"][data-active-gateway="bank_transfer"] .cf-gateway-pane[data-gateway="bank_transfer"],
+craftforms-form [data-has="payment"][data-active-gateway="offline"] .cf-gateway-pane[data-gateway="offline"] {
     display: block;
+}
+
+/* Offline methods (2.5.1): the method's description, shown with the chooser. */
+craftforms-form [data-has="payment"]:not([data-cf-payable="true"]):not([data-cf-needs-input="true"]) .cf-gateway-pane.cf-offline-pane[data-offline] {
+    display: none;
+}
+
+craftforms-form .cf-offline-pane__text > :first-child {
+    margin-top: 0;
+}
+
+craftforms-form .cf-offline-pane__text > :last-child {
+    margin-bottom: 0;
+}
+
+/* "Payment is needed when…" doesn't match: no payment area at all. */
+craftforms-form [data-has="payment"][hidden] {
+    display: none;
+}
+
+/* After sending, paid offline: how to pay, and the GiroCode. */
+craftforms-form .cf-offline-confirmation__qr {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 16px 0 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* White quiet zone: scanners need it, also on dark themes. */
+craftforms-form .cf-offline-confirmation__qr svg {
+    display: block;
+    box-sizing: content-box;
+    width: 180px;
+    height: 180px;
+    padding: 14px;
+    background: #fff;
+    border-radius: 6px;
+}
+
+craftforms-form .cf-offline-confirmation__qr figcaption {
+    max-width: 208px;
+    margin: 6px 0 0;
+    text-align: left;
+    font-size: 0.85em;
+    opacity: 0.75;
 }
 
 /* Embedded component error text + spacing */
@@ -2111,6 +2308,37 @@ craftforms-form .cf-option-unavailable[data-cf-unavailable]::after {
     width: 100%;
 }
 
+/* ========================================
+   Section (craftforms/section): a <fieldset> around fields
+   ======================================== */
+
+/* No browser fieldset box: a section looks like a plain group until it is styled. */
+.cf-section {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.cf-section__legend {
+    float: left;
+    width: 100%;
+    margin: 0 0 var(--cf-field-gap, 0.5rem);
+    padding: 0;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.cf-section__legend + .cf-section__body {
+    clear: both;
+}
+
+.cf-section__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cf-form-gap, 1rem);
+}
+
 /* A multi-select is a list, not a dropdown. Themes that give every <select> a fixed
    height and an arrow (Blocksy: 40px) cut it to one clipped line, in every skin. */
 .wp-block-craftforms-form select[multiple] {
@@ -2119,3 +2347,7 @@ craftforms-form .cf-option-unavailable[data-cf-unavailable]::after {
     background-image: none;
     padding-inline-end: 0.5em;
 }
+
+/* Request a Quote (2.5.3): the order link's note. */
+.craftforms-quote-banner{margin:0 0 1em;padding:.75em 1em;border-left:3px solid currentColor;background:rgba(127,127,127,.08);font-size:.9em}
+.craftforms-quote-banner .craftforms-cart-edit-banner__stale{margin:.5em 0 0}

@@ -39,6 +39,7 @@ const generateTemplate = (options, label, defaultValue = '') => {
             image:       opt.image || {},
             description: opt.description || '',
             facets:      opt.facets || {},
+            group:       opt.group || '',
         }
     ]);
 
@@ -115,6 +116,7 @@ registerBlockType(blockMetadata.name, {
                 image:       opt.image || {},
                 description: opt.description || '',
                 facets:      opt.facets || {},
+                group:       opt.group || '',
                 optionStyle: attributes.optionStyle || 'default',
                 optionShape: attributes.optionShape || 'square',
             });
@@ -191,6 +193,7 @@ registerBlockType(blockMetadata.name, {
                 ...(b.attributes.image?.url ? { image: b.attributes.image } : {}),
                 ...(b.attributes.description ? { description: b.attributes.description } : {}),
                 ...(!isEmptyFacets(b.attributes.facets) ? { facets: b.attributes.facets } : {}),
+                ...(b.attributes.group ? { group: b.attributes.group } : {}),
             }));
 
             const normalize = (opts) => (opts || []).map(o => ({
@@ -201,7 +204,8 @@ registerBlockType(blockMetadata.name, {
                 color:      o.color || '',
                 image:      { id: o.image?.id ?? null, url: o.image?.url || '', alt: o.image?.alt || '' },
                 description: o.description || '',
-                facets:     isEmptyFacets(o.facets) ? {} : o.facets
+                facets:     isEmptyFacets(o.facets) ? {} : o.facets,
+                group:      o.group || '',
             }));
             const newOptionsJson     = JSON.stringify(normalize(newOptions));
             const currentOptionsJson = JSON.stringify(normalize(attributes.options));

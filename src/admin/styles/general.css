@@ -1849,3 +1849,43 @@ body {
     margin-top: 4px;
     color: var(--craftforms-slate-500, #64748b);
 }
+
+/* A Repeater's answers in a submission: one block per row (RepeaterRows). */
+.craftforms-admin-repeater-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-3);
+    white-space: normal;
+}
+
+.craftforms-admin-repeater-row {
+    padding: var(--craftforms-space-3);
+    border: 1px solid var(--craftforms-slate-200);
+    border-radius: 6px;
+}
+
+.craftforms-admin-repeater-row__title {
+    margin-bottom: var(--craftforms-space-2);
+    font-weight: 600;
+}
+
+.craftforms-admin-repeater-row__fields {
+    display: grid;
+    grid-template-columns: minmax(110px, max-content) 1fr;
+    gap: 4px var(--craftforms-space-4);
+    margin: 0;
+}
+
+.craftforms-admin-repeater-row__field {
+    display: contents;
+}
+
+.craftforms-admin-repeater-row__field dt {
+    color: var(--craftforms-slate-500);
+}
+
+.craftforms-admin-repeater-row__field dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}

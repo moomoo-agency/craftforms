@@ -17,6 +17,12 @@ const FORM_TAGS = [
     { value: '{{form.price_excl_tax}}', label: __('Price excl. tax', 'craftforms'), category: 'price' },
     { value: '{{form.tax_amount}}',     label: __('Tax amount', 'craftforms'),     category: 'price' },
     { value: '{{form.price_suffix}}',   label: __('Price suffix (WC)', 'craftforms'), category: 'price' },
+    { value: '{{form.subtotal}}',       label: __('Price before coupon', 'craftforms'), category: 'price' },
+    { value: '{{form.discount}}',       label: __('Coupon discount', 'craftforms'), category: 'price' },
+    { value: '{{form.coupon_code}}',    label: __('Coupon code', 'craftforms'),    category: 'price' },
+    { value: '{{form.due_now}}',        label: __('Due now (deposit or full price)', 'craftforms'), category: 'price' },
+    { value: '{{form.deposit}}',        label: __('Deposit', 'craftforms'),        category: 'price' },
+    { value: '{{form.balance}}',        label: __('Balance due later', 'craftforms'), category: 'price' },
 ];
 
 // Resolved once, server-side, when the page renders (Merge_Tags::apply() over the whole

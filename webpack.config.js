@@ -18,7 +18,9 @@ const PRO_EDITOR_ENTRIES = {
 
 // A PRO compilation's own name for its chunk loader, so its lazily loaded chunks
 // never collide with a free compilation's chunks of the same number on one page.
-const proOutput = (name) => ({ ...outputConfig, clean: false, uniqueName: name, chunkLoadingGlobal: 'webpackChunk' + name });
+// Lazy chunks of PRO compilations go under build/pro/ too, so `@fs_premium_only` strips them
+// (2.5's owner calendar is the first: a lazy chunk of the Rentals page plus a split vendor chunk).
+const proOutput = (name) => ({ ...outputConfig, clean: false, uniqueName: name, chunkLoadingGlobal: 'webpackChunk' + name, chunkFilename: 'pro/chunks/[name].js' });
 
 // Images and fonts a PRO compilation imports go under pro/ too (wp-scripts names them
 // images/… and fonts/… per rule), so `@fs_premium_only` strips them with the code.
@@ -132,6 +134,8 @@ const ADMIN = splitEntries('admin', {
         'admin/work-bookings': './src/admin/work/bookings/index.js',
         'admin/work-rentals': './src/admin/work/rentals/index.js',
         'admin/work-orders': './src/admin/work/orders/index.js',
+        'admin/work-quotes': './src/admin/work/quotes/index.js',
+        'admin/work-members': './src/admin/work/members/index.js',
         'admin/work-products': './src/admin/work/products/index.js',
         'admin/views': './src/admin/views/index.js',
         'admin/submissions': './src/admin/submissions.js',

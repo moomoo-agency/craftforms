@@ -11,6 +11,7 @@ const RULE_LABELS = {
     minlength: __('Too short (min length)', 'craftforms'),
     maxlength: __('Too long (max length)', 'craftforms'),
     pattern:   __('Doesn’t match pattern', 'craftforms'),
+    match:     __('Doesn’t match the other field (Confirm email)', 'craftforms'),
     min:       __('Below minimum value', 'craftforms'),
     max:       __('Above maximum value', 'craftforms'),
     required_choice: __('Required (radio, checkboxes, file upload)', 'craftforms'),
@@ -23,7 +24,7 @@ const RULE_LABELS = {
 
 // Order the rules render in, regardless of what order the API returns them in.
 const RULE_ORDER = [
-    'required', 'email', 'url', 'phone', 'minlength', 'maxlength', 'pattern', 'min', 'max',
+    'required', 'email', 'url', 'phone', 'minlength', 'maxlength', 'pattern', 'match', 'min', 'max',
     'required_choice', 'minselected', 'maxselected', 'filetypes', 'maxsize', 'maxfiles',
 ];
 

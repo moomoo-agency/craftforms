@@ -53,6 +53,8 @@ export const api = {
 	exportReservations: ( group, q, span = null ) => request( `${ cfg.reservationsUrl }/export?group=${ group }&q=${ encodeURIComponent( q ) }${ span ? `&from=${ span.from }&to=${ span.to }` : '' }` ),
 	noshow: ( id, undo = false ) => request( cfg.noshowUrl, { method: 'POST', body: JSON.stringify( { id, undo } ) } ),
 	markPaid: ( id ) => request( `${ cfg.ordersUrl }/${ id }/status`, { method: 'PATCH', body: JSON.stringify( { status: 'paid' } ) } ),
+	// Deposits (2.5): the rest of the price was taken in person.
+	markBalancePaid: ( id, method = 'other' ) => request( `${ cfg.ordersUrl }/${ id }/balance`, { method: 'POST', body: JSON.stringify( { method } ) } ),
 	addRoom: ( name, nightlyRate ) => request( cfg.roomsUrl, { method: 'POST', body: JSON.stringify( nightlyRate === '' || nightlyRate == null ? { name } : { name, nightlyRate: Number( nightlyRate ) } ) } ),
 	updateRoom: ( id, patch ) => request( `${ cfg.roomsUrl }/${ id }`, { method: 'POST', body: JSON.stringify( patch ) } ),
 	block: ( room, from, nights, note = '', unblock = false ) =>
@@ -65,7 +67,8 @@ export const api = {
 	saveNote: ( email, note ) => request( `${ cfg.guestsUrl }/note`, { method: 'POST', body: JSON.stringify( { email, note } ) } ),
 	// The plugin's own order routes.
 	saveDetails: ( id, guests, note ) => request( cfg.detailsUrl, { method: 'POST', body: JSON.stringify( { id, guests, note } ) } ),
-	tellGuest: ( id, what ) => request( cfg.tellUrl, { method: 'POST', body: JSON.stringify( { id, what } ) } ),
+	// msg (2.5): { subject, body, save } when the owner edited the email (TellMessage).
+	tellGuest: ( id, what, msg = null ) => request( cfg.tellUrl, { method: 'POST', body: JSON.stringify( { id, what, ...( msg || {} ) } ) } ),
 	moveBooking: ( id, room, from, to, total ) => request( cfg.moveUrl, { method: 'POST', body: JSON.stringify( total == null ? { id, room, from, to } : { id, room, from, to, total } ) } ),
 	addBooking: ( payload ) => request( `${ cfg.ordersUrl }/booking`, { method: 'POST', body: JSON.stringify( payload ) } ),
 	confirm: ( id ) => request( `${ cfg.ordersUrl }/${ id }/status`, { method: 'PATCH', body: JSON.stringify( { status: 'confirmed' } ) } ),

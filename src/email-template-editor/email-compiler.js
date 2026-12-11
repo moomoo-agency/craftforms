@@ -606,6 +606,61 @@ class EmailCompiler {
      * @returns {Promise<Object>} { success: boolean, html?: string, error?: string }
      */
     async compile() {
+        // A block left in "Edit as HTML" shows a textarea on the canvas and keeps its
+        // real markup in a hidden (display:none) copy, so compiling then sends the
+        // block invisible: a button vanished from the email. Show such blocks
+        // visually while compiling, then put them back as the author left them.
+        const htmlBlocks = this.blocksInHtmlMode();
+        if (!htmlBlocks.length) {
+            return this.compileCanvas();
+        }
+        const { toggleBlockMode } = window.wp.data.dispatch('core/block-editor');
+        htmlBlocks.forEach(id => toggleBlockMode(id));
+        try {
+            await this.waitForVisualCanvas();
+            return await this.compileCanvas();
+        } finally {
+            htmlBlocks.forEach(id => toggleBlockMode(id));
+        }
+    }
+
+    /**
+     * Client ids of blocks shown as HTML ("Edit as HTML") in the editor.
+     * @returns {string[]}
+     */
+    blocksInHtmlMode() {
+        const editor = window.wp?.data?.select('core/block-editor');
+        if (!editor?.getClientIdsWithDescendants || !editor.getBlockMode) {
+            return [];
+        }
+        return editor.getClientIdsWithDescendants().filter(id => editor.getBlockMode(id) === 'html');
+    }
+
+    /**
+     * Wait until the canvas no longer shows an HTML textarea (React re-render), at most ~1 s.
+     */
+    async waitForVisualCanvas() {
+        const frame = () => new Promise(resolve => (window.requestAnimationFrame || setTimeout)(resolve));
+        for (let i = 0; i < 60; i++) {
+            await frame();
+            let doc;
+            try {
+                doc = this.detectEditorMode().document;
+            } catch (e) {
+                return;
+            }
+            if (!doc.querySelector('.block-editor-block-list__block-html-textarea')) {
+                await frame();
+                return;
+            }
+        }
+    }
+
+    /**
+     * Compile what the canvas shows.
+     * @returns {Promise<Object>} { success: boolean, html?: string, error?: string }
+     */
+    async compileCanvas() {
         try {
             // Step 1: Detect editor mode
             const { mode, document: editorDoc } = this.detectEditorMode();
@@ -621,10 +676,17 @@ class EmailCompiler {
             // would be lost on compile. PdfCompiler re-applies it so the PDF can
             // embed/match the editor font (email ignores this — see normalizeFonts).
             try {
-                this._rootFontFamily =
-                    (window.getComputedStyle(contentElement).getPropertyValue('font-family') || '').trim();
+                const rootStyle = window.getComputedStyle(contentElement);
+                this._rootFontFamily = (rootStyle.getPropertyValue('font-family') || '').trim();
+                // PdfCompiler also keeps the base size, line height and text colour:
+                // a paragraph without its own size would otherwise get the PDF's
+                // default (smaller than a "small" preset next to it).
+                this._rootFontSize   = (rootStyle.getPropertyValue('font-size') || '').trim();
+                this._rootLineHeight = (rootStyle.getPropertyValue('line-height') || '').trim();
+                this._rootColor      = (rootStyle.getPropertyValue('color') || '').trim();
             } catch (e) {
                 this._rootFontFamily = '';
+                this._rootFontSize = this._rootLineHeight = this._rootColor = '';
             }
 
             // Step 3: Get all stylesheets from editor document (before cloning)

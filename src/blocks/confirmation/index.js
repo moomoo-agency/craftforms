@@ -1,8 +1,9 @@
 import { registerBlockType, getBlockTypes } from '@wordpress/blocks';
 import { useBlockProps, useInnerBlocksProps, InnerBlocks, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, ToggleControl, TextControl, Button, Notice } from '@wordpress/components';
-import { useSelect } from '@wordpress/data';
-import { useState, useMemo } from '@wordpress/element';
+import { useSelect, useDispatch, select as selectStore } from '@wordpress/data';
+import { useState, useMemo, useEffect } from '@wordpress/element';
+import { store as noticesStore } from '@wordpress/notices';
 import { chevronUp, chevronDown } from '@wordpress/icons';
 import { __ } from '@wordpress/i18n';
 
@@ -22,9 +23,36 @@ const ALLOWED_CRAFTFORMS = ['craftforms/all-form-data', 'craftforms/qr-barcode']
 registerBlockType(blockMetadata.name, {
     ...translateBlockMetadata(blockMetadata),
     icon: { src: ICON },
-    edit({ attributes, setAttributes }) {
+    edit({ attributes, setAttributes, clientId }) {
         const { againButton, againLabel } = attributes;
         const [collapsed, setCollapsed] = useState(false);
+
+        // The message replaces the form's own children, so it must sit directly in
+        // the form block. It can be picked from the inserter anywhere (inside a Group,
+        // Columns or Step too); dropped elsewhere, it moves itself to the form's end.
+        const { rootId, formId } = useSelect((select) => {
+            const be = select('core/block-editor');
+            const form = be.getBlocks().find(b => b.name === 'craftforms/form');
+            return {
+                rootId: be.getBlockRootClientId(clientId),
+                formId: form ? form.clientId : null,
+            };
+        }, [clientId]);
+        const { moveBlockToPosition } = useDispatch('core/block-editor');
+        const { createInfoNotice } = useDispatch(noticesStore);
+        useEffect(() => {
+            if (!formId || rootId === formId) return;
+            // Read the live tree: a second run from a stale render would move it twice
+            // and list it twice in the form.
+            const be = selectStore('core/block-editor');
+            const liveRoot = be.getBlockRootClientId(clientId);
+            if (liveRoot === null || liveRoot === formId) return;
+            moveBlockToPosition(clientId, liveRoot || '', formId, be.getBlockOrder(formId).length);
+            createInfoNotice(__('The Confirmation is placed directly in the form, at its end: it replaces the whole form after sending.', 'craftforms'), {
+                type: 'snackbar',
+                id: 'craftforms-confirmation-moved',
+            });
+        }, [rootId, formId]); // eslint-disable-line react-hooks/exhaustive-deps
         // Same rule as the form's After Submission panel: a Redirect URL wins.
         const afterSubmit = useSelect((select) => {
             const meta = select('core/editor')?.getEditedPostAttribute('meta')?._craftforms_form_meta;

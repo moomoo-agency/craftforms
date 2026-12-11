@@ -19,6 +19,7 @@ import FULL_WIDTH_BUTTON_STYLE from '../shared/full-width-button-style';
 import TemplatePreviewModal from '../shared/template-preview-modal';
 import useTemplateForm from '../shared/use-template-form';
 import Translations from '../form-editor/functionalities/Translations';
+import registerButtonLinkPanel from './button-link-panel';
 
 // Quiet, email-safe backgrounds; any other colour is one click away in the
 // palette's custom picker.
@@ -48,6 +49,13 @@ const EMAIL_SITE_WIDE_GROUPS = [
 ].filter(Boolean);
 const EMAIL_CUSTOM_NAMESPACES = CUSTOM_NAMESPACE_OPTIONS.submitAction;
 const LINKED_FORM_META_KEY = '_craftforms_linked_form_id';
+
+// Buttons: a Link panel that takes tags (the core link box refuses {{…}}).
+registerButtonLinkPanel('craftforms_email', () => {
+    const { formId } = useTemplateForm('email', LINKED_FORM_META_KEY);
+    const { groups } = useConnectedFormTokens(formId);
+    return { groups: [...groups, ...EMAIL_SITE_WIDE_GROUPS], customNamespaces: EMAIL_CUSTOM_NAMESPACES };
+});
 
 /**
  * Headless compile flag, read once at load. The frame name is what the setup wizard
@@ -428,7 +436,7 @@ const EmailTemplateEditor = () => {
                             />
                         </span>
                     }
-                    type="email"
+                    type="text"
                     value={safeMeta._craftforms_template_recipient || ''}
                     onChange={(value) => {
                         editPost({
@@ -436,7 +444,7 @@ const EmailTemplateEditor = () => {
                         });
                     }}
                     placeholder={__('e.g., admin@example.com', 'craftforms')}
-                    help={__('You can use a tag like {{field.email}}.', 'craftforms')}
+                    help={__('One address or several, separated by commas or semicolons. Tags work too, for example: office@example.com, {{site.admin_email}}', 'craftforms')}
                 />
 
                 <TextControl

@@ -12,6 +12,7 @@ import FieldFilters from '../FieldFilters';
 import { getPageIndexAfterDelete } from '../../helpers/pagination';
 import { hasFiles } from '../../helpers/fileFieldLinks';
 import FileLinks from '../FileLinks';
+import RepeaterRows, { isRepeaterEntry } from '../RepeaterRows';
 import Modal from '../Modal';
 import { InfoIcon } from '../Icons';
 import DetailsSection from '../DetailsSection';
@@ -1023,9 +1024,11 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
                                             <dd className="craftforms-admin-submission__field-value">
                                                 {/* file-field entries carry a download url — one file or a
                                                     list of them. See helpers/fileFieldLinks. */}
-                                                {hasFiles(fieldData?.value)
-                                                    ? <FileLinks value={fieldData.value} thumbnails />
-                                                    : displayValue
+                                                {isRepeaterEntry(fieldData)
+                                                    ? <RepeaterRows entry={fieldData} thumbnails />
+                                                    : hasFiles(fieldData?.value)
+                                                        ? <FileLinks value={fieldData.value} thumbnails />
+                                                        : displayValue
                                                 }
                                                 {/* Consent field: what the visitor agreed to, word for word
                                                     (Consent_Field::record()), so the proof is readable here. */}

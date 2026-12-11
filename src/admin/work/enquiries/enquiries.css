@@ -171,3 +171,12 @@
 .craftforms-work .cfe-people-stats summary { cursor: pointer; width: max-content; }
 .craftforms-work .cfe-people-stats .cfr-table { margin-top: var(--space-2); max-width: 44rem; background: var(--craftforms-work-surface); border: 1px solid var(--craftforms-work-border); border-radius: var(--craftforms-work-radius-sm); }
 .craftforms-work .cfe-people-stats tbody tr + tr { border-top: 1px solid var(--craftforms-work-border); }
+
+/* Files and Repeater rows in an enquiry's answers. */
+.cfe-file { display: block; }
+.cfe-rep-rows { display: flex; flex-direction: column; gap: 10px; }
+.cfe-rep-row { display: grid; grid-template-columns: minmax(90px, max-content) 1fr; gap: 2px 12px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 6px; }
+.cfe-rep-title { grid-column: 1 / -1; margin-bottom: 4px; }
+.cfe-rep-field { display: contents; }
+.cfe-rep-field > span:last-child { overflow-wrap: anywhere; }
+.cfe-rep-label { color: var(--craftforms-work-text-muted, #64748b); }

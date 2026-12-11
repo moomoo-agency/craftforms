@@ -1,0 +1,35 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "craftforms/coupon",
+    "title": "Coupon",
+    "description": "A discount code field with an Apply button. The code is checked on the server against the form's catalog item, and the discount is taken off the price before payment. Coupons are made under CraftForms → Catalog → Coupons.",
+    "category": "craftforms",
+    "keywords": ["coupon", "discount", "promo code", "voucher"],
+    "attributes": {
+        "label": {
+            "role": "content",
+            "type": "string",
+            "default": "Discount code"
+        },
+        "placeholder": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonText": {
+            "type": "string",
+            "default": "Apply"
+        }
+    },
+    "supports": {
+        "html": false,
+        "spacing": {
+            "margin": true
+        }
+    },
+    "editorScript": "craftforms-blocks",
+    "viewScript": "file:../../webcomponents/craftforms-coupon.js",
+    "viewStyle": "file:../../webcomponents/css/craftforms-coupon.css",
+    "editorStyle": "file:../../webcomponents/css/craftforms-coupon.css",
+    "textdomain": "craftforms"
+}

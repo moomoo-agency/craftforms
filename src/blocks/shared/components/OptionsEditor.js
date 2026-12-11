@@ -86,6 +86,9 @@ const OptionSummary = ({ option, index, isOpen, optionStyle, withChecked, onTogg
             {withChecked && option.checked && (
                 <span className="cf-opt-row__tag">{__('Checked', 'craftforms')}</span>
             )}
+            {option.group && (
+                <span className="cf-opt-row__tag">{option.group}</span>
+            )}
             {hasPrice(option.price) && (
                 <span className="cf-opt-row__price">{formatPriceNumber(option.price)}</span>
             )}
@@ -160,7 +163,7 @@ const ImageField = ({ option, index, onChange }) => (
 /**
  * The expanded editor for one option.
  */
-const OptionFields = ({ option, index, onChange, onLabelChange, onValueChange, onLabelBlur, withChecked, optionStyle, facets, onDelete }) => (
+const OptionFields = ({ option, index, onChange, onLabelChange, onValueChange, onLabelBlur, withChecked, optionStyle, facets, onDelete, withGroups = false }) => (
     <div className="cf-opt-row__body">
         <TextControl
             label={__('Label', 'craftforms')}
@@ -179,6 +182,15 @@ const OptionFields = ({ option, index, onChange, onLabelChange, onValueChange, o
             help={__('Saved with the submission. Filled in from the label until you change it.', 'craftforms')}
             __nextHasNoMarginBottom
         />
+        {withGroups && (
+            <TextControl
+                label={__('Group', 'craftforms')}
+                value={option.group || ''}
+                onChange={(value) => onChange(index, 'group', value)}
+                help={__('Options with the same group, one after another, are listed under it as a heading. Leave empty for no group.', 'craftforms')}
+                __nextHasNoMarginBottom
+            />
+        )}
         {withChecked && (
             <ToggleControl
                 label={__('Checked by default', 'craftforms')}
@@ -241,13 +253,13 @@ const OptionFields = ({ option, index, onChange, onLabelChange, onValueChange, o
  *
  * @param {Array}    options      Current options array
  * @param {Function} onChange     Called with the updated options array
- * @param {boolean}  withChecked  Show "Checked by default" toggle (for checkboxes field)
+ * @param {boolean}  withChecked  Show "Checked by default" toggle (checkboxes; radio maps it to defaultValue)
  * @param {string}   optionStyle  Current option style ('default' | 'card' | 'color' | 'image' | 'text')
  * @param {Array}    facets       Filter & Search facets [{key, label}] — one value input per option each
  * @param {Function} onGenerate   Optional: receives {options, facets, optionStyle, sync} from "Generate from
  *                                products…" (shown only on PRO + WooCommerce)
  */
-const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyle = 'default', facets = [], onGenerate, plainList = false }) => {
+const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyle = 'default', facets = [], onGenerate, plainList = false, withGroups = false }) => {
     const canGenerate = !!onGenerate && !!window.craftformsBlocksData?.features;
     const keysRef = useRowKeys(options);
     const freshRef = useRef(new Set());
@@ -453,6 +465,7 @@ const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyl
                                         withChecked={withChecked}
                                         optionStyle={optionStyle}
                                         facets={facets}
+                                        withGroups={withGroups}
                                         onDelete={deleteOption}
                                     />
                                 )}
@@ -497,6 +510,7 @@ const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyl
                 <OptionsTableModal
                     options={options}
                     withChecked={withChecked}
+                    withGroups={withGroups}
                     optionStyle={optionStyle}
                     facets={facets}
                     onClose={closeTable}

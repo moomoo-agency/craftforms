@@ -10,7 +10,7 @@
  * edited in place. There is no per-rule save: edits flow to the parent's list at once
  * and the parent's own Save (modal footer, product Update) is the only save.
  */
-import { useState, useEffect, useRef, Fragment } from '@wordpress/element';
+import { useState, useEffect, useRef, useMemo, Fragment } from '@wordpress/element';
 import { findCircularFieldRefs } from '../../blocks/shared/utils/smart-variable-guard';
 import {
     MODE_FORM, CHIP_OPERATORS, VALUE_HIDDEN_OPERATORS, NUMERIC_OPERATORS, VALUE_OPERATORS, CONTAINS_OPERATORS,
@@ -301,15 +301,15 @@ function smartVarChoices(smartVariables) {
     }));
 }
 
-function ConditionRow({ condition, index, total, fields, smartVars, mode, showErrors, problemKeys, onChange, onRemove }) {
+function ConditionRow({ condition, index, total, fields, smartVars, systemFields = [], mode, showErrors, problemKeys, onChange, onRemove }) {
     const { field, operator, value, values = [], valueSource = 'value', valueField = '' } = condition;
-    const all = [...fields, ...smartVars];
+    const all = [...fields, ...smartVars, ...systemFields];
     const fieldObj = all.find((f) => f.name === field);
     const hasOptions = (fieldObj?.options?.length || 0) > 0;
     const isChip = CHIP_OPERATORS.includes(operator);
     const hideValue = VALUE_HIDDEN_OPERATORS.includes(operator);
     const isNumeric = NUMERIC_OPERATORS.includes(operator);
-    const canCompareField = mode === MODE_FORM && VALUE_OPERATORS.includes(operator);
+    const canCompareField = mode === MODE_FORM && VALUE_OPERATORS.includes(operator) && !fieldObj?.isSystem;
     const invalid = showErrors && problemKeys.has(`condition-${condition.id || index}`);
     const n = index + 1;
 
@@ -320,6 +320,11 @@ function ConditionRow({ condition, index, total, fields, smartVars, mode, showEr
     const setField = (val) => {
         const next = all.find((f) => f.name === val);
         const nextHasOptions = (next?.options?.length || 0) > 0;
+        if (next?.isSystem) {
+            // Request type: "is A quote request" straight away.
+            onChange({ ...condition, field: val, operator: 'equals', ...reset, value: String(next.options[0]?.value ?? '') });
+            return;
+        }
         onChange({ ...condition, field: val, operator: nextHasOptions ? 'one-of' : 'equals', ...reset });
     };
 
@@ -398,7 +403,10 @@ function ConditionRow({ condition, index, total, fields, smartVars, mode, showEr
                         ...(field && !fieldObj ? [{ value: field, label: missingLabel(field) }] : []),
                         ...fieldChoices(fields),
                     ]}
-                    groups={[{ label: __('Smart variables', 'craftforms'), options: smartVars.map((v) => ({ value: v.name, label: v.label })) }]}
+                    groups={[
+                        { label: __('Smart variables', 'craftforms'), options: smartVars.map((v) => ({ value: v.name, label: v.label })) },
+                        { label: __('Where the form is placed', 'craftforms'), options: systemFields.map((f) => ({ value: f.name, label: f.label })) },
+                    ]}
                     onChange={setField}
                 />
                 {field && (
@@ -448,7 +456,7 @@ function ConditionRow({ condition, index, total, fields, smartVars, mode, showEr
  * @param {string}   props.conditionLogic 'and' | 'or'
  * @param {Function} props.onChange       ({ conditions, conditionLogic }) => void
  */
-export function ConditionsEditor({ conditions, conditionLogic, onChange, fields, smartVariables = [], mode = MODE_FORM, showErrors = false, problemKeys = new Set(), lead }) {
+export function ConditionsEditor({ conditions, conditionLogic, onChange, fields, smartVariables = [], systemFields = [], mode = MODE_FORM, showErrors = false, problemKeys = new Set(), lead }) {
     const smartVars = smartVarChoices(smartVariables);
     const listRef = useRef(null);
 
@@ -494,6 +502,7 @@ export function ConditionsEditor({ conditions, conditionLogic, onChange, fields,
                         total={conditions.length}
                         fields={fields}
                         smartVars={smartVars}
+                        systemFields={systemFields}
                         mode={mode}
                         showErrors={showErrors}
                         problemKeys={problemKeys}
@@ -512,7 +521,7 @@ export function ConditionsEditor({ conditions, conditionLogic, onChange, fields,
 
 // ── One rule, edited in place ───────────────────────────────────────────────
 
-function RuleBody({ draft, mode, fields, smartVariables, showErrors, problems, onChange }) {
+function RuleBody({ draft, mode, fields, targetFields = fields, smartVariables, systemFields = [], showErrors, problems, onChange }) {
     const { action, targets, cssSelector, targetField, targetOptions, message } = draft;
     const problemKeys = new Set(problems.map((p) => p.key));
     const targetInvalid = showErrors && problemKeys.has('target');
@@ -585,7 +594,7 @@ function RuleBody({ draft, mode, fields, smartVariables, showErrors, problems, o
                 hint={bare
                     /* translators: 1: what was typed, 2: as a class, 3: as an id */
                     ? sprintf(__('“%1$s” matches no element. For a class type %2$s, for an id %3$s.', 'craftforms'), bare, `.${bare}`, `#${bare}`)
-                    : __('A class starts with a dot (.delivery), an id with # (#delivery): add it to a Group block under Advanced → Additional CSS class or HTML anchor. Fields inside a hidden element aren’t sent and aren’t required.', 'craftforms')}
+                    : __('A class starts with a dot (.delivery), an id with # (#delivery): add it to a Group block under Advanced → Additional CSS class or HTML anchor. Fields inside a hidden element aren’t sent and aren’t required. To hide a group of fields, a Section block is simpler: pick it under Target Fields.', 'craftforms')}
                 onChange={(v) => set({ cssSelector: v })}
             />
         );
@@ -624,8 +633,8 @@ function RuleBody({ draft, mode, fields, smartVariables, showErrors, problems, o
                 <ChipPicker
                     label={__('Target Fields', 'craftforms')}
                     options={[
-                        ...fieldChoices(fields),
-                        ...targets.filter((t) => !fields.some((f) => f.name === t)).map((t) => ({ value: t, label: missingLabel(t) })),
+                        ...fieldChoices(targetFields),
+                        ...targets.filter((t) => !targetFields.some((f) => f.name === t)).map((t) => ({ value: t, label: missingLabel(t) })),
                     ]}
                     selected={targets}
                     invalid={targetInvalid}
@@ -650,6 +659,7 @@ function RuleBody({ draft, mode, fields, smartVariables, showErrors, problems, o
                 conditionLogic={draft.conditionLogic}
                 fields={fields}
                 smartVariables={smartVariables}
+                systemFields={systemFields}
                 mode={mode}
                 showErrors={showErrors}
                 problemKeys={problemKeys}
@@ -690,10 +700,19 @@ function RuleBody({ draft, mode, fields, smartVariables, showErrors, problems, o
  * @param {string}   props.mode           'form' | 'wc'
  * @param {Array}    props.fields         Form fields ({ name, label, type, options }).
  * @param {Array}    props.smartVariables Smart variables usable as condition fields.
+ * @param {Array}    props.systemFields   Values the placement sets, usable as condition fields
+ *                                        only ({ name, label, options, isSystem: true }).
  * @param {boolean}  props.showErrors     Show every rule's problems (after a save attempt).
  * @param {Array}    props.openIds        Rule ids to open (e.g. a rule just added).
  */
-export function RuleList({ rules, onChange, mode = MODE_FORM, fields = [], smartVariables = [], showErrors = false, openIds = [], emptyText }) {
+export function RuleList({ rules, onChange, mode = MODE_FORM, fields = [], sections = [], smartVariables = [], systemFields = [], showErrors = false, openIds = [], emptyText }) {
+    // What Show/Hide/Enable/Disable can target: the fields, then the form's sections
+    // ("section:<name>"), which cover every field inside them.
+    const targetFields = useMemo(() => [
+        ...fields,
+        /* translators: %s: section heading or name */
+        ...sections.map((sec) => ({ name: `section:${sec.name}`, label: sprintf(__('Section: %s', 'craftforms'), sec.label || sec.name) })),
+    ], [fields, sections]);
     const [open, setOpen] = useState(() => new Set(openIds));
     const [drafts, setDrafts] = useState({});
     const [touched, setTouched] = useState(() => new Set());
@@ -813,7 +832,7 @@ export function RuleList({ rules, onChange, mode = MODE_FORM, fields = [], smart
                             <div className="cf-rules-item__head">
                                 <span className="cf-rules-item__num" aria-hidden="true">{n}</span>
                                 <div className="cf-rules-item__sentence">
-                                    <RuleSentence rule={isOpen ? serializeRule(draft, mode) : rule} fields={fields} mode={mode} />
+                                    <RuleSentence rule={isOpen ? serializeRule(draft, mode) : rule} fields={[...targetFields, ...systemFields]} mode={mode} />
                                 </div>
                                 {incomplete && (
                                     <span className="cf-rules-badge">
@@ -852,7 +871,9 @@ export function RuleList({ rules, onChange, mode = MODE_FORM, fields = [], smart
                                         draft={draft}
                                         mode={mode}
                                         fields={fields}
+                                        targetFields={targetFields}
                                         smartVariables={smartVariables}
+                                        systemFields={systemFields}
                                         showErrors={reveal}
                                         problems={problems}
                                         onChange={(next) => edit(i, next)}

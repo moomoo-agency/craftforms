@@ -1,6 +1,6 @@
 import { registerPlugin } from '@wordpress/plugins';
 import { PluginDocumentSettingPanel } from '@wordpress/edit-post';
-import { TextareaControl, Button, Spinner, ToggleControl, TextControl, CheckboxControl, Notice } from '@wordpress/components';
+import { TextareaControl, Button, Spinner, ToggleControl, TextControl, CheckboxControl, Notice, SelectControl } from '@wordpress/components';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 import { useMemo, useState, useEffect, useRef } from '@wordpress/element';
@@ -26,6 +26,7 @@ import FormPreviewMenuItem from './FormPreviewMenuItem';
 import { describeAfterSubmit, afterSubmitFacts } from '../shared/after-submit';
 import './form-editor.css';
 import FULL_WIDTH_BUTTON_STYLE from '../shared/full-width-button-style';
+import { getRoleChoices } from '../blocks/shared/components/RoleRulesEditor';
 
 /** The After Submission rule in words (shared/after-submit.js), kept next to its settings. */
 function AfterSubmitSummary({ formMeta }) {
@@ -36,6 +37,58 @@ function AfterSubmitSummary({ formMeta }) {
             <p className="cf-after-submit__summary">{text}</p>
             {warning && (
                 <Notice status="warning" isDismissible={false}>{warning}</Notice>
+            )}
+        </>
+    );
+}
+
+/** The form's "Who can send this form" (Form_Access on the server). */
+function AccessSettings({ access, onChange }) {
+    const who = access.who || 'everyone';
+    const roles = Array.isArray(access.roles) ? access.roles : [];
+    const set = patch => onChange({ ...access, ...patch });
+    // Real roles only: the pseudo-roles (@guest, @logged_in) are the options above.
+    const roleChoices = getRoleChoices().filter(r => !String(r.value).startsWith('@'));
+    return (
+        <>
+            <SelectControl
+                __next40pxDefaultSize
+                __nextHasNoMarginBottom
+                label={__('Who can send it', 'craftforms')}
+                value={who}
+                options={[
+                    { label: __('Everyone', 'craftforms'), value: 'everyone' },
+                    { label: __('Logged-in users', 'craftforms'), value: 'logged_in' },
+                    { label: __('Logged-in users with these roles', 'craftforms'), value: 'roles' },
+                ]}
+                onChange={value => set({ who: value })}
+                help={__('Checked on the server for every submit. Others see a message in place of the form, with a Log in link for guests.', 'craftforms')}
+            />
+            {who === 'roles' && (
+                <div style={{ marginTop: 12, display: 'grid', gap: 8 }}>
+                    {roleChoices.map(r => (
+                        <CheckboxControl
+                            key={r.value}
+                            __nextHasNoMarginBottom
+                            label={r.label}
+                            checked={roles.includes(r.value)}
+                            onChange={checked => set({ roles: checked ? [...roles, r.value] : roles.filter(x => x !== r.value) })}
+                        />
+                    ))}
+                    {!roles.length && (
+                        <Notice status="warning" isDismissible={false}>{__('Choose at least one role, or nobody can send the form.', 'craftforms')}</Notice>
+                    )}
+                </div>
+            )}
+            {who !== 'everyone' && (
+                <TextControl
+                    __next40pxDefaultSize
+                    __nextHasNoMarginBottom
+                    label={__('Message for everyone else', 'craftforms')}
+                    placeholder={__('Please log in to use this form.', 'craftforms')}
+                    value={access.message || ''}
+                    onChange={value => set({ message: value })}
+                />
             )}
         </>
     );
@@ -76,7 +129,7 @@ const sanitizeRestName = (value) => {
 };
 
 const FormEditor = () => {
-    const { formMeta, craftformsFormUuid, postType, formFields, postId } = useSelect((select) => {
+    const { formMeta, craftformsFormUuid, postType, formFields, formSections, postId } = useSelect((select) => {
         const { getEditedPostAttribute, getCurrentPostType, getCurrentPostId } = select('core/editor');
         const postMeta = getEditedPostAttribute('meta');
 
@@ -113,9 +166,14 @@ const FormEditor = () => {
         'craftforms/consent-field',
         ];
         const discovered = [];
+        // Sections (craftforms/section): Field Conditions can target them as a whole.
         // `repeater`: the Repeater a field sits in ({ name, label }); Field Conditions
         // check such a field row by row.
+        const sections = [];
         const walk = (blockList, repeater = null) => blockList.forEach(block => {
+            if (block.name === 'craftforms/section' && block.attributes.name) {
+                sections.push({ name: block.attributes.name, label: block.attributes.legend || block.attributes.name });
+            }
             if (fieldTypes.includes(block.name) && block.attributes.name) {
                 discovered.push({
                     repeater,
@@ -147,6 +205,7 @@ const FormEditor = () => {
             craftformsFormUuid: window.craftformsFormUuid || postMeta?._craftforms_form_uuid || '',
             postType: getCurrentPostType(),
             formFields: dedupeFieldsByName(discovered),
+            formSections: sections,
             postId: getCurrentPostId()
         };
     }, []);
@@ -303,6 +362,14 @@ const FormEditor = () => {
         setEditingIndex(null);
     };
 
+    // On/off: an action that is off stays in the list and is skipped when the form is sent.
+    const handleToggleAction = (index) => {
+        const newActions = submitActions.map((action, i) => (
+            i === index ? { ...action, enabled: false === action.enabled } : action
+        ));
+        updateFormMeta('submitActions', newActions);
+    };
+
     const handleRemoveAction = (index) => {
         const newActions = submitActions.filter((_, i) => i !== index);
         // Reorder
@@ -358,6 +425,7 @@ const FormEditor = () => {
         editPost,
         updateFormMeta,
         formFields,
+        formSections,
         postId,
         onSaveSubmissionSettings: handleSaveSubmissionSettings,
     };
@@ -416,6 +484,7 @@ const FormEditor = () => {
                                         actionsSchema={actionsSchema}
                                         onEdit={() => handleEditAction(action, index)}
                                         onRemove={() => handleRemoveAction(index)}
+                                        onToggle={() => handleToggleAction(index)}
                                         onMoveUp={() => handleMoveAction(index, 'up')}
                                         onMoveDown={() => handleMoveAction(index, 'down')}
                                         canMoveUp={index > 0}
@@ -438,6 +507,18 @@ const FormEditor = () => {
                         <ProPanel name="flowPicker" {...proPanelProps} />
                     </>
                 )}
+            </PluginDocumentSettingPanel>
+
+            <PluginDocumentSettingPanel
+                name="craftforms-form-access"
+                title={__('Who can send this form', 'craftforms')}
+                className="craftforms-form-access-panel"
+                initialOpen={false}
+            >
+                <AccessSettings
+                    access={formMeta.access || {}}
+                    onChange={(value) => updateFormMeta('access', value)}
+                />
             </PluginDocumentSettingPanel>
 
             <PluginDocumentSettingPanel

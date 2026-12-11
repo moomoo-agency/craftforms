@@ -114,6 +114,13 @@
       "role": "content",
       "type": "string"
     },
+    "match": {
+      "type": "string"
+    },
+    "matchMessage": {
+      "role": "content",
+      "type": "string"
+    },
     "emailMessage": {
       "role": "content",
       "type": "string"

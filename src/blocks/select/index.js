@@ -5,6 +5,18 @@ import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import blockMetadata from './block.json';
 import { ReInitButton, SelectPanels, translateBlockMetadata } from '../shared';
 
+/** Options in a row with the same Group, as one part each (as the PHP render groups them). */
+const groupOptions = (options = []) => options.reduce((parts, option) => {
+    const group = String(option.group || '').trim();
+    const last = parts[parts.length - 1];
+    if (last && last.group === group) {
+        last.options.push(option);
+    } else {
+        parts.push({ group, options: [option] });
+    }
+    return parts;
+}, []);
+
 registerBlockType(blockMetadata.name, {
     ...translateBlockMetadata(blockMetadata),
     icon: {
@@ -31,10 +43,13 @@ registerBlockType(blockMetadata.name, {
                     {!attributes.defaultValue && (
                         <option value="">{attributes.placeholder || __('— Select —', 'craftforms')}</option>
                     )}
-                    {attributes.options.map((option, index) => (
-                        <option key={index} value={option.value}>
-                            {option.label}
-                        </option>
+                    {groupOptions(attributes.options).map((part, i) => (part.group
+                        ? (
+                            <optgroup key={i} label={part.group}>
+                                {part.options.map((option, index) => <option key={index} value={option.value}>{option.label}</option>)}
+                            </optgroup>
+                        )
+                        : part.options.map((option, index) => <option key={`${i}-${index}`} value={option.value}>{option.label}</option>)
                     ))}
                 </select>
             </>

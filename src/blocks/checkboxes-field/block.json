@@ -49,6 +49,7 @@
       "items": {
         "type": "object",
         "properties": {
+          "group": { "type": "string" },
           "label": {
             "type": "string"
           },

@@ -39,6 +39,10 @@
 	"dependencies": {
 		"@melloware/coloris": "^0.25.0",
 		"@tanstack/react-table": "8.21.3",
+		"@tiptap/core": "^3.35.1",
+		"@tiptap/extensions": "^3.35.1",
+		"@tiptap/pm": "^3.35.1",
+		"@tiptap/starter-kit": "^3.35.1",
 		"@xyflow/react": "^12.12.0",
 		"bwip-js": "^4.11.1",
 		"chartist": "^1.5.0",

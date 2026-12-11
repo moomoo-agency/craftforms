@@ -48,7 +48,7 @@ function parsePastedLines(text, usedValues) {
  * only the columns the file has, previews before applying, and never touches
  * images.
  */
-const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onClose, onSave }) => {
+const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onClose, onSave, withGroups = false }) => {
     const [draft, setDraft] = useState(() => options.map((o) => ({ ...o })));
     const [pasteOpen, setPasteOpen] = useState(false);
     const [pasteText, setPasteText] = useState('');
@@ -65,7 +65,7 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
 
     const showImage = optionStyle === 'image' || optionStyle === 'card';
     const showDescription = optionStyle === 'card';
-    const csvConfig = { facets, showImage, showDescription };
+    const csvConfig = { facets, showImage, showDescription, showGroup: withGroups };
 
     const renameValues = useMemo(() => (renameFacet ? facetValueCounts(draft, renameFacet) : []), [draft, renameFacet]);
     const renameCount = renameValues.find((v) => v.value === renameFrom)?.count || 0;
@@ -106,7 +106,7 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
     const csvPreview = useMemo(
         () => (csvImport ? applyCsvToOptions(csvImport.text, draft, csvConfig) : null),
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [csvImport, draft, facets, showImage, showDescription]
+        [csvImport, draft, facets, showImage, showDescription, withGroups]
     );
     const closeTool = () => {
         setTool(null);
@@ -319,6 +319,7 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
                                 <th scope="col" className="cf-opt-table__price">{__('Price', 'craftforms')}</th>
                                 {showImage && <th scope="col">{__('Image', 'craftforms')}</th>}
                                 {showDescription && <th scope="col">{__('Description', 'craftforms')}</th>}
+                                {withGroups && <th scope="col">{__('Group', 'craftforms')}</th>}
                                 {facets.map((facet) => <th scope="col" key={facet.key}>{facet.label || facet.key}</th>)}
                                 <th scope="col" className="cf-opt-table__row-actions"><span className="screen-reader-text">{__('Actions', 'craftforms')}</span></th>
                             </tr>
@@ -399,6 +400,18 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
                                                     onChange={(e) => update(index, { description: e.target.value })}
                                                     /* translators: %d: row number. */
                                                     aria-label={sprintf(__('Description, row %d', 'craftforms'), index + 1)}
+                                                />
+                                            </td>
+                                        )}
+                                        {withGroups && (
+                                            <td>
+                                                <input
+                                                    type="text"
+                                                    className="cf-opt-table__input"
+                                                    value={row.group || ''}
+                                                    onChange={(e) => update(index, { group: e.target.value })}
+                                                    /* translators: %d: row number. */
+                                                    aria-label={sprintf(__('Group, row %d', 'craftforms'), index + 1)}
                                                 />
                                             </td>
                                         )}

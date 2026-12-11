@@ -574,3 +574,14 @@
 .craftforms-work .cfr-custom { display: inline-flex; align-items: center; gap: var(--space-2); }
 .craftforms-work .cfr-custom .cfb-input { width: auto; }
 .craftforms-work .cfr-export { margin-left: auto; }
+
+/* "Tell the customer" email editor (2.5, TellMessage.js). */
+.craftforms-work .cfb-tell-toggle { justify-self: start; margin-top: var(--space-2); }
+.craftforms-work .cfb-tell-edit { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-4); border: 1px solid var(--craftforms-work-border, #dcdcde); border-radius: 8px; }
+.craftforms-work .cfb-tell-edit textarea.cfb-input { min-height: 160px; font-family: inherit; line-height: 1.5; resize: vertical; }
+.craftforms-work .cfb-tell-edit .cfb-check { margin-top: 0; }
+.craftforms-work .cfb-tell-tags summary { cursor: pointer; color: var(--craftforms-work-text-muted); font-size: var(--t-ui); }
+.craftforms-work .cfb-tell-tags dl { display: grid; gap: 4px; margin: var(--space-2) 0 0; font-size: var(--t-ui); }
+.craftforms-work .cfb-tell-tags dl > div { display: flex; gap: var(--space-3); }
+.craftforms-work .cfb-tell-tags dt { min-width: 9.5em; }
+.craftforms-work .cfb-tell-tags dd { margin: 0; color: var(--craftforms-work-text-muted); }

@@ -6,6 +6,7 @@ import PhoneSettingsPanel from './PhoneSettingsPanel';
 import { fieldLabelWithPicker as fieldLabelWithPickerBase } from './DynamicDataPicker';
 import ExpressionFieldLabel from './ExpressionFieldLabel';
 import DynamicValidationPanel from './DynamicValidationPanel';
+import useFormFieldsInDocument from '../utils/use-form-fields-in-document';
 import { getServerTokenGroups, CUSTOM_NAMESPACE_OPTIONS } from '../utils/dynamic-data-tokens';
 
 // Resolved server-side by Merge_Tags::apply() over the assembled form HTML —
@@ -36,6 +37,10 @@ const textInputMessageRules = (type, phone) => {
  * Inspector control panels for the Text Input Field block
  */
 const TextInputFieldPanels = ({ attributes, setAttributes }) => {
+    // "Must match field": the other text fields of this form (Confirm email → Email).
+    const matchOptions = useFormFieldsInDocument()
+        .filter((f) => f.type === 'craftforms/text-input-field' && f.name !== attributes.name)
+        .map((f) => ({ value: f.name, label: f.label === f.name ? f.name : `${f.label} (${f.name})` }));
     // Length limits only mean something for text-like inputs, value limits only
     // for Number. A setting that doesn't apply stays visible while it still has
     // a value, so it can be cleared.
@@ -218,6 +223,21 @@ const TextInputFieldPanels = ({ attributes, setAttributes }) => {
                         help={__('The step interval to use when clicking up/down buttons', 'craftforms')}
                     />
                 )}
+                {showFor(isText, attributes.match) && (
+                    <SelectControl
+                        label={__('Must match field', 'craftforms')}
+                        value={attributes.match || ''}
+                        options={[
+                            { value: '', label: __('— None —', 'craftforms') },
+                            ...matchOptions,
+                            ...(attributes.match && !matchOptions.some((o) => o.value === attributes.match)
+                                ? [{ value: attributes.match, label: attributes.match }] : []),
+                        ]}
+                        onChange={(value) => setAttributes({ match: value || undefined })}
+                        help={__('For a "Confirm email" or "Repeat password" field: the visitor has to type the same as in the chosen field.', 'craftforms')}
+                        __nextHasNoMarginBottom
+                    />
+                )}
                 {showFor(!isDate, attributes.pattern) && (
                     <TextControl
                         label={fieldLabelWithPicker(__('Pattern', 'craftforms'), attributes.pattern, (v) => setAttributes({ pattern: v }))}
@@ -282,7 +302,7 @@ const TextInputFieldPanels = ({ attributes, setAttributes }) => {
             <ValidationMessagesPanel
                 attributes={attributes}
                 setAttributes={setAttributes}
-                rules={textInputMessageRules(attributes.type, attributes.phoneCountryPicker)}
+                rules={[...textInputMessageRules(attributes.type, attributes.phoneCountryPicker), ...(attributes.match ? ['match'] : [])]}
             />
         </>
     );

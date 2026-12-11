@@ -302,6 +302,16 @@
     white-space: nowrap;
 }
 
+/* The tab is editor chrome: a theme's rules on span, a, label… (e.g. an old
+   theme's `html span { font-size: 24px }`) must not reach inside it. */
+.editor-styles-wrapper .cf-struct__tab * {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+}
+
 .editor-styles-wrapper .cf-struct.is-selected > .cf-struct__chrome > .cf-struct__tab,
 .editor-styles-wrapper .cf-struct.has-child-selected > .cf-struct__chrome > .cf-struct__tab {
     border-color: var(--wp-admin-theme-color, #3858e9);

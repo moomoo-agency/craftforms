@@ -95,6 +95,10 @@ export function operatorOptions(fieldObj, mode) {
         { value: 'is-not-empty', label: __('is not empty', 'craftforms') },
     ];
 
+    // A value the placement sets (Request type): one of a few, never a list.
+    if (fieldObj?.isSystem) {
+        return [{ value: 'equals', label: __('is', 'craftforms') }, { value: 'not-equals', label: __('is not', 'craftforms') }];
+    }
     if (hasOptions(fieldObj)) {
         // The product-page evaluator never offered equals/not-equals on choice fields.
         return mode === MODE_FORM

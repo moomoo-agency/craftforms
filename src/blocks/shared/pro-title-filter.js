@@ -23,7 +23,7 @@ const locked = window.craftformsLockedProBlocks || {};
  * PRO only), so Locked_Pro_Blocks can't list them: hidden from the inserter
  * along with the rest where locked features are hidden.
  */
-const PRO_ONLY_BLOCKS = ['craftforms/order-items', 'craftforms/add-to-cart'];
+const PRO_ONLY_BLOCKS = ['craftforms/order-items', 'craftforms/payment-details', 'craftforms/add-to-cart'];
 
 addFilter('blocks.registerBlockType', 'craftforms/pro-title-suffix', (settings, name) => {
     const isLocked = Object.prototype.hasOwnProperty.call(locked, name)
