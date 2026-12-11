@@ -101,7 +101,8 @@ const PlacementControls = ({ formId, instanceKey, catalogItemId }) => {
     const here    = map[instanceKey] || {};
     const product = catalogItemId ? 0 : (parseInt(here.product, 10) || 0);
     const mode    = here.mode === 'quote' ? 'quote' : '';
-    const priced  = options.priced || !!catalogItemId || !!product;
+    // `quotes` off on this site (2.5.4): no "Request a quote" choice.
+    const priced  = options.quotes !== false && (options.priced || !!catalogItemId || !!product);
 
     const save = (next) => {
         const row = { product: catalogItemId ? 0 : (next.product ?? product), mode: next.mode ?? mode };

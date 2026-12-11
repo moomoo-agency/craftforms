@@ -16,9 +16,9 @@ const plans = Array.isArray(data.plans) ? data.plans : [];
 /** What each goal from Getting Started needs most: those cards lead, marked "For you". */
 const FOR_GOAL = {
     leads: ['starters', 'flows', 'uploads', 'logic'],
-    bookings: ['pages', 'booking', 'payments', 'flows'],
-    events: ['booking', 'payments', 'flows', 'pages'],
-    calculator: ['pricing', 'configurator', 'pages', 'payments'],
+    bookings: ['pages', 'booking', 'payments', 'account'],
+    events: ['booking', 'payments', 'account', 'flows'],
+    calculator: ['pricing', 'configurator', 'quotes', 'payments'],
     collect: ['logic', 'uploads', 'fields', 'flows'],
 };
 
@@ -39,13 +39,28 @@ const DashIcon = ({ width = 16, height = 16 }) => (
 const PRO_FEATURES = [
     {
         key: 'pages',
-        title: __('Bookings, Orders and Products pages', 'craftforms'),
-        description: __('Daily pages for your team: who arrives today, what to make, who bought what. One person per email across all of them.', 'craftforms'),
+        title: __('Bookings, Orders, Quotes and Members pages', 'craftforms'),
+        description: __('Daily pages for your team: who arrives today, what to make, which quotes are open, who is a member. One person per email across all of them.', 'craftforms'),
+    },
+    {
+        key: 'payments',
+        title: __('Stripe, PayPal, Mollie, Square, Paddle & more', 'craftforms'),
+        description: __('Card forms, hosted checkout, bank transfer with a scan-to-pay QR code, and local gateways such as WayForPay and Razorpay. The price is checked again on the server.', 'craftforms'),
+    },
+    {
+        key: 'subscriptions',
+        title: __('Subscriptions, deposits & coupons', 'craftforms'),
+        description: __('Charge every week, month or year with a free trial or a setup fee, take a deposit now and the rest later, and let customers type a discount code.', 'craftforms'),
+    },
+    {
+        key: 'account',
+        title: __('My Account for your customers', 'craftforms'),
+        description: __('Customers see their orders, bookings, subscriptions and downloads, move or cancel a booking until the cut-off you set, and members open pages only they may see.', 'craftforms'),
     },
     {
         key: 'flows',
         title: __('Flows with reminders', 'craftforms'),
-        description: __('Remind a guest the day before, follow up a quote after three days, send to Mailchimp: steps that run in order, and wait.', 'craftforms'),
+        description: __('Remind a guest the day before, follow up a quote after three days, wish a happy birthday, send to Mailchimp: steps that run in order, and wait.', 'craftforms'),
     },
     {
         key: 'starters',
@@ -60,7 +75,17 @@ const PRO_FEATURES = [
     {
         key: 'logic',
         title: __('Conditional logic', 'craftforms'),
-        description: __('Show, hide or disable any field or element by CSS selector — instantly, in the browser.', 'craftforms'),
+        description: __('Show, hide or disable any field, section or step by the answers, instantly in the browser and checked again on the server.', 'craftforms'),
+    },
+    {
+        key: 'booking',
+        title: __('Bookings, rentals & recurring events', 'craftforms'),
+        description: __('Date ranges, time slots, events that repeat every week or month, and per-date availability that prevents double-booking. Calendar sync with Airbnb and Booking.com.', 'craftforms'),
+    },
+    {
+        key: 'quotes',
+        title: __('Request a quote', 'craftforms'),
+        description: __('A product asks for a quote instead of going to the cart: a numbered quote, a PDF and a link that brings the customer back to order with every choice filled in.', 'craftforms'),
     },
     {
         key: 'configurator',
@@ -73,16 +98,6 @@ const PRO_FEATURES = [
         description: __('Aspect-locked cropping and filters that trim artwork to the exact proportions you produce.', 'craftforms'),
     },
     {
-        key: 'booking',
-        title: __('Booking datepicker & inventory', 'craftforms'),
-        description: __('Date ranges, time slots and per-date availability that prevents double-booking automatically.', 'craftforms'),
-    },
-    {
-        key: 'payments',
-        title: __('Stripe, PayPal, Mollie & Square checkout', 'craftforms'),
-        description: __('Hosted checkout or inline card elements, with server-side price validation on every charge.', 'craftforms'),
-    },
-    {
         key: 'woo',
         title: __('WooCommerce integration', 'craftforms'),
         description: __('Attach configurators and calculated prices to any product; options travel through checkout.', 'craftforms'),
@@ -90,17 +105,17 @@ const PRO_FEATURES = [
     {
         key: 'orders',
         title: __('Catalog, orders & analytics', 'craftforms'),
-        description: __('Sell products and bookings without WooCommerce — orders, refunds and revenue reports live in wp-admin.', 'craftforms'),
+        description: __('Sell products and bookings without WooCommerce: orders, refunds, files to download and revenue reports live in wp-admin.', 'craftforms'),
     },
     {
         key: 'api',
-        title: __('REST API & headless', 'craftforms'),
-        description: __('Readable endpoints, external-domain submissions and self-sizing embeds for any front end.', 'craftforms'),
+        title: __('AI apps, data API & webhooks', 'craftforms'),
+        description: __('Let Claude or ChatGPT answer from your bookings and orders, and let Zapier, n8n or your own code read and write through API keys and signed webhooks.', 'craftforms'),
     },
     {
         key: 'uploads',
         title: __('File uploads', 'craftforms'),
-        description: __('Let customers attach artwork, documents and photos — stored outside the public media library.', 'craftforms'),
+        description: __('Let customers attach artwork, documents and photos, stored outside the public media library.', 'craftforms'),
     },
     {
         key: 'fields',
@@ -109,8 +124,8 @@ const PRO_FEATURES = [
     },
     {
         key: 'register',
-        title: __('Register user & create post', 'craftforms'),
-        description: __('Turn a submission into a WordPress user or a post, with any field mapped to any meta key.', 'craftforms'),
+        title: __('Accounts & posts from a form', 'craftforms'),
+        description: __('Register, log in, edit a profile, and create, edit or delete a post: a form becomes a small front-end app.', 'craftforms'),
     },
 ];
 
@@ -118,25 +133,29 @@ const PRO_FEATURES = [
 const COMPARISON = [
     { label: __('Visual Gutenberg form builder', 'craftforms'), free: true, pro: true },
     { label: __('Unlimited forms & submissions', 'craftforms'), free: true, pro: true },
+    { label: __('Multi-step and conversational forms', 'craftforms'), free: true, pro: true },
     { label: __('Submission database, CSV & JSON export', 'craftforms'), free: true, pro: true },
     { label: __('Invisible spam protection', 'craftforms'), free: true, pro: true },
+    { label: __('Form styles that follow your theme', 'craftforms'), free: true, pro: true },
+    { label: __('Translations: forms, emails and PDFs', 'craftforms'), free: true, pro: true },
     { label: __('Branded email designer', 'craftforms'), free: true, pro: true },
     { label: __('SMTP manager & email log', 'craftforms'), free: true, pro: true },
-    { label: __('PDF builder & generation', 'craftforms'), free: true, pro: __('＋ order documents', 'craftforms') },
-    { label: __('Contact Form 7 & Uni CPO import', 'craftforms'), free: true, pro: true },
-    {
-        label: __('Submit actions', 'craftforms'),
-        free: __('Save, email, PDF, webhook', 'craftforms'),
-        pro: __('＋ file uploads, register user, create post, orders, add to cart', 'craftforms'),
-    },
+    { label: __('PDF builder & generation', 'craftforms'), free: true, pro: __('＋ order documents and quotes', 'craftforms') },
+    { label: __('Email marketing, Telegram & SMS', 'craftforms'), free: true, pro: __('＋ Notion', 'craftforms') },
+    { label: __('Enquiries page & Team Access', 'craftforms'), free: true, pro: __('＋ Bookings, Orders, Quotes and Members pages', 'craftforms') },
+    { label: __('Import from Contact Form 7, WPForms, Gravity Forms, Fluent Forms & Uni CPO', 'craftforms'), free: true, pro: __('＋ Amelia, Fluent Booking & The Events Calendar', 'craftforms') },
+    { label: __('Submit actions', 'craftforms'), free: __('Save, email, PDF, webhook, deliver a file, who may send', 'craftforms'), pro: __('＋ file uploads, accounts, posts, orders, quotes, add to cart', 'craftforms') },
     { label: __('Smart Variables & live pricing', 'craftforms'), free: false, pro: true },
     { label: __('Conditional logic', 'craftforms'), free: false, pro: true },
-    { label: __('Layered image, cropper, charts & sliders', 'craftforms'), free: false, pro: true },
-    { label: __('Booking datepicker & availability', 'craftforms'), free: false, pro: true },
-    { label: __('Stripe, PayPal, Mollie & Square payments', 'craftforms'), free: false, pro: true },
-    { label: __('WooCommerce integration', 'craftforms'), free: false, pro: true },
+    { label: __('Layered image, cropper, charts, sliders & repeaters', 'craftforms'), free: false, pro: true },
+    { label: __('Bookings, rentals & recurring events', 'craftforms'), free: false, pro: true },
+    { label: __('Payments: Stripe, PayPal, Mollie, Square, Paddle, bank transfer & more', 'craftforms'), free: false, pro: true },
+    { label: __('Subscriptions, deposits & coupons', 'craftforms'), free: false, pro: true },
+    { label: __('My Account & members-only content', 'craftforms'), free: false, pro: true },
+    { label: __('WooCommerce integration & request a quote', 'craftforms'), free: false, pro: true },
     { label: __('Catalog, orders & analytics', 'craftforms'), free: false, pro: true },
-    { label: __('REST API, embeds & headless', 'craftforms'), free: false, pro: true },
+    { label: __('Flows with reminders', 'craftforms'), free: false, pro: true },
+    { label: __('AI apps (MCP), data API & webhooks', 'craftforms'), free: false, pro: true },
 ];
 
 const STEPS = [

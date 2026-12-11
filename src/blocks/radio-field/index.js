@@ -1,6 +1,6 @@
 import { registerBlockType, createBlock } from '@wordpress/blocks';
 import { useBlockProps, useInnerBlocksProps, InspectorControls, InnerBlocks } from '@wordpress/block-editor';
-import { useEffect, useRef, useMemo } from '@wordpress/element';
+import { useEffect, useRef, useMemo, useState } from '@wordpress/element';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
@@ -64,6 +64,14 @@ registerBlockType(blockMetadata.name, {
             className: 'wp-block-craftforms-field wp-block-craftforms-radio-field'
         });
         const isSyncingRef = useRef(false);
+        // A change that came while a sync was running is not dropped: releasing the
+        // lock bumps this, so both syncs look again (typing a value fast left the
+        // option block with its first letter, and the page and the server apart).
+        const [syncTick, setSyncTick] = useState(0);
+        const releaseSync = () => setTimeout(() => {
+            isSyncingRef.current = false;
+            setSyncTick(t => t + 1);
+        }, 0);
         const prevOptionsRef = useRef(JSON.stringify(attributes.options));
 
         // Get inner blocks
@@ -168,10 +176,8 @@ registerBlockType(blockMetadata.name, {
                 replaceInnerBlocks(optionsGroup.clientId, newBlocks, false);
             }
 
-            setTimeout(() => {
-                isSyncingRef.current = false;
-            }, 0);
-        }, [attributes.options, attributes.defaultValue, attributes.name, attributes.optionStyle, attributes.optionShape, clientId, innerBlocks, replaceInnerBlocks, updateBlockAttributes]);
+            releaseSync();
+        }, [syncTick, attributes.options, attributes.defaultValue, attributes.name, attributes.optionStyle, attributes.optionShape, clientId, innerBlocks, replaceInnerBlocks, updateBlockAttributes]);
 
         // SYNC 2: Inner blocks -> Options attribute (when user edits labels inline)
         useEffect(() => {
@@ -215,11 +221,9 @@ registerBlockType(blockMetadata.name, {
                 prevOptionsRef.current = newOptionsJson;
                 setAttributes({ options: newOptions });
 
-                setTimeout(() => {
-                    isSyncingRef.current = false;
-                }, 0);
+                releaseSync();
             }
-        }, [innerBlocks, attributes.options, setAttributes]);
+        }, [syncTick, innerBlocks, attributes.options, setAttributes]);
 
         // Auto-generate field name on first insertion
         // eslint-disable-next-line react-hooks/exhaustive-deps

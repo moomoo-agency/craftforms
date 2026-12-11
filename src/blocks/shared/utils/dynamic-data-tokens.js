@@ -104,7 +104,7 @@ export const SERVER_TOKEN_GROUPS = {
             // product-connected, regardless of action order. Works for both a
             // CraftForms Catalog resource and a WooCommerce product (unlike
             // order.id, which is Catalog-only).
-            { label: 'Catalog Title', value: '{{catalog.title}}' },
+            { label: 'Product or catalog item name', value: '{{catalog.title}}', hint: 'The WooCommerce product or CraftForms catalog item the form is for.' },
             { label: 'Catalog ID', value: '{{catalog.id}}' },
             // From the context bus, published by a Deliver File action that ran earlier.
             { label: 'Delivered file URL', value: '{{file.url}}', hint: 'Resolves once a Deliver File action has run earlier in this form\'s action list.' },
@@ -114,6 +114,7 @@ export const SERVER_TOKEN_GROUPS = {
             { label: 'Prefill query', value: '{{form.prefill_query}}', hint: 'Only the answers (?width=400&…), to put after any address: https://shop.example/product/awning/{{form.prefill_query}}' },
             // Request a Quote (2.5.3): published by the quote step where a form asks for quotes.
             { label: 'Quote number', value: '{{quote.number}}', hint: 'Where the form asks for a quote. Premium only.', premium: true },
+            { label: 'Quote: product', value: '{{quote.product}}', hint: 'What is quoted: the WooCommerce product’s name, else the catalog item, else the form’s title. Premium only.', premium: true },
             { label: 'Quote order link', value: '{{quote.order_link}}', hint: 'Opens the form with the quote’s choices filled in, to order it. Premium only.', premium: true },
             { label: 'Quote total', value: '{{quote.total}}', hint: 'The quoted price with its currency, for the whole quantity. Premium only.', premium: true },
             { label: 'Quote quantity', value: '{{quote.quantity}}', hint: 'How many (the WooCommerce product’s quantity field), else 1. Premium only.', premium: true },
