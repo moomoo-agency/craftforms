@@ -22,10 +22,18 @@
         'core/spacer',
         'core/group',
         'core/quote',
+        // Sent as tables, which every email app reads (email-tables.js, 2.5.6).
+        'core/columns',
+        'core/column',
+        'core/media-text',
+        'core/table',
         'craftforms/all-form-data',
         'craftforms/order-items',
         'craftforms/payment-details'
-    ];
+    ].concat(
+        // More blocks a PRO package adds (Custom HTML), printed before this file.
+        Array.isArray(window.craftformsEmailExtraBlocks) ? window.craftformsEmailExtraBlocks : []
+    );
 
     // Hide non-allowed blocks from inserter (but keep them in registry)
     addFilter(

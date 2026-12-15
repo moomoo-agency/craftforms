@@ -375,6 +375,20 @@ export default class FormSteps {
         return fields > 0;
     }
 
+    /**
+     * The form opens on the first step that has something to ask. A link such as
+     * ?service=design can hide every question of step 1 (Field Conditions), so the
+     * visitor starts further on, with no empty step to click through and none to
+     * come Back to. Only before the visitor has moved on (no history).
+     */
+    _skipEmptyStart() {
+        if (this.history.length || !this._isEmpty(this.current)) return;
+        const next = this._nextIndex(this.current);
+        if (next === null) return;
+        this.reached.delete(this.current);
+        this._show(next, { focus: false, scroll: false, silent: true });
+    }
+
     _conditionHidden() {
         return this.form.conditionHiddenFields || this.form.hiddenFields || new Set();
     }
@@ -402,6 +416,7 @@ export default class FormSteps {
 
     /** Re-sync after Field Conditions changed (a later step may now be empty). */
     refresh() {
+        this._skipEmptyStart();
         this._refreshLayout();
         this._syncButtons();
         this._renderProgress();

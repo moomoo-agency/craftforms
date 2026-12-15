@@ -124,6 +124,8 @@ export const SERVER_TOKEN_GROUPS = {
             { label: 'Quote: still to choose', value: '{{quote.missing}}', hint: 'Fields left empty in the quote, e.g. “Fabric, Valance”. Premium only.', premium: true },
             { label: 'Quote: still to choose (sentence)', value: '{{quote.missing_note}}', hint: '“Still to choose: Fabric, Valance.”, empty when nothing is left to choose. Premium only.', premium: true },
             { label: 'Quote date', value: '{{quote.date}}', hint: 'The day the quote was asked. Premium only.', premium: true },
+            { label: 'Quote date (YYYY-MM-DD)', value: '{{quote.date_iso}}', hint: 'The day the quote was asked, as 2026-12-14. Another format: {{ format_date(quote.date_iso, \'j F Y\') }}. Premium only.', premium: true },
+            { label: 'Quote valid until (YYYY-MM-DD)', value: '{{quote.valid_until_date}}', hint: 'The quote’s last valid day, as 2027-01-12; empty when quotes have no end date. Premium only.', premium: true },
         ],
     },
     source: {

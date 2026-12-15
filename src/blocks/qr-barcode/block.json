@@ -5,7 +5,7 @@
     "title": "QR Code / Barcode",
     "category": "media",
     "icon": "screenoptions",
-    "description": "A QR code or barcode rendered into the PDF at generation time. The value may contain merge tags (e.g. {{pdf.number}}) so each generated document is unique.",
+    "description": "A QR code or barcode, drawn in a PDF or in the form's Confirmation message from the submission. The value may contain tags (e.g. {{pdf.number}}, {{payment.qr}}) so each one is unique.",
     "keywords": ["qr", "barcode", "code128", "ean", "upc", "pdf"],
     "textdomain": "craftforms",
     "attributes": {

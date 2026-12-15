@@ -34,7 +34,8 @@ export function repeaterRowOf(element, root) {
 
 /**
  * The values a condition reads for one row: the form's values, with that row's
- * answers on top ("arbeit" is this row's Arbeit).
+ * answers on top ("arbeit" is this row's Arbeit), and the row's number as `_row`
+ * (1 for the first row).
  *
  * @param {Object} pool
  * @param {{group: string, index: number}|null} row
@@ -44,7 +45,8 @@ export function rowScope(pool, row) {
     if (!row || !pool) return pool;
     const rows = pool[row.group];
     const values = rows ? rows[row.index] : null;
-    return values && typeof values === 'object' && !Array.isArray(values) ? { ...pool, ...values } : pool;
+    // _row: the row's number, from 1 ("Show Same address when Row number is greater than 1").
+    return values && typeof values === 'object' && !Array.isArray(values) ? { ...pool, _row: row.index + 1, ...values } : pool;
 }
 
 /**

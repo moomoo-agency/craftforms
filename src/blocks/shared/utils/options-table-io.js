@@ -94,15 +94,19 @@ const parsePrice = (raw) => {
 /**
  * Read a CSV back against the current options. Rows are matched by their Value
  * (the nth row with a value matches the nth option with it, so duplicates still
- * line up); only columns present in the file are changed, and nothing is added
- * or removed. Image URL is ignored, so images are never touched.
+ * line up); only columns present in the file are changed. A row whose Value no
+ * option has is added at the end as a new option (its Label defaults to the
+ * Value); a Value that is already used, or repeated in the file, is skipped.
+ * Nothing is removed. Image URL is ignored, so images are never touched.
+ *
+ * Pass `withChecked: true` in config to give new options `checked: false`.
  *
  * @return {{error?: string, options: Array, changes: Array<{index: number, row: string, column: string, from: string, to: string}>,
- *           unmatched: string[], ignoredColumns: string[], invalidPrices: string[]}}
+ *           added: Array, duplicates: string[], ignoredColumns: string[], invalidPrices: string[]}}
  */
 export const applyCsvToOptions = (text, options, config) => {
-    const empty = { options, changes: [], unmatched: [], ignoredColumns: [], invalidPrices: [] };
-    const parsed = Papa.parse(String(text || '').replace(/^﻿/, ''), { header: true, skipEmptyLines: 'greedy' });
+    const empty = { options, changes: [], added: [], duplicates: [], ignoredColumns: [], invalidPrices: [] };
+    const parsed = Papa.parse(String(text || '').replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: 'greedy' });
     const headers = (parsed.meta?.fields || []).map((h) => String(h || '').trim());
     const norm = (s) => String(s || '').trim().toLowerCase();
 
@@ -137,19 +141,14 @@ export const applyCsvToOptions = (text, options, config) => {
 
     const next = options.map((o) => o);
     const changes = [];
-    const unmatched = [];
+    const added = [];
+    const addedValues = new Set();
+    const duplicates = [];
     const invalidPrices = [];
 
-    (parsed.data || []).forEach((record) => {
-        const key = String(record[valueColumn.field] ?? '').trim();
-        const index = key ? queues.get(key)?.shift() : undefined;
-        if (index === undefined) {
-            if (key) unmatched.push(key);
-            return;
-        }
-        let row = next[index];
+    // Apply one CSV record's columns to a row; onChange gets each changed cell.
+    const applyRecord = (record, row, onChange) => {
         const rowName = row.label || row.value;
-
         used.forEach(({ column, field }) => {
             const raw = record[field];
             if (raw === undefined || column.kind === 'value') return;
@@ -175,11 +174,31 @@ export const applyCsvToOptions = (text, options, config) => {
 
             if (patch) {
                 row = { ...row, ...patch };
-                changes.push({ index, row: rowName, column: column.header, from: String(before), to: String(after) });
+                onChange?.({ row: rowName, column: column.header, from: String(before), to: String(after) });
             }
         });
-        next[index] = row;
+        return row;
+    };
+
+    (parsed.data || []).forEach((record) => {
+        const key = String(record[valueColumn.field] ?? '').trim();
+        if (!key) return;
+        const index = queues.get(key)?.shift();
+        if (index !== undefined) {
+            next[index] = applyRecord(record, next[index], (c) => changes.push({ index, ...c }));
+            return;
+        }
+        // Already an option (all its matches used up) or already added: skip.
+        if (queues.has(key) || addedValues.has(key)) {
+            duplicates.push(key);
+            return;
+        }
+        addedValues.add(key);
+        const option = applyRecord(record, { label: '', value: key });
+        if (!option.label) option.label = key;
+        added.push(config?.withChecked ? { ...option, checked: false } : option);
     });
 
-    return { options: changes.length ? next : options, changes, unmatched, ignoredColumns, invalidPrices };
+    const changed = changes.length || added.length;
+    return { options: changed ? [...next, ...added] : options, changes, added, duplicates, ignoredColumns, invalidPrices };
 };

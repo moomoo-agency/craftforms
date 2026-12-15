@@ -69,7 +69,7 @@ registerBlockType(blockMetadata.name, {
                     updates.multiple = attributes.multiple;
                 }
                 // Sync dynamic-required expression + custom required message to inner select.
-                ['cfRequired', 'requiredMessage', 'placeholder', 'optionsSource', 'fieldSource', 'postSource', 'catalogItems', 'catalogPriceVar', 'catalogPriceSuffix', 'catalogShowFree'].forEach((k) => {
+                ['cfRequired', 'requiredMessage', 'placeholder', 'searchable', 'optionsSource', 'fieldSource', 'postSource', 'catalogItems', 'catalogPriceVar', 'catalogPriceSuffix', 'catalogShowFree'].forEach((k) => {
                     if (attributes[k] !== undefined && selectBlock.attributes[k] !== attributes[k]) {
                         updates[k] = attributes[k];
                     }
@@ -89,6 +89,7 @@ registerBlockType(blockMetadata.name, {
             attributes.cfRequired,
             attributes.requiredMessage,
             attributes.placeholder,
+            attributes.searchable,
             attributes.optionsSource,
             attributes.fieldSource,
             attributes.postSource,

@@ -14,6 +14,7 @@ const outputConfig = {
 const PRO_EDITOR_ENTRIES = {
     'pro/editor': './src/pro/editor/index.js',
     'pro/form-editor': './src/pro/editor/form-editor.js',
+    'pro/template-editor': './src/pro/template-editor/index.js',
 };
 
 // A PRO compilation's own name for its chunk loader, so its lazily loaded chunks

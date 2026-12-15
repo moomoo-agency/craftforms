@@ -70,6 +70,10 @@
       "type": "boolean",
       "default": false
     },
+    "searchable": {
+      "type": "boolean",
+      "default": false
+    },
     "requiredMessage": {
       "role": "content",
       "type": "string"

@@ -9,6 +9,7 @@
  */
 
 import EmailCompiler from '../email-template-editor/email-compiler';
+import { convertLayoutsToTables } from '../email-template-editor/email-tables';
 
 // Flex properties Dompdf ignores — stripped so they don't pollute output.
 const FLEX_CONTAINER_PROPS = [
@@ -19,6 +20,22 @@ const FLEX_CONTAINER_PROPS = [
 const FLEX_ITEM_PROPS = ['flex', 'flex-grow', 'flex-shrink', 'flex-basis', 'align-self'];
 
 class PdfCompiler extends EmailCompiler {
+
+    constructor() {
+        super();
+        this.kind = 'pdf';
+    }
+
+    /**
+     * PDF keeps its own flex→CSS-table pass for Columns, Row groups and Buttons
+     * (convertFlexToTable, below). Media & Text is a CSS grid, which that pass and
+     * Dompdf don't read: it becomes a real table here (2.5.6).
+     *
+     * @param {HTMLElement} container
+     */
+    convertLayouts(container) {
+        this.layouts = convertLayoutsToTables(container, { only: ['media-text'] });
+    }
 
     /**
      * Strip QR/barcode editor previews so they never reach the compiled HTML.

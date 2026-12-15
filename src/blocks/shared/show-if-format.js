@@ -98,7 +98,7 @@ export function useConditionSources() {
  * onSave receives { conditions, conditionLogic, expr } — expr compiled like
  * Field Conditions.
  */
-export function ShowIfConditionModal({ title, intro, rule, saveLabel, onSave, onClose }) {
+export function ShowIfConditionModal({ title, intro, rule, saveLabel, onSave, onClose, onRemove, removeLabel }) {
     const { fields, smartVariables } = useConditionSources();
     const save = (edited) => {
         const multiFields = new Set(fields.filter(isMultiValueField).map(f => f.name));
@@ -123,6 +123,8 @@ export function ShowIfConditionModal({ title, intro, rule, saveLabel, onSave, on
                 onSave={save}
                 onCancel={onClose}
                 saveLabel={saveLabel}
+                onRemove={onRemove}
+                removeLabel={removeLabel}
             />
         </Modal>
     );

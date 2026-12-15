@@ -4,6 +4,7 @@ import { __ } from '@wordpress/i18n';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { pencil, envelope, upload } from '@wordpress/icons';
 import StarterLibrary from '../shared/starter-library';
+import apiFetch from '@wordpress/api-fetch';
 import { withContent, isCloudOnly } from '../shared/cloud-starter';
 
 /**
@@ -147,6 +148,8 @@ export function EmailTemplateVariationPicker({ isOpen: isOpenProp, onClose } = {
                         _craftforms_template_reply_to:    starter.emailMeta.replyTo     || '',
                         _craftforms_template_bg_color:    starter.emailMeta.bgColor     || '#ffffff',
                         _craftforms_template_description: starter.emailMeta.description || '',
+                        // Space between blocks; a starter without it keeps the theme's.
+                        _craftforms_block_gap:            undefined === starter.emailMeta.blockGap ? '' : String(starter.emailMeta.blockGap),
                     }
                 });
             }
@@ -245,13 +248,20 @@ export function EmailTemplateVariationPicker({ isOpen: isOpenProp, onClose } = {
             return;
         }
         const starter = templateStarters.find((s) => s.slug === item.slug);
-        if (!isCloudOnly(starter)) {
+        if (!isCloudOnly(starter) && !starter?.hasAssets) {
             handleSelect(starter);
             return;
         }
         // A PRO starter from our server: fetched once for this site, then as any other.
+        // A starter with images: the site copies them into the media library first.
         setIsLoading(true);
         withContent('email-templates', starter)
+            .then((full) => (full?.hasAssets
+                ? apiFetch({
+                    path: `/craftforms/v1/starters/email-templates/${encodeURIComponent(full.slug || starter.slug)}/media`,
+                    method: 'POST',
+                }).then((res) => ({ ...full, content: res.content }))
+                : full))
             .then((full) => {
                 setIsLoading(false);
                 handleSelect(full);

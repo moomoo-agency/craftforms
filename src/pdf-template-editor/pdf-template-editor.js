@@ -29,6 +29,24 @@ import { PdfStarterModal } from './pdf-starter-modal';
 import FULL_WIDTH_BUTTON_STYLE from '../shared/full-width-button-style';
 import TemplatePreviewModal from '../shared/template-preview-modal';
 import Translations from '../form-editor/functionalities/Translations';
+import { BlockGapControl, useCanvasBlockGap, BLOCK_GAP_META } from '../shared/block-gap';
+import registerTagLinkFormat from '../shared/tag-link-format';
+import useTemplateForm from '../shared/use-template-form';
+import useConnectedFormTokens from '../blocks/shared/utils/use-connected-form-tokens';
+import { getServerTokenGroups, getEmailSystemTokenGroup, getWcOrderTokenGroup, CUSTOM_NAMESPACE_OPTIONS } from '../blocks/shared/utils/dynamic-data-tokens';
+
+// Text links to a tag ({{quote.order_link}}): "Link to a tag…" in the text toolbar
+// (2.5.7). The core link box refuses anything that isn't an address.
+const PDF_SITE_WIDE_GROUPS = [
+    ...getServerTokenGroups(['site', 'date']),
+    getEmailSystemTokenGroup(!!window.craftformsBlocksData?.features),
+    getWcOrderTokenGroup(),
+].filter(Boolean);
+registerTagLinkFormat(() => {
+    const { formId } = useTemplateForm('pdf', '_craftforms_pdf_linked_form_id');
+    const { groups } = useConnectedFormTokens(formId);
+    return { groups: [...groups, ...PDF_SITE_WIDE_GROUPS], customNamespaces: CUSTOM_NAMESPACE_OPTIONS.submitAction };
+});
 
 const POST_TYPE = 'craftforms_pdf';
 
@@ -69,6 +87,7 @@ const PdfTemplateEditor = () => {
     }
 
     const safeMeta = meta;
+    useCanvasBlockGap(safeMeta[BLOCK_GAP_META] ?? '');
     const setMeta = (patch) => editPost({ meta: { ...meta, ...patch } });
 
     // Resolved page geometry (mm), orientation-aware.
@@ -388,6 +407,13 @@ const PdfTemplateEditor = () => {
                     {marginField(__('Bottom', 'craftforms'), '_craftforms_pdf_margin_bottom', marginB)}
                     {marginField(__('Left', 'craftforms'), '_craftforms_pdf_margin_left', marginL)}
                 </Flex>
+
+                <div style={{ marginTop: 16 }}>
+                    <BlockGapControl
+                        value={safeMeta[BLOCK_GAP_META] ?? ''}
+                        onChange={(value) => editPost({ meta: { ...meta, [BLOCK_GAP_META]: value } })}
+                    />
+                </div>
 
                 <p style={{ marginTop: '12px', fontSize: '12px', color: '#666', fontStyle: 'italic' }}>
                     {__('The red guide line in the editor marks each page break.', 'craftforms')}

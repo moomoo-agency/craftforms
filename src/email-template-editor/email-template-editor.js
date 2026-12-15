@@ -19,7 +19,9 @@ import FULL_WIDTH_BUTTON_STYLE from '../shared/full-width-button-style';
 import TemplatePreviewModal from '../shared/template-preview-modal';
 import useTemplateForm from '../shared/use-template-form';
 import Translations from '../form-editor/functionalities/Translations';
+import { BlockGapControl, useCanvasBlockGap, BLOCK_GAP_META } from '../shared/block-gap';
 import registerButtonLinkPanel from './button-link-panel';
+import registerTagLinkFormat from '../shared/tag-link-format';
 
 // Quiet, email-safe backgrounds; any other colour is one click away in the
 // palette's custom picker.
@@ -51,11 +53,14 @@ const EMAIL_CUSTOM_NAMESPACES = CUSTOM_NAMESPACE_OPTIONS.submitAction;
 const LINKED_FORM_META_KEY = '_craftforms_linked_form_id';
 
 // Buttons: a Link panel that takes tags (the core link box refuses {{…}}).
-registerButtonLinkPanel('craftforms_email', () => {
+const useEmailLinkGroups = () => {
     const { formId } = useTemplateForm('email', LINKED_FORM_META_KEY);
     const { groups } = useConnectedFormTokens(formId);
     return { groups: [...groups, ...EMAIL_SITE_WIDE_GROUPS], customNamespaces: EMAIL_CUSTOM_NAMESPACES };
-});
+};
+registerButtonLinkPanel('craftforms_email', useEmailLinkGroups);
+// Text links too: "Link to a tag…" in the text toolbar (2.5.7).
+registerTagLinkFormat(useEmailLinkGroups);
 
 /**
  * Headless compile flag, read once at load. The frame name is what the setup wizard
@@ -115,6 +120,7 @@ const EmailTemplateEditor = () => {
 
     // Meta is always available (at minimum an empty object from useSelect)
     const safeMeta = meta;
+    useCanvasBlockGap(safeMeta[BLOCK_GAP_META] ?? '');
 
     // Helper: Generate SHA-256 hash
     const generateHash = async (content) => {
@@ -507,6 +513,13 @@ const EmailTemplateEditor = () => {
                         aria-label={__('Background Color', 'craftforms')}
                     />
                 </BaseControl>
+
+                <div style={{ marginTop: 16 }}>
+                    <BlockGapControl
+                        value={safeMeta[BLOCK_GAP_META] ?? ''}
+                        onChange={(value) => editPost({ meta: { ...meta, [BLOCK_GAP_META]: value } })}
+                    />
+                </div>
             </PluginDocumentSettingPanel>
 
             <PluginDocumentSettingPanel

@@ -5,12 +5,14 @@ import {
     Button,
     ColorPicker,
     DropdownMenu,
+    Icon,
+    SearchControl,
     MenuGroup,
     MenuItem,
     __experimentalNumberControl as NumberControl,
 } from '@wordpress/components';
 import { MediaUpload } from '@wordpress/block-editor';
-import { moreVertical, chevronUp, chevronDown, copy, trash, pencil, table } from '@wordpress/icons';
+import { moreVertical, chevronUp, chevronDown, arrowUp, arrowDown, copy, trash, pencil, table, plus, dragHandle } from '@wordpress/icons';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import slugify from '../../../helpers/slugify';
 import { PostChoicesGenerator } from '../pro-slots';
@@ -20,6 +22,7 @@ import { getServerTokenGroups, CUSTOM_NAMESPACE_OPTIONS } from '../utils/dynamic
 import { formatPriceNumber } from '../utils/format-card-price';
 
 import './options-editor.css';
+import { trimOptionValue } from '../utils/option-value';
 
 // Resolved server-side by Merge_Tags::apply() over the assembled form HTML —
 // same mechanism as a field's Default Value, since an option's `value`
@@ -29,6 +32,12 @@ const FORM_RENDER_CUSTOM_NAMESPACES = CUSTOM_NAMESPACE_OPTIONS.formRender;
 
 let rowKeySeed = 0;
 const nextRowKey = () => `cf-opt-${++rowKeySeed}`;
+
+// Lists longer than this get a search box over the rows.
+const FILTER_FROM = 10;
+
+// Case and accents don't matter when searching ("osterreich" finds "Österreich").
+const fold = (text) => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 const hasPrice = (price) => price !== undefined && price !== null && price !== '';
 
@@ -179,6 +188,11 @@ const OptionFields = ({ option, index, onChange, onLabelChange, onValueChange, o
             })}
             value={option.value || ''}
             onChange={(value) => onValueChange(index, value)}
+            // A space or tab around the value is invisible here and broke submissions.
+            onBlur={() => {
+                const trimmed = trimOptionValue(option.value || '');
+                if (trimmed !== (option.value || '')) onValueChange(index, trimmed);
+            }}
             help={__('Saved with the submission. Filled in from the label until you change it.', 'craftforms')}
             __nextHasNoMarginBottom
         />
@@ -266,6 +280,8 @@ const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyl
     const summaryRefs = useRef({});
     const [openKey, setOpenKey] = useState(null);
     const [tableOpen, setTableOpen] = useState(false);
+    const [query, setQuery] = useState('');
+    const [drag, setDrag] = useState(null); // { from, over, after }
     const tableButtonRef = useRef(null);
 
     const keys = keysRef.current;
@@ -311,15 +327,21 @@ const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyl
         }
     };
 
-    const addOption = () => {
+    // A new, empty option at `at` (the end when left out): above or below an
+    // existing one from its menu, or at the end from "+ Add option".
+    const addOption = (at = options.length) => {
         const blank = withChecked
             ? { label: '', value: '', checked: false }
             : { label: '', value: '' };
         const key = nextRowKey();
-        keysRef.current = [...keys, key];
+        const nextKeys = [...keys];
+        nextKeys.splice(at, 0, key);
+        keysRef.current = nextKeys;
         freshRef.current.add(key);
         setOpenKey(key);
-        onChange([...options, blank]);
+        const next = [...options];
+        next.splice(at, 0, blank);
+        onChange(next);
     };
 
     const deleteOption = (index) => {
@@ -352,17 +374,53 @@ const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyl
         focusRow(key);
     };
 
-    const moveOption = (index, dir) => {
-        const target = index + dir;
-        if (target < 0 || target >= options.length) return;
+    // Takes the option at `from` out and puts it back at `to` (an index of the
+    // list without it). Move up/down, to the top/bottom and drag and drop.
+    const moveOptionTo = (from, to, focus = true) => {
+        const target = Math.max(0, Math.min(options.length - 1, to));
+        if (from === target || !options[from]) return;
         const next = [...options];
         const nextKeys = [...keys];
-        [next[index], next[target]] = [next[target], next[index]];
-        [nextKeys[index], nextKeys[target]] = [nextKeys[target], nextKeys[index]];
+        const [moved] = next.splice(from, 1);
+        const [movedKey] = nextKeys.splice(from, 1);
+        next.splice(target, 0, moved);
+        nextKeys.splice(target, 0, movedKey);
         keysRef.current = nextKeys;
         onChange(next);
-        focusRow(nextKeys[target]);
+        if (focus) focusRow(movedKey);
     };
+
+    const moveOption = (index, dir) => moveOptionTo(index, index + dir);
+
+    // Drag and drop by the handle at the start of a row. The drop line shows
+    // above or below the row under the pointer, by which half it is over.
+    const onDragStart = (index) => (event) => {
+        event.dataTransfer.effectAllowed = 'move';
+        // Firefox starts a drag only with some data set.
+        event.dataTransfer.setData('text/plain', String(index));
+        const row = event.currentTarget.closest('.cf-opt-row');
+        if (row) event.dataTransfer.setDragImage(row, 16, 16);
+        setDrag({ from: index, over: null, after: false });
+    };
+    const onDragOver = (index) => (event) => {
+        if (!drag) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        const box = event.currentTarget.getBoundingClientRect();
+        const after = event.clientY > box.top + box.height / 2;
+        if (drag.over !== index || drag.after !== after) setDrag({ ...drag, over: index, after });
+    };
+    const onDrop = (index) => (event) => {
+        if (!drag) return;
+        event.preventDefault();
+        const box = event.currentTarget.getBoundingClientRect();
+        const after = event.clientY > box.top + box.height / 2;
+        let to = index + (after ? 1 : 0);
+        if (drag.from < to) to -= 1;
+        setDrag(null);
+        moveOptionTo(drag.from, to, false);
+    };
+    const onDragEnd = () => setDrag(null);
 
     // Bulk-add: pick several Media Library images at once and turn each into an
     // Image Swatch option, instead of adding options one at a time and picking
@@ -402,6 +460,16 @@ const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyl
                     {sprintf(_n('%d option', '%d options', options.length, 'craftforms'), options.length)}
                 </p>
             )}
+            {(options.length > FILTER_FROM || query) && (
+                <SearchControl
+                    className="cf-opt-editor__search"
+                    label={__('Search options', 'craftforms')}
+                    placeholder={__('Search options', 'craftforms')}
+                    value={query}
+                    onChange={setQuery}
+                    __nextHasNoMarginBottom
+                />
+            )}
             {options.length === 0 ? (
                 <p className="cf-opt-editor__empty">{__('No options yet. Add the first one below.', 'craftforms')}</p>
             ) : (
@@ -410,9 +478,34 @@ const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyl
                         const key = keys[index];
                         const isOpen = openKey === key;
                         const title = option.label || option.value || __('(no label)', 'craftforms');
+                        // The open option stays in view while searching (a new one has no label yet).
+                        const q = fold(query.trim());
+                        if (q && !isOpen && ![option.label, option.value, option.group].some((t) => fold(t).includes(q))) {
+                            return null;
+                        }
+                        const dropClass = drag && drag.over === index && drag.from !== index
+                            ? (drag.after ? ' is-drop-after' : ' is-drop-before')
+                            : '';
                         return (
-                            <li key={key} className={`cf-opt-row${isOpen ? ' is-open' : ''}`}>
+                            <li
+                                key={key}
+                                className={`cf-opt-row${isOpen ? ' is-open' : ''}${drag && drag.from === index ? ' is-dragging' : ''}${dropClass}`}
+                                onDragOver={onDragOver(index)}
+                                onDrop={onDrop(index)}
+                            >
                                 <div className="cf-opt-row__head">
+                                    {options.length > 1 && (
+                                        <span
+                                            className="cf-opt-row__handle"
+                                            draggable
+                                            onDragStart={onDragStart(index)}
+                                            onDragEnd={onDragEnd}
+                                            title={__('Drag to reorder', 'craftforms')}
+                                            aria-hidden="true"
+                                        >
+                                            <Icon icon={dragHandle} size={18} />
+                                        </span>
+                                    )}
                                     <OptionSummary
                                         option={option}
                                         index={index}
@@ -443,6 +536,20 @@ const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyl
                                                     </MenuItem>
                                                     <MenuItem icon={chevronDown} disabled={index === options.length - 1} onClick={() => { moveOption(index, 1); onClose(); }}>
                                                         {__('Move down', 'craftforms')}
+                                                    </MenuItem>
+                                                    <MenuItem icon={arrowUp} disabled={index === 0} onClick={() => { moveOptionTo(index, 0); onClose(); }}>
+                                                        {__('Move to top', 'craftforms')}
+                                                    </MenuItem>
+                                                    <MenuItem icon={arrowDown} disabled={index === options.length - 1} onClick={() => { moveOptionTo(index, options.length - 1); onClose(); }}>
+                                                        {__('Move to bottom', 'craftforms')}
+                                                    </MenuItem>
+                                                </MenuGroup>
+                                                <MenuGroup>
+                                                    <MenuItem icon={plus} onClick={() => { onClose(); addOption(index); }}>
+                                                        {__('Add option above', 'craftforms')}
+                                                    </MenuItem>
+                                                    <MenuItem icon={plus} onClick={() => { onClose(); addOption(index + 1); }}>
+                                                        {__('Add option below', 'craftforms')}
                                                     </MenuItem>
                                                 </MenuGroup>
                                                 <MenuGroup>
@@ -476,7 +583,7 @@ const OptionsEditor = ({ options = [], onChange, withChecked = false, optionStyl
             )}
 
             <div className="cf-opt-editor__actions">
-                <Button variant="secondary" className="cf-opt-editor__action" onClick={addOption}>
+                <Button variant="secondary" className="cf-opt-editor__action" onClick={() => addOption()}>
                     {__('+ Add option', 'craftforms')}
                 </Button>
                 <Button

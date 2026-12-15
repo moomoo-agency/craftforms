@@ -63,7 +63,7 @@ export function actionOptions(mode) {
 }
 
 export function isNumberField(fieldObj) {
-    if (fieldObj?.type === 'craftforms/range-slider-field') return true;
+    if (fieldObj?.type === 'craftforms/range-slider-field' || fieldObj?.type === 'row-number') return true;
     return fieldObj?.type === 'craftforms/text-input-field'
         && ['number', 'range'].includes(fieldObj?.inputType);
 }

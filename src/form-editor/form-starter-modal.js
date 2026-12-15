@@ -164,7 +164,7 @@ export function FormStarterModal({ clientId, isOpen, onClose }) {
         // Image-bearing starters/imports go through the server so their media is
         // sideloaded into this site's library and the markup is rewritten. The raw
         // payload (with header/meta/assets comments) is required for that.
-        const needsServer = starter.rawContent && contentHasImages(starter.content);
+        const needsServer = (starter.rawContent || starter.hasAssets) && contentHasImages(starter.content);
 
         if (!needsServer) {
             setIsLoading(true);
@@ -180,11 +180,21 @@ export function FormStarterModal({ clientId, isOpen, onClose }) {
         }
 
         setIsLoading(true);
-        apiFetch({
-            path: '/craftforms/v1/import/form-process',
-            method: 'POST',
-            data: { content: starter.rawContent },
-        })
+        // The editor gets the cards without rawContent (it can be hundreds of KB of
+        // inline images); a starter card read from disk has it.
+        const raw = starter.rawContent
+            ? Promise.resolve(starter.rawContent)
+            : apiFetch({ path: `/craftforms/v1/starters/forms/${encodeURIComponent(starter.slug)}` })
+                .then((full) => full?.rawContent || '');
+        raw
+            .then((rawContent) => {
+                if (!rawContent) throw new Error('missing_raw_content');
+                return apiFetch({
+                    path: '/craftforms/v1/import/form-process',
+                    method: 'POST',
+                    data: { content: rawContent },
+                });
+            })
             .then((res) => {
                 const data = res && res.data ? res.data : res;
                 applyContent(data.content, data.formMeta || starter.formMeta, starter.title);

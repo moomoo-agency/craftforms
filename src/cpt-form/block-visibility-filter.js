@@ -13,7 +13,7 @@ if (postType !== 'craftforms_form') {
     // email-block-restriction.js / pdf-block-restriction.js) — exempted here
     // so this generic filter doesn't fight with that more specific one over
     // the same `inserter` property.
-    const handledElsewhere = ['craftforms/all-form-data', 'craftforms/order-items', 'craftforms/payment-details', 'craftforms/qr-barcode'];
+    const handledElsewhere = ['craftforms/all-form-data', 'craftforms/order-items', 'craftforms/payment-details', 'craftforms/qr-barcode', 'craftforms/page-break'];
 
     addFilter(
         'blocks.registerBlockType',
@@ -56,10 +56,23 @@ if (!isEmailOrPdfEditor) {
     );
 }
 
-// craftforms/qr-barcode is drawn only when a PDF is generated (its front-end
-// render outputs nothing), so offer it in the PDF template editor alone —
-// pdf-block-restriction.js allows it there. Like the rule above, this one also
-// covers the craftforms_form editor, which the first filter leaves alone.
+// craftforms/qr-barcode is drawn in a PDF and, since 2.5.5, in a form's
+// Confirmation message (Confirmation_Message::qr_slot()); anywhere else its
+// front-end render outputs nothing. So the PDF template editor offers it
+// (pdf-block-restriction.js allows it there), the form editor offers it inside a
+// Confirmation only, and every other editor hides it. Like the rule above, this
+// one also covers the craftforms_form editor, which the first filter leaves alone.
+// Page Break (2.5.7) only means something in a PDF: no inserter anywhere else.
+if (postType !== 'craftforms_pdf') {
+    addFilter(
+        'blocks.registerBlockType',
+        'craftforms/hide-page-break-outside-pdf',
+        (settings, name) => (name === 'craftforms/page-break'
+            ? { ...settings, supports: { ...settings.supports, inserter: false } }
+            : settings)
+    );
+}
+
 const PDF_ONLY_BLOCKS = ['craftforms/qr-barcode'];
 if (postType !== 'craftforms_pdf') {
     addFilter(
@@ -67,6 +80,9 @@ if (postType !== 'craftforms_pdf') {
         'craftforms/hide-pdf-only-blocks',
         (settings, name) => {
             if (!PDF_ONLY_BLOCKS.includes(name)) return settings;
+            if (postType === 'craftforms_form') {
+                return { ...settings, ancestor: ['craftforms/confirmation'] };
+            }
             return {
                 ...settings,
                 supports: { ...settings.supports, inserter: false },
