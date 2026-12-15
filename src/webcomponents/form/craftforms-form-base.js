@@ -2855,6 +2855,7 @@ export class CraftFormsFormBase extends HTMLElement {
             this.formEl.appendChild(confirmationEl);
         }
 
+        this._showFallbackError('');
         if (success) {
             this._startDownload(pathOr(null, ['data', 'download'], resp));
             if (is(String, confirmationHtml) && confirmationEl) {
@@ -2871,6 +2872,8 @@ export class CraftFormsFormBase extends HTMLElement {
                     ? (isEmpty(errorMsg) ? 'Error' : errorMsg)
                     : (customFailMsg || (isEmpty(errorMsg) ? 'Error' : errorMsg));
                 this._showNotification(noti, errMsg, 'alert');
+            } else {
+                this._showFallbackError(isEmpty(errorMsg) ? (customFailMsg || 'Error') : errorMsg);
             }
             event = 'onfail';
         }
@@ -2957,6 +2960,40 @@ export class CraftFormsFormBase extends HTMLElement {
             this.submitBtn.forEach(el => el.classList.remove('processing'));
             this.isSubmitting = false;
         }
+    }
+
+    /**
+     * A refused submission on a form without a Notification block (2.5.6): the server's
+     * message goes just above the submit button. Before, nothing showed and the button
+     * looked dead ("I click and nothing happens"), e.g. a booking refused as no longer
+     * available. An empty message removes it.
+     */
+    _showFallbackError(message) {
+        if (!this.formEl) return;
+        let el = this.formEl.querySelector(':scope .cf-submit-error');
+        if (!message) {
+            if (el) el.remove();
+            return;
+        }
+        if (!el) {
+            el = document.createElement('p');
+            el.className = 'cf-submit-error';
+            el.setAttribute('role', 'alert');
+            el.style.cssText = 'color:#cc1818;margin:0 0 .75em;';
+            const btn = (this.submitBtn || []).find(b => b && b.isConnected && !b.hidden) || (this.submitBtn || [])[0];
+            // Before the button's own block, so a row of buttons keeps its layout.
+            let anchor = btn || null;
+            while (anchor && anchor.parentElement && anchor.parentElement !== this.formEl
+                && anchor.parentElement.children.length === 1) {
+                anchor = anchor.parentElement;
+            }
+            if (anchor && anchor.parentNode) {
+                anchor.parentNode.insertBefore(el, anchor);
+            } else {
+                this.formEl.appendChild(el);
+            }
+        }
+        el.textContent = message;
     }
 
     _showNotification(noti, message, type) {

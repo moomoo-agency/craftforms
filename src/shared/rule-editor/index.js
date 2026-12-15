@@ -405,7 +405,12 @@ function ConditionRow({ condition, index, total, fields, smartVars, systemFields
                     ]}
                     groups={[
                         { label: __('Smart variables', 'craftforms'), options: smartVars.map((v) => ({ value: v.name, label: v.label })) },
-                        { label: __('Where the form is placed', 'craftforms'), options: systemFields.map((f) => ({ value: f.name, label: f.label })) },
+                        { label: __('Where the form is placed', 'craftforms'), options: systemFields.filter((f) => !f.group).map((f) => ({ value: f.name, label: f.label })) },
+                        // Other system values name their own group ("Repeater": Row number).
+                        ...[...new Set(systemFields.filter((f) => f.group).map((f) => f.group))].map((g) => ({
+                            label: g,
+                            options: systemFields.filter((f) => f.group === g).map((f) => ({ value: f.name, label: f.label })),
+                        })),
                     ]}
                     onChange={setField}
                 />

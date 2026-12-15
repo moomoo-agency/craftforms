@@ -6,6 +6,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import slugify from '../../../helpers/slugify';
 import CfModalFooter, { useDiscardGuard, differs } from '../../../shared/modal-footer';
 import { facetValueCounts, renameFacetValue, optionsToCsv, applyCsvToOptions } from '../utils/options-table-io';
+import { trimOptionValue } from '../utils/option-value';
 
 // How many changed cells the import preview lists before summarising the rest.
 const PREVIEW_LIMIT = 50;
@@ -45,8 +46,8 @@ function parsePastedLines(text, usedValues) {
  *
  * Bulk tools on top: rename one filter value everywhere, and a CSV round trip
  * (export, edit in a spreadsheet, import) that matches rows by Value, changes
- * only the columns the file has, previews before applying, and never touches
- * images.
+ * only the columns the file has, adds rows with a new Value as new options,
+ * previews before applying, and never removes options or touches images.
  */
 const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onClose, onSave, withGroups = false }) => {
     const [draft, setDraft] = useState(() => options.map((o) => ({ ...o })));
@@ -65,7 +66,7 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
 
     const showImage = optionStyle === 'image' || optionStyle === 'card';
     const showDescription = optionStyle === 'card';
-    const csvConfig = { facets, showImage, showDescription, showGroup: withGroups };
+    const csvConfig = { facets, showImage, showDescription, showGroup: withGroups, withChecked };
 
     const renameValues = useMemo(() => (renameFacet ? facetValueCounts(draft, renameFacet) : []), [draft, renameFacet]);
     const renameCount = renameValues.find((v) => v.value === renameFrom)?.count || 0;
@@ -113,7 +114,7 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
         setCsvImport(null);
     };
     const applyCsv = () => {
-        if (csvPreview?.changes.length) setDraft(csvPreview.options);
+        if (csvPreview?.changes.length || csvPreview?.added.length) setDraft(csvPreview.options);
         closeTool();
     };
 
@@ -142,7 +143,7 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
             return;
         }
         // Fill any value left empty from its label, the same rule the sidebar applies.
-        onSave(draft.map((o) => (o.label && !o.value ? { ...o, value: slugify(o.label) } : o)));
+        onSave(draft.map((o) => (o.label && !o.value ? { ...o, value: slugify(o.label) } : { ...o, value: trimOptionValue(o.value) })));
     };
 
     return (
@@ -232,17 +233,43 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
                     ) : (
                         <>
                             <p className="cf-opt-table__panel-note">
-                                {csvPreview.changes.length
-                                    ? sprintf(
-                                        /* translators: 1: number of changed cells, 2: number of options affected. */
-                                        _n('%1$d change in %2$d option.', '%1$d changes in %2$d options.', csvPreview.changes.length, 'craftforms'),
-                                        csvPreview.changes.length,
-                                        new Set(csvPreview.changes.map((c) => c.index)).size
-                                    )
-                                    : __('Nothing in the file differs from the table.', 'craftforms')}
-                                {' '}
-                                {__('Rows are matched by Value. Only the columns in the file change; options are never added or removed, and images are not touched.', 'craftforms')}
+                                {csvPreview.added.length > 0 && (
+                                    <>
+                                        <strong>
+                                            {sprintf(
+                                                /* translators: %d: number of options the import adds. */
+                                                _n('%d new option will be added.', '%d new options will be added.', csvPreview.added.length, 'craftforms'),
+                                                csvPreview.added.length
+                                            )}
+                                        </strong>
+                                        {' '}
+                                    </>
+                                )}
+                                {csvPreview.changes.length > 0 && (
+                                    <>
+                                        {sprintf(
+                                            /* translators: 1: number of changed cells, 2: number of options affected. */
+                                            _n('%1$d change in %2$d option.', '%1$d changes in %2$d options.', csvPreview.changes.length, 'craftforms'),
+                                            csvPreview.changes.length,
+                                            new Set(csvPreview.changes.map((c) => c.index)).size
+                                        )}
+                                        {' '}
+                                    </>
+                                )}
+                                {!csvPreview.changes.length && !csvPreview.added.length && (
+                                    <>{__('Nothing in the file differs from the table.', 'craftforms')}{' '}</>
+                                )}
+                                {__('Rows are matched by Value. A row with a new Value is added at the end. Only the columns in the file change; options are never removed, and images are not touched.', 'craftforms')}
                             </p>
+                            {csvPreview.added.length > 0 && (
+                                <p className="cf-opt-table__panel-note">
+                                    {sprintf(
+                                        /* translators: %s: list of option labels. */
+                                        __('New: %s', 'craftforms'),
+                                        csvPreview.added.slice(0, 10).map((o) => o.label).join(', ') + (csvPreview.added.length > 10 ? '…' : '')
+                                    )}
+                                </p>
+                            )}
                             {csvPreview.changes.length > 0 && (
                                 <div className="cf-opt-table__scroll cf-opt-table__preview">
                                     <table className="cf-opt-table">
@@ -273,13 +300,13 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
                                     )}
                                 </div>
                             )}
-                            {csvPreview.unmatched.length > 0 && (
+                            {csvPreview.duplicates.length > 0 && (
                                 <Notice status="warning" isDismissible={false}>
                                     {sprintf(
                                         /* translators: 1: number of rows, 2: list of values. */
-                                        _n('%1$d row has no matching option and will be skipped: %2$s', '%1$d rows have no matching option and will be skipped: %2$s', csvPreview.unmatched.length, 'craftforms'),
-                                        csvPreview.unmatched.length,
-                                        csvPreview.unmatched.slice(0, 10).join(', ') + (csvPreview.unmatched.length > 10 ? '…' : '')
+                                        _n('%1$d row repeats a Value that is already used and will be skipped: %2$s', '%1$d rows repeat a Value that is already used and will be skipped: %2$s', csvPreview.duplicates.length, 'craftforms'),
+                                        csvPreview.duplicates.length,
+                                        csvPreview.duplicates.slice(0, 10).join(', ') + (csvPreview.duplicates.length > 10 ? '…' : '')
                                     )}
                                 </Notice>
                             )}
@@ -298,7 +325,7 @@ const OptionsTableModal = ({ options, withChecked, optionStyle, facets = [], onC
                         </>
                     )}
                     <div className="cf-opt-table__paste-actions">
-                        <Button variant="secondary" onClick={applyCsv} disabled={!csvPreview.changes.length}>
+                        <Button variant="secondary" onClick={applyCsv} disabled={!csvPreview.changes.length && !csvPreview.added.length}>
                             {__('Apply changes', 'craftforms')}
                         </Button>
                         <Button variant="tertiary" onClick={closeTool}>{__('Cancel', 'craftforms')}</Button>

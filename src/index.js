@@ -33,6 +33,7 @@ import './blocks/shared/locked-pro-blocks';
 import './blocks/product-image';
 import './blocks/all-form-data';
 import './blocks/qr-barcode';
+import './blocks/page-break';
 import './blocks/shared/field-layout-guard';
 import './blocks/shared/help-popup-panel';
 import './blocks/shared/show-if-format';

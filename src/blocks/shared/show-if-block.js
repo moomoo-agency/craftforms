@@ -72,6 +72,8 @@ function ShowIfPanel({ attributes, setAttributes }) {
                         setOpen(false);
                     }}
                     onClose={() => setOpen(false)}
+                    onRemove={rule ? () => { setAttributes({ cfShowIf: undefined }); setOpen(false); } : undefined}
+                    removeLabel={__('Always show', 'craftforms')}
                 />
             )}
         </InspectorControls>

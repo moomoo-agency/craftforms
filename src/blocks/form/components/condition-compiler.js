@@ -118,3 +118,60 @@ export function buildRuleExpr(rule, multiFields = new Set()) {
         'value', '', multiFields.has(rule.conditionField)
     );
 }
+
+/**
+ * Build runtime logic objects from structured rules.
+ * Returns { displayFieldsLogic, disableFieldsLogic, displayOptionsLogic, disableSubmitRules }
+ */
+/**
+ * A rule target as the selector the form runtime and the server read. A section
+ * ("section:<name>") is its fieldset: hiding or disabling it covers every field inside.
+ */
+export const targetSelector = (target, kind) => {
+    if (String(target).startsWith('section:')) {
+        return `[data-craftforms-section="${String(target).slice(8)}"]`;
+    }
+    return kind === 'display' ? `[data-craftforms-field="${target}"]` : `field:${target}`;
+};
+
+export function buildRuntimeLogic(rules, formFields = []) {
+    const multiFields = new Set((formFields || []).filter(isMultiValueField).map(f => f.name));
+    const displayLogic = {};
+    const disableLogic = {};
+    const optionsLogic = {};
+    const submitRules  = [];
+
+    rules.forEach(rule => {
+        const { action, targets } = rule;
+        const expr = buildRuleExpr(rule, multiFields);
+
+        if (action === 'show' || action === 'hide') {
+            const key = targets.map(t => targetSelector(t, 'display')).join(',');
+            displayLogic[key] = action === 'show' ? expr : `!(${expr})`;
+        } else if (action === 'show-element' || action === 'hide-element') {
+            const key = rule.cssSelector;
+            displayLogic[key] = action === 'show-element' ? expr : `!(${expr})`;
+        } else if (action === 'block-submit') {
+            // Whole-form rule: the expression says when submission is refused, and the
+            // message says why. Enforced again server-side — see Submission_Controller.
+            submitRules.push({ expression: expr, message: rule.message || '' });
+        } else if (action === 'show-option' || action === 'hide-option') {
+            const { targetField, targetOptions = [] } = rule;
+            const ruleExpr = action === 'show-option' ? expr : `!(${expr})`;
+            targetOptions.forEach(optVal => {
+                const key = `${targetField}:${optVal}`;
+                optionsLogic[key] = optionsLogic[key] ? `(${optionsLogic[key]}) && (${ruleExpr})` : ruleExpr;
+            });
+        } else {
+            const key = targets.map(t => targetSelector(t, 'disable')).join(',');
+            disableLogic[key] = action === 'disable' ? expr : `!(${expr})`;
+        }
+    });
+
+    return {
+        displayFieldsLogic: displayLogic,
+        disableFieldsLogic: disableLogic,
+        displayOptionsLogic: optionsLogic,
+        disableSubmitRules: submitRules,
+    };
+}

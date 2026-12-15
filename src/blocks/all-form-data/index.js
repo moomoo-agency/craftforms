@@ -26,6 +26,7 @@ const TOKEN_BY_FORMAT = {
     table: '{{all_fields.table}}',
     list: '{{all_fields.list}}',
     paragraphs: '{{all_fields.paragraphs}}',
+    json: '{{all_fields.json}}',
 };
 
 registerBlockType(blockMetadata.name, {
@@ -33,8 +34,13 @@ registerBlockType(blockMetadata.name, {
     icon: { src: ICON },
 
     edit: ({ attributes, setAttributes }) => {
-        const { format, groupBySteps } = attributes;
-        const token = TOKEN_BY_FORMAT[format || 'table'].replace('}}', groupBySteps ? '_by_step}}' : '}}');
+        const { format, groupBySteps, rowSpacing } = attributes;
+        const base = TOKEN_BY_FORMAT[format] || TOKEN_BY_FORMAT.table;
+        // JSON has no step groups: it is the answers by field name.
+        const stepped = groupBySteps && format !== 'json' ? base.replace('}}', '_by_step}}') : base;
+        // Tables: tighter or roomier rows (2.5.7), e.g. {{all_fields.table_compact}}.
+        const isTable = (format || 'table') === 'table';
+        const token = isTable && ['compact', 'roomy'].includes(rowSpacing) ? stepped.replace('}}', `_${rowSpacing}}}`) : stepped;
         const blockProps = useBlockProps();
 
         return (
@@ -51,17 +57,30 @@ registerBlockType(blockMetadata.name, {
                                 { label: __('Table', 'craftforms'), value: 'table' },
                                 { label: __('Bulleted list', 'craftforms'), value: 'list' },
                                 { label: __('Paragraphs', 'craftforms'), value: 'paragraphs' },
+                                { label: __('JSON (to copy)', 'craftforms'), value: 'json' },
                             ]}
                             onChange={(value) => setAttributes({ format: value })}
                             __nextHasNoMarginBottom
                         />
-                        <ToggleControl
+                        {format !== 'json' && <ToggleControl
                             __nextHasNoMarginBottom
                             label={__('Group by step', 'craftforms')}
                             help={__('For multi-step forms: the answers under each step’s title. Steps the visitor skipped are left out. Forms without steps show the plain list.', 'craftforms')}
                             checked={!!groupBySteps}
                             onChange={(value) => setAttributes({ groupBySteps: value })}
-                        />
+                        />}
+                        {isTable && <SelectControl
+                            __nextHasNoMarginBottom
+                            label={__('Row spacing', 'craftforms')}
+                            value={rowSpacing || 'normal'}
+                            options={[
+                                { label: __('Compact', 'craftforms'), value: 'compact' },
+                                { label: __('Normal', 'craftforms'), value: 'normal' },
+                                { label: __('Roomy', 'craftforms'), value: 'roomy' },
+                            ]}
+                            onChange={(value) => setAttributes({ rowSpacing: value === 'normal' ? undefined : value })}
+                            help={__('Compact rows help a long list of answers fit on one page.', 'craftforms')}
+                        />}
                         <Notice status="info" isDismissible={false} style={{ marginTop: '12px' }}>
                             {__('For Email and PDF templates only — the token below is what actually gets sent/generated. It won\'t resolve inside a regular form.', 'craftforms')}
                         </Notice>

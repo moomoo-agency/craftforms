@@ -13,11 +13,17 @@
     "groupBySteps": {
       "type": "boolean",
       "default": false
+    },
+    "rowSpacing": {
+      "type": "string"
     }
   },
   "supports": {
     "html": false,
-    "spacing": { "margin": true, "padding": true }
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
   },
   "editorScript": "craftforms-blocks",
   "textdomain": "craftforms"

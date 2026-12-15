@@ -19,8 +19,12 @@ import { ConditionsEditor, MODE_FORM, toDraft, serializeRule, validateDraft } fr
  * @param {Function} props.onSave
  * @param {Function} props.onCancel
  * @param {string}   [props.saveLabel]
+ * @param {Function} [props.onRemove]    Removes the whole condition. The rows keep at
+ *                                       least one, so without this button a single
+ *                                       condition could not be removed in the modal.
+ * @param {string}   [props.removeLabel]
  */
-const ConditionalRuleEditor = ({ rule, formFields, smartVariables = [], onSave, onCancel, saveLabel }) => {
+const ConditionalRuleEditor = ({ rule, formFields, smartVariables = [], onSave, onCancel, saveLabel, onRemove, removeLabel }) => {
     const [draft, setDraft] = useState(() => toDraft(rule, MODE_FORM));
     const [attempted, setAttempted] = useState(false);
 
@@ -52,6 +56,11 @@ const ConditionalRuleEditor = ({ rule, formFields, smartVariables = [], onSave, 
                 </ul>
             )}
             <div className="cf-rule-editor__footer">
+                {onRemove && (
+                    <Button variant="link" isDestructive onClick={onRemove} style={{ marginRight: 'auto' }}>
+                        {removeLabel || __('Remove', 'craftforms')}
+                    </Button>
+                )}
                 <Button variant="secondary" onClick={onCancel}>
                     {__('Cancel', 'craftforms')}
                 </Button>

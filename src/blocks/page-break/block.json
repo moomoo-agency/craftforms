@@ -1,0 +1,17 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "craftforms/page-break",
+    "title": "Page Break",
+    "category": "design",
+    "description": "Starts a new page in a PDF. What comes after it begins at the top of the next page.",
+    "keywords": ["page", "break", "pdf", "new page"],
+    "textdomain": "craftforms",
+    "attributes": {},
+    "supports": {
+        "html": false,
+        "multiple": true,
+        "reusable": false
+    },
+    "editorScript": "craftforms-blocks"
+}

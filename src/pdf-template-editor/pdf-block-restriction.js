@@ -27,12 +27,17 @@
         'core/columns',
         'core/column',
         'core/table',
+        'core/media-text',
         'core/quote',
         'craftforms/qr-barcode',
+        'craftforms/page-break',
         'craftforms/all-form-data',
         'craftforms/order-items',
         'craftforms/payment-details',
-    ];
+    ].concat(
+        // More blocks a PRO package adds (Custom HTML), printed before this file.
+        Array.isArray(window.craftformsPdfExtraBlocks) ? window.craftformsPdfExtraBlocks : []
+    );
 
     addFilter(
         'blocks.registerBlockType',

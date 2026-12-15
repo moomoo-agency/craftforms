@@ -88,6 +88,14 @@ const SelectFieldPanels = ({ attributes, setAttributes }) => {
                                 help={__('Shown until a choice is made. Leave empty for the default.', 'craftforms')}
                             />
                         )}
+                        {!attributes.multiple && (
+                            <ToggleControl
+                                label={__('Search box in the list', 'craftforms')}
+                                checked={!!attributes.searchable}
+                                onChange={(value) => setAttributes({ searchable: value })}
+                                help={__('Visitors can type to find an option. Good for long lists, like countries.', 'craftforms')}
+                            />
+                        )}
                     </CollapsibleSection>
                 </div>
             </PanelBody>

@@ -4,6 +4,7 @@
  */
 
 import * as csstree from 'css-tree';
+import { convertLayoutsToTables } from './email-tables';
 
 /**
  * Utility: Check if value is nil (null or undefined)
@@ -179,6 +180,40 @@ const getAppliedCssProps = (el, styleSheets) => {
 class EmailCompiler {
     constructor() {
         this.editorMode = null; // 'iframe' or 'iframeless'
+        // Which template this compiler builds: 'email' here, 'pdf' in PdfCompiler.
+        // Extensions read it in the compile actions below.
+        this.kind = 'email';
+    }
+
+    /**
+     * Run an action extensions can hook into (wp.hooks), with the cloned canvas and
+     * this compiler. PRO adds email layouts here (Columns as tables, Custom HTML).
+     *
+     * - craftforms.templateCompile.cloned: right after the canvas is cloned, before
+     *   the editor elements are cleaned; blocks still carry data-block.
+     * - craftforms.templateCompile.beforeClassStrip: styles are inlined, classes still on.
+     *
+     * @param {string}      name
+     * @param {HTMLElement} container
+     */
+    runCompileAction(name, container) {
+        const hooks = (typeof window !== 'undefined') ? window.wp?.hooks : null;
+        if (hooks?.doAction) {
+            hooks.doAction(name, container, this);
+        }
+    }
+
+    /**
+     * Columns, Media & Text, Row groups and Buttons rows as tables (email-tables.js):
+     * Outlook reads neither flexbox nor grid. Filter craftforms.templateCompile.stackOnPhones
+     * (PRO) marks the cells that its phone CSS stacks.
+     *
+     * @param {HTMLElement} container Styles inlined, classes still on.
+     */
+    convertLayouts(container) {
+        const hooks = (typeof window !== 'undefined') ? window.wp?.hooks : null;
+        const stack = !!(hooks?.applyFilters && hooks.applyFilters('craftforms.templateCompile.stackOnPhones', false, this));
+        this.layouts = convertLayoutsToTables(container, { stack });
     }
 
     /**
@@ -284,6 +319,30 @@ class EmailCompiler {
                 link.appendChild(el.firstChild);
             }
             el.replaceWith(link);
+        });
+
+        // STEP 0b: Image blocks. The canvas shows the editor's own alt text ("This image
+        // has an empty alt attribute; its file name is …") and no link: take both from
+        // the block's attributes, while the block id is still on the element.
+        container.querySelectorAll('figure.wp-block-image img, .wp-block-image > img').forEach(img => {
+            const clientId = img.closest('[data-block]')?.getAttribute('data-block');
+            const attrs = clientId ? window.wp?.data?.select('core/block-editor')?.getBlockAttributes(clientId) : null;
+            if (!attrs) {
+                return;
+            }
+            img.setAttribute('alt', attrs.alt || '');
+            if (attrs.href && !img.closest('a')) {
+                const link = document.createElement('a');
+                link.setAttribute('href', attrs.href);
+                if (attrs.linkTarget) {
+                    link.setAttribute('target', attrs.linkTarget);
+                }
+                if (attrs.rel) {
+                    link.setAttribute('rel', attrs.rel);
+                }
+                img.replaceWith(link);
+                link.appendChild(img);
+            }
         });
 
         // STEP 1: Unwrap editor DIV wrappers (BEFORE removing editor elements)
@@ -405,6 +464,62 @@ class EmailCompiler {
     }
 
     /**
+     * Images that look the same in every email client and in the PDF (2.5.7).
+     *
+     * - A centered or right-aligned image block is centered by the editor with
+     *   display:table + auto side margins. Outlook ignores auto margins on a figure, and
+     *   the PDF document resets the side margins of top-level blocks: the logo came out
+     *   on the left. The figure becomes a full-width block that aligns its content with
+     *   text-align, which every client and Dompdf read.
+     * - width/height attributes take the size the image is shown at: Outlook uses them
+     *   and ignores CSS width, so a 200px logo kept its file's 960px.
+     *
+     * @param {HTMLElement} container Cloned canvas, classes still on.
+     */
+    fixImages(container) {
+        container.querySelectorAll('img').forEach(img => {
+            const size = img.getAttribute('data-cf-render-size');
+            img.removeAttribute('data-cf-render-size');
+            if (size) {
+                const [w, h] = size.split('x').map(Number);
+                img.setAttribute('width', String(w));
+                if (h > 0) {
+                    img.setAttribute('height', String(h));
+                }
+            }
+        });
+
+        container.querySelectorAll('figure.wp-block-image, .wp-block-image').forEach(figure => {
+            const align = figure.classList.contains('aligncenter') ? 'center'
+                : figure.classList.contains('alignright') ? 'right'
+                : figure.classList.contains('alignleft') ? 'left'
+                : '';
+            const img = figure.querySelector('img');
+            if (!align || !img) {
+                return;
+            }
+            if (align === 'center') {
+                figure.style.setProperty('display', 'block');
+                figure.style.setProperty('float', 'none');
+                figure.style.setProperty('margin-left', '0px');
+                figure.style.setProperty('margin-right', '0px');
+                figure.style.setProperty('width', 'auto');
+                figure.style.setProperty('text-align', 'center');
+                figure.querySelectorAll('figcaption').forEach(c => c.style.setProperty('display', 'block'));
+            }
+            // Left / right keep their float (text flows around them); Outlook reads align.
+            if (align !== 'center') {
+                img.setAttribute('align', align);
+            }
+            img.style.setProperty('display', 'inline-block');
+            const link = img.parentElement?.tagName === 'A' ? img.parentElement : null;
+            if (link) {
+                link.style.setProperty('display', 'inline-block');
+            }
+        });
+    }
+
+    /**
      * Preserve Mustache variables before processing
      * @param {HTMLElement} container - Container element
      * @returns {Map} Map of placeholders to original values
@@ -469,8 +584,21 @@ class EmailCompiler {
      */
     removeAllClasses(container) {
         container.querySelectorAll('[class]').forEach(el => {
+            // Code an author wrote (data-cf-raw) keeps its classes for its own CSS.
+            if (el.closest('[data-cf-raw]')) {
+                return;
+            }
             el.removeAttribute('class');
         });
+        // Classes an extension asked to keep (data-cf-keep-class), for CSS sent with the email.
+        container.querySelectorAll('[data-cf-keep-class]').forEach(el => {
+            const keep = el.getAttribute('data-cf-keep-class').trim();
+            el.removeAttribute('data-cf-keep-class');
+            if (keep) {
+                el.setAttribute('class', keep);
+            }
+        });
+        container.querySelectorAll('[data-cf-raw]').forEach(el => el.removeAttribute('data-cf-raw'));
     }
 
     /**
@@ -732,14 +860,27 @@ class EmailCompiler {
                 stylesMap.set(index, appliedStyles);
             });
 
+            // Step 4b: The size each image is shown at, for its width/height attributes
+            // (Outlook sizes an image by them, not by CSS).
+            const imageEls = [...contentElement.querySelectorAll('img')];
+            imageEls.forEach(img => {
+                const box = img.getBoundingClientRect();
+                if (box.width > 0) {
+                    img.setAttribute('data-cf-render-size', `${Math.round(box.width)}x${Math.round(box.height)}`);
+                }
+            });
+
             // Step 5: Clone content (avoid modifying live editor)
             const clonedContainer = contentElement.cloneNode(true);
+            imageEls.forEach(img => img.removeAttribute('data-cf-render-size'));
 
             // Remove data attributes from original elements (cleanup)
             originalElements.forEach(el => {
                 el.removeAttribute('data-compile-index');
             });
             showIfEls.forEach(el => el.classList.add('has-cf-show-if'));
+
+            this.runCompileAction('craftforms.templateCompile.cloned', clonedContainer);
 
             // Step 6: Clean editor-specific elements
             this.cleanEditorElements(clonedContainer);
@@ -759,6 +900,11 @@ class EmailCompiler {
                 if (appliedStyles) {
                     // Apply styles to element
                     Object.keys(appliedStyles).forEach(prop => {
+                        // Editor-only: pointer-events:none on a linked image made the
+                        // link unclickable where a mail app reads it (2.5.7).
+                        if (prop === 'pointer-events' || prop === 'cursor') {
+                            return;
+                        }
                         const value = appliedStyles[prop];
                         el.style.setProperty(prop, value);
                     });
@@ -767,6 +913,9 @@ class EmailCompiler {
                 // Remove the temporary data attribute
                 el.removeAttribute('data-compile-index');
             });
+
+            // Step 8-img: Images as every email client and Dompdf show them (2.5.7).
+            this.fixImages(clonedContainer);
 
             // Step 8-btn: Button links render as padded pills, not underlined text.
             clonedContainer.querySelectorAll('a.wp-block-button__link').forEach(link => {
@@ -785,6 +934,11 @@ class EmailCompiler {
             // Step 8b: Normalize fonts to email-safe stacks (no-op for PDF, which
             // embeds the real fonts) so the sent email matches the preview.
             this.normalizeFonts(clonedContainer);
+
+            // Step 8c: Rows as tables (2.5.6).
+            this.convertLayouts(clonedContainer);
+
+            this.runCompileAction('craftforms.templateCompile.beforeClassStrip', clonedContainer);
 
             // Step 9: Remove all CSS classes (since styles are now inlined)
             this.removeAllClasses(clonedContainer);

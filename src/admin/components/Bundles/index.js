@@ -318,7 +318,7 @@ export function BundleImportModal( { isOpen, onClose, onImported, onCatalogFile 
                         <p>{ __( 'Choose a file exported from CraftForms: a form, a template, a flow, a catalog item or several at once. You see what it will do before anything changes.', 'craftforms' ) }</p>
                         <p className="craftforms-bundle__file">
                             <label htmlFor="craftforms-import-file">{ __( 'File to import', 'craftforms' ) }</label>
-                            <input id="craftforms-import-file" type="file" accept=".html,.json" onChange={ readFile } />
+                            <input id="craftforms-import-file" type="file" accept=".html,.json,.txt" onChange={ readFile } />
                         </p>
                         { ! busy && (
                             <div className="craftforms-admin-modal__footer">

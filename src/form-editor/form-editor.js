@@ -11,6 +11,8 @@ import apiFetch from '@wordpress/api-fetch';
 import HideTitle from '../email-template-editor/hide-title';
 import { showLockedFeatures } from '../shared/locked-features';
 import LockedProBlocksNotice from './LockedProBlocksNotice';
+import FormCheckNotices from './form-check/FormCheckNotices';
+import FieldRenameNotices from './form-check/FieldRenameNotices';
 import ActionItem from '../blocks/form/components/ActionItem';
 import ActionsLibraryModal from '../blocks/form/components/ActionsLibraryModal';
 import ActionSettingsModal from '../blocks/form/components/ActionSettingsModal';
@@ -820,6 +822,14 @@ domReady(() => {
     });
     registerPlugin('craftforms-locked-pro-blocks', {
         render: LockedProBlocksNotice,
+        icon: null
+    });
+    registerPlugin('craftforms-form-check', {
+        render: FormCheckNotices,
+        icon: null
+    });
+    registerPlugin('craftforms-field-rename', {
+        render: FieldRenameNotices,
         icon: null
     });
 });
