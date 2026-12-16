@@ -8,6 +8,7 @@ import {
 } from '../../helpers/columns';
 import { columnableFields, guessColumns, loadColumnChoice, saveColumnChoice } from '../../helpers/submissionColumns';
 import ColumnChips from './ColumnChips';
+import { useSealedInbox, SealedInboxBar } from './SealedInbox';
 import FieldFilters from '../FieldFilters';
 import { getPageIndexAfterDelete } from '../../helpers/pagination';
 import { hasFiles } from '../../helpers/fileFieldLinks';
@@ -42,6 +43,8 @@ const LEGEND_FOR = {
 
 function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
     const [submissions, setSubmissions] = useState([]);
+    // Encrypted inbox: sealed rows opened in the browser with the passphrase.
+    const inbox = useSealedInbox();
     const [selectedItem, setSelectedItem] = useState({});
     const [selectedItemIndex, setSelectedItemIndex] = useState(null);
     const [openDeleteModal, setOpenDeleteModal] = useState(false);
@@ -127,7 +130,7 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
                 sort: formId ? sortField : '',
             });
 
-            setSubmissions(response.data);
+            setSubmissions(await inbox.openRows(response.data, formId ? fieldNames : []));
             setRowsView({ formId, fields: formFields.fields });
             setTotalItems(response.total);
             setTotalPages(response.totalPages);
@@ -142,7 +145,7 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
         } finally {
             setLoading(false);
         }
-    }, [pagination.pageIndex, pagination.pageSize, statusFilter, formId, formFields, search, order, fieldFilters, sortField]);
+    }, [pagination.pageIndex, pagination.pageSize, statusFilter, formId, formFields, search, order, fieldFilters, sortField, inbox.openRows]);
 
     // Typing pauses for 300ms before the list searches; ?s= follows.
     useEffect(() => {
@@ -434,6 +437,7 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
             } else {
                 full = await submissionsAPI.getSubmission(item.id);
             }
+            full = await inbox.openFull(full);
             // Paging through the modal can outrun a response.
             if (openIdRef.current === item.id) {
                 setSelectedItem(full);
@@ -445,6 +449,14 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
             if (openIdRef.current === item.id) {
                 setDetailLoading(false);
             }
+        }
+    };
+
+    // The inbox was unlocked or locked: reload the rows, and the open submission.
+    const afterUnlock = () => {
+        fetchSubmissions();
+        if (selectedItem?.id) {
+            readItem({ ...selectedItem, data: undefined, status: 'read' }, selectedItemIndex);
         }
     };
 
@@ -673,6 +685,7 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
                 />
                 </div>
             )}
+            <SealedInboxBar inbox={inbox} onChange={afterUnlock} />
             {error ? (
                 <div className="craftforms-admin-table-wrapper__error" role="alert">
                     <span>{__('The submissions could not be loaded.', 'craftforms')} {error}</span>
@@ -997,6 +1010,9 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
                                 </div>
                             )}
                         </DetailsSection>
+                        {selectedItem.locked && (
+                            <SealedInboxBar inbox={{ ...inbox, lockedCount: 1 }} onChange={afterUnlock} />
+                        )}
                         {selectedItem && selectedItem.data
                             ? (
                             <dl className="craftforms-admin-submission__info">

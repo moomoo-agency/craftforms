@@ -319,6 +319,10 @@ export function planRename({ blocks, meta, from, to, section = false }) {
                 patch.customerMapping = Object.fromEntries(Object.entries(cm).map(([k, v]) => [k, v === from ? to : v]));
                 add('payment');
             }
+            if (attrs.receiptQuantity && attrs.receiptQuantity === from) {
+                patch.receiptQuantity = to;
+                add('payment');
+            }
         }
         if (b.name === 'craftforms/step' && Array.isArray(attrs.rules)) {
             let n = 0;

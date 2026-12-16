@@ -1,6 +1,7 @@
 import { useState } from '@wordpress/element';
 import { CraftFormsLogoFull, LightbulbIcon } from '../Icons';
 import FeatureRequestModal from '../FeatureRequestModal';
+import CraftBotPanel, { CraftBotButton } from '../CraftBot';
 import RecordsTabs from '../RecordsTabs';
 
 // lang
@@ -9,7 +10,9 @@ const { __ } = wp.i18n;
 const TopBar = () => {
     const docsUrl = 'https://kb.craftformswp.com';
     const fbGroupUrl = 'https://www.facebook.com/groups/craftforms';
-    const [isFeatureModalOpen, setIsFeatureModalOpen] = useState(false);
+    // CraftBot in the block editors links here with ?craftforms_feature_request=1.
+    const [isFeatureModalOpen, setIsFeatureModalOpen] = useState(() => new URLSearchParams(window.location.search).get('craftforms_feature_request') === '1');
+    const [isCraftBotOpen, setIsCraftBotOpen] = useState(false);
     /*const supportUrl = 'https://craftformswp.com/support/';
     const upgradeUrl = 'https://craftformswp.com/pro/';*/
 
@@ -45,6 +48,7 @@ const TopBar = () => {
                 <a href={docsUrl} target="_blank" rel="noopener noreferrer" className="craftforms-admin-topbar__link">
                     {__('Documentation', 'craftforms')}
                 </a>
+                <CraftBotButton onClick={() => setIsCraftBotOpen(true)} />
                 <button
                     className="craftforms-admin-topbar__btn--feature"
                     onClick={() => setIsFeatureModalOpen(true)}
@@ -59,6 +63,14 @@ const TopBar = () => {
                     {__('Get Pro', 'craftforms')}
                 </a>*/}
             </div>
+            <CraftBotPanel
+                isOpen={isCraftBotOpen}
+                onClose={() => setIsCraftBotOpen(false)}
+                onRequestFeature={() => {
+                    setIsCraftBotOpen(false);
+                    setIsFeatureModalOpen(true);
+                }}
+            />
             <FeatureRequestModal
                 isOpen={isFeatureModalOpen}
                 onClose={() => setIsFeatureModalOpen(false)}

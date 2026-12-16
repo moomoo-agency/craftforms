@@ -10,6 +10,7 @@ import IntegrationsTab from './IntegrationsTab';
 import SpamProtectionTab from './SpamProtectionTab';
 import FormStylesTab from './FormStylesTab';
 import ImportFormsTab from './ImportFormsTab';
+import EncryptionTab from './EncryptionTab';
 import { useAdminExtensions } from '../../extensions';
 
 const { __ } = wp.i18n;
@@ -56,6 +57,7 @@ const FREE_TABS = [
     ...(showWorkSettings && canEditWpSettings ? [{ id: 'team-access', group: 'general', order: 30, label: __('Team Access', 'craftforms'), render: () => <TeamAccessTab /> }] : []),
     // Free: the site's colours, fonts and spacing in every form (FORM_STYLES.md).
     ...(canManageOptions ? [{ id: 'form-styles', group: 'general', order: 50, label: __('Form styles', 'craftforms'), render: () => <FormStylesTab /> }] : []),
+    ...(canManageOptions && window.craftformsAdmin?.showEncryption !== false ? [{ id: 'encryption', group: 'general', order: 60, label: __('Privacy & encryption', 'craftforms'), render: () => <EncryptionTab /> }] : []),
     // Free: connections hold API keys, so settings-capable users only.
     ...(canManageOptions ? [{ id: 'integrations', group: 'connections', order: 10, label: __('Integrations', 'craftforms'), render: () => <IntegrationsTab /> }] : []),
     // Free: Cloudflare Turnstile keys; settings-capable users only, like Integrations.
