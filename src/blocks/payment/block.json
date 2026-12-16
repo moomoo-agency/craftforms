@@ -36,6 +36,14 @@
 			"type": "object",
 			"default": {}
 		},
+		"receiptName": {
+			"type": "string",
+			"default": ""
+		},
+		"receiptQuantity": {
+			"type": "string",
+			"default": ""
+		},
 		"depositType": {
 			"type": "string",
 			"enum": [

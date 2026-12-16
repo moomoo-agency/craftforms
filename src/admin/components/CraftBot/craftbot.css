@@ -1,0 +1,292 @@
+/* CraftBot panel (index.js). A tall dialog on the right, on top of the Modal component. */
+
+.craftforms-admin-modal-backdrop:has(.craftforms-admin-modal--craftbot) {
+    justify-content: flex-end;
+    align-items: stretch;
+}
+
+.craftforms-admin-modal.craftforms-admin-modal--craftbot {
+    max-width: 30rem;
+    max-height: none;
+    height: 100%;
+}
+
+.craftforms-admin-modal--craftbot .craftforms-admin-modal__header {
+    padding: var(--craftforms-space-4) var(--craftforms-space-6);
+}
+
+.craftforms-admin-modal--craftbot .craftforms-admin-modal__body {
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.craftforms-craftbot {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    container-type: inline-size;
+}
+
+.craftforms-craftbot__messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--craftforms-space-4) var(--craftforms-space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-4);
+}
+
+.craftforms-craftbot__intro p {
+    margin: 0 0 var(--craftforms-space-3);
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-craftbot__examples {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-craftbot__msg {
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-craftbot__msg--user {
+    align-items: flex-end;
+}
+
+.craftforms-craftbot__bubble {
+    max-width: 92%;
+    padding: var(--craftforms-space-3) var(--craftforms-space-4);
+    border-radius: var(--craftforms-radius-lg);
+    font-size: var(--craftforms-text-sm);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.craftforms-craftbot__msg--user .craftforms-craftbot__bubble {
+    background: var(--craftforms-primary-600);
+    color: var(--craftforms-white);
+    white-space: pre-wrap;
+}
+
+.craftforms-craftbot__msg--bot .craftforms-craftbot__bubble {
+    background: var(--craftforms-gray-100);
+    color: var(--craftforms-gray-800);
+}
+
+.craftforms-craftbot__bubble p,
+.craftforms-craftbot__bubble ul,
+.craftforms-craftbot__bubble ol {
+    margin: 0 0 var(--craftforms-space-2);
+}
+
+.craftforms-craftbot__bubble ul,
+.craftforms-craftbot__bubble ol {
+    padding-left: var(--craftforms-space-5);
+}
+
+.craftforms-craftbot__bubble ul {
+    list-style: disc;
+}
+
+.craftforms-craftbot__bubble ol {
+    list-style: decimal;
+}
+
+.craftforms-craftbot__links {
+    margin-top: var(--craftforms-space-3);
+    padding-top: var(--craftforms-space-2);
+    border-top: 1px solid var(--craftforms-gray-200);
+}
+
+.craftforms-craftbot__links-title {
+    margin: 0 0 var(--craftforms-space-1);
+    font-weight: var(--craftforms-font-semibold);
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-craftbot__bubble .craftforms-craftbot__links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.craftforms-craftbot__links li {
+    margin: 0 0 var(--craftforms-space-1);
+}
+
+.craftforms-craftbot__source {
+    display: inline-block;
+    margin-right: var(--craftforms-space-2);
+    padding: 0 var(--craftforms-space-2);
+    border-radius: 999px;
+    background: var(--craftforms-white);
+    color: var(--craftforms-gray-600);
+    font-size: 0.75rem;
+}
+
+.craftforms-craftbot__actions,
+.craftforms-craftbot__rate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--craftforms-space-2);
+    font-size: var(--craftforms-text-sm);
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-craftbot__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--craftforms-space-1) var(--craftforms-space-3);
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: 999px;
+    background: var(--craftforms-white);
+    color: var(--craftforms-gray-700);
+    font-size: var(--craftforms-text-sm);
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.craftforms-craftbot__chip:hover,
+.craftforms-craftbot__chip:focus-visible {
+    border-color: var(--craftforms-primary-600);
+    color: var(--craftforms-primary-700);
+}
+
+.craftforms-craftbot__chip.is-on {
+    background: var(--craftforms-primary-50);
+    border-color: var(--craftforms-primary-600);
+    color: var(--craftforms-primary-700);
+}
+
+.craftforms-craftbot__busy {
+    margin: 0;
+    color: var(--craftforms-gray-500);
+    font-size: var(--craftforms-text-sm);
+}
+
+.craftforms-craftbot__error {
+    margin: 0 var(--craftforms-space-6) var(--craftforms-space-2);
+    color: var(--craftforms-danger-600);
+    font-size: var(--craftforms-text-sm);
+}
+
+.craftforms-craftbot__send .craftforms-craftbot__error {
+    margin: 0;
+}
+
+.craftforms-craftbot__send {
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-2);
+    padding: var(--craftforms-space-3);
+    border: 1px solid var(--craftforms-gray-200);
+    border-radius: var(--craftforms-radius-md);
+    font-size: var(--craftforms-text-sm);
+}
+
+.craftforms-craftbot__send-intro {
+    margin: 0;
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-craftbot__send label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-1);
+    flex: 1;
+    min-width: 0;
+}
+
+.craftforms-craftbot__send-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-2);
+}
+
+@container (min-width: 26rem) {
+    .craftforms-craftbot__send-row {
+        flex-direction: row;
+    }
+}
+
+.craftforms-craftbot__send-actions {
+    display: flex;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-craftbot__sent {
+    margin: 0;
+    color: var(--craftforms-gray-700);
+    font-size: var(--craftforms-text-sm);
+}
+
+.craftforms-craftbot__composer {
+    display: flex;
+    gap: var(--craftforms-space-2);
+    align-items: flex-end;
+    padding: var(--craftforms-space-3) var(--craftforms-space-6);
+    border-top: 1px solid var(--craftforms-gray-200);
+}
+
+.craftforms-craftbot__composer textarea {
+    flex: 1;
+    min-width: 0;
+    resize: vertical;
+}
+
+.craftforms-craftbot__footer {
+    padding: 0 var(--craftforms-space-6) var(--craftforms-space-3);
+    font-size: 0.75rem;
+    color: var(--craftforms-gray-500);
+}
+
+.craftforms-craftbot__footer p {
+    margin: 0 0 var(--craftforms-space-1);
+}
+
+.craftforms-craftbot__footer-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-craftbot__link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--craftforms-primary-700);
+    font-size: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.craftforms-craftbot__locked {
+    padding: var(--craftforms-space-6);
+}
+
+.craftforms-craftbot__locked p {
+    margin: 0 0 var(--craftforms-space-4);
+}
+
+.craftforms-craftbot__locked-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--craftforms-space-2);
+}

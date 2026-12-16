@@ -15,11 +15,32 @@
  * instead of the browser's; picking an option sets the select's value and fires
  * input + change. The list is built from the select's options each time it opens,
  * so options that change later (catalog, field choices) are always current.
+ *
+ * Search starts at the first letter; the best matches come first (see rank()). A
+ * polite live region tells screen readers how many options match.
  */
 let uid = 0;
 
 // Case and accents don't matter ("osterreich" finds "Österreich").
 const fold = text => String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+/**
+ * How well an option's label matches the typed text, best first: 0 the label starts
+ * with it ("n" → Namibia, Netherlands), 1 a word in it does ("k" → United Kingdom),
+ * 2 it is anywhere in the label, 3 only in its group's name; -1 no match. Results
+ * show best first, so one letter is enough to find an option.
+ */
+const rank = (label, group, q) => {
+    if (label.startsWith(q)) return 0;
+    const at = label.indexOf(q);
+    if (at > 0) {
+        for (let i = at; i !== -1; i = label.indexOf(q, i + 1)) {
+            if (/[^a-z0-9]/.test(label[i - 1])) return 1;
+        }
+        return 2;
+    }
+    return group && group.includes(q) ? 3 : -1;
+};
 
 class CraftFormsSelectSearch extends HTMLElement {
     connectedCallback() {
@@ -102,7 +123,13 @@ class CraftFormsSelectSearch extends HTMLElement {
         this.empty.textContent = this.dataset.labelEmpty || 'No match';
         this.empty.hidden = true;
 
-        dd.append(this.search, this.list, this.empty);
+        // Screen readers hear how many options match as the visitor types.
+        this.status = document.createElement('div');
+        this.status.className = 'cf-select-search__status';
+        this.status.setAttribute('role', 'status');
+        this.status.setAttribute('aria-live', 'polite');
+
+        dd.append(this.search, this.list, this.empty, this.status);
         this.append(dd);
         this.dropdown = dd;
 
@@ -135,7 +162,7 @@ class CraftFormsSelectSearch extends HTMLElement {
                     head.className = 'cf-select-search__group';
                     head.setAttribute('role', 'presentation');
                     head.textContent = parent.label;
-                    head.dataset.group = '1';
+                    head.dataset.head = '1';
                     frag.append(head);
                 }
             }
@@ -146,7 +173,9 @@ class CraftFormsSelectSearch extends HTMLElement {
             li.setAttribute('aria-selected', opt.selected && opt.value !== '' ? 'true' : 'false');
             if (opt.disabled || (parent && parent.disabled)) li.setAttribute('aria-disabled', 'true');
             li.dataset.index = String(index);
-            li.dataset.search = fold(opt.textContent + ' ' + (parent ? parent.label : ''));
+            li.dataset.label = fold(opt.textContent);
+            li.dataset.group = parent ? fold(parent.label) : '';
+            li.dataset.n = String(n);
             li.textContent = opt.textContent;
             frag.append(li);
         });
@@ -176,6 +205,8 @@ class CraftFormsSelectSearch extends HTMLElement {
         this.dropdown.hidden = true;
         this.select.setAttribute('aria-expanded', 'false');
         this.search.removeAttribute('aria-activedescendant');
+        clearTimeout(this._announceTimer);
+        this.status.textContent = '';
         document.removeEventListener('pointerdown', this._onDocPointer, true);
         if (focusSelect) this.select.focus();
     }
@@ -187,16 +218,38 @@ class CraftFormsSelectSearch extends HTMLElement {
     _filter() {
         const q = fold(this.search.value.trim());
         let visible = 0;
-        this.list.querySelectorAll('[role="option"]').forEach((li) => {
-            const show = !q || li.dataset.search.includes(q);
-            li.hidden = !show;
-            if (show) visible++;
+        // Sort within each run of options (a group, or the whole list without groups):
+        // best match first, then the select's own order. No text: the select's order.
+        let run = [];
+        const place = () => {
+            if (!run.length) return;
+            const anchor = run[0].prev;
+            run.sort((a, b) => a.score - b.score || a.n - b.n);
+            const frag = document.createDocumentFragment();
+            run.forEach(r => frag.append(r.li));
+            if (anchor) anchor.after(frag); else this.list.prepend(frag);
+            run = [];
+        };
+        let prev = null;
+        [...this.list.children].forEach((el) => {
+            if (el.dataset.head) {
+                place();
+                prev = el;
+                return;
+            }
+            // The "— Select —" row is not a choice to search for.
+            const score = !q ? 0 : el.classList.contains('is-placeholder') ? -1 : rank(el.dataset.label, el.dataset.group, q);
+            el.hidden = score < 0;
+            if (score >= 0) visible++;
+            run.push({ li: el, score: score < 0 ? 9 : score, n: Number(el.dataset.n), prev });
+            prev = el;
         });
+        place();
         // A group heading shows when one of its options does.
-        this.list.querySelectorAll('[data-group]').forEach((head) => {
+        this.list.querySelectorAll('[data-head]').forEach((head) => {
             let el = head.nextElementSibling;
             let any = false;
-            while (el && !el.dataset.group) {
+            while (el && !el.dataset.head) {
                 if (!el.hidden) { any = true; break; }
                 el = el.nextElementSibling;
             }
@@ -204,6 +257,23 @@ class CraftFormsSelectSearch extends HTMLElement {
         });
         this.empty.hidden = visible > 0;
         if (q) this._setActive(this._visibleOptions()[0], true);
+        this._announce(q ? visible : -1);
+    }
+
+    /** Tell screen readers the number of matches, once the visitor pauses typing. */
+    _announce(count) {
+        clearTimeout(this._announceTimer);
+        if (count < 0) {
+            this.status.textContent = '';
+            return;
+        }
+        this._announceTimer = setTimeout(() => {
+            this.status.textContent = count === 0
+                ? (this.dataset.labelEmpty || 'No match')
+                : count === 1
+                    ? (this.dataset.labelResult || '1 result')
+                    : (this.dataset.labelResults || '%d results').replace('%d', String(count));
+        }, 500);
     }
 
     _visibleOptions() {
