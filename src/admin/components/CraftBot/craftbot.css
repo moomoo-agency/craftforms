@@ -290,3 +290,90 @@
     flex-wrap: wrap;
     gap: var(--craftforms-space-2);
 }
+
+/* 2.6.1: the site's own AI key */
+.craftforms-craftbot__settings {
+    overflow-y: auto;
+    padding: var(--craftforms-space-4) var(--craftforms-space-6);
+    gap: var(--craftforms-space-4);
+}
+
+.craftforms-craftbot__settings > p {
+    margin: 0;
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-craftbot__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-1);
+}
+
+.craftforms-craftbot__field > span {
+    font-weight: 600;
+}
+
+.craftforms-craftbot__field small {
+    color: var(--craftforms-gray-600);
+}
+
+/* 2.6.1: Build mode */
+.craftforms-craftbot__modes {
+    display: flex;
+    gap: var(--craftforms-space-2);
+    padding: var(--craftforms-space-3) var(--craftforms-space-6) 0;
+}
+
+.craftforms-craftbot__modes button {
+    border: 1px solid var(--craftforms-gray-300);
+    background: transparent;
+    border-radius: 999px;
+    padding: var(--craftforms-space-1) var(--craftforms-space-3);
+    cursor: pointer;
+}
+
+.craftforms-craftbot__modes button.is-active {
+    background: var(--craftforms-gray-900);
+    border-color: var(--craftforms-gray-900);
+    color: #fff;
+}
+
+.craftforms-craftbot__step {
+    margin: 0;
+    font-size: 12px;
+    color: var(--craftforms-gray-600);
+}
+
+.craftforms-craftbot__card {
+    border: 1px solid var(--craftforms-gray-300);
+    border-radius: 8px;
+    padding: var(--craftforms-space-3) var(--craftforms-space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--craftforms-space-2);
+}
+
+.craftforms-craftbot__card p,
+.craftforms-craftbot__card ul {
+    margin: 0;
+}
+
+.craftforms-craftbot__card--failed {
+    border-color: #d63638;
+}
+
+.craftforms-craftbot__card-title {
+    font-weight: 600;
+}
+
+.craftforms-craftbot__card-warn {
+    color: #b32d2e;
+}
+
+.craftforms-craftbot__card pre {
+    max-height: 220px;
+    overflow: auto;
+    font-size: 11px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}

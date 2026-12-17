@@ -26,12 +26,26 @@ const TEMPLATE = [
 // everything a text input has (conditions, field links, columns, importers).
 const PHONE_ICON = <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>;
 
+const EMAIL_ICON = <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4 7 8 6 8-6" /></svg>;
+
 const DATE_ICON = <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>;
 const TIME_ICON = <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>;
 
 registerBlockType(blockMetadata.name, {
     ...translateBlockMetadata(blockMetadata),
     variations: [
+        {
+            // "Email" in the inserter: a Text Input Field with type email, so it keeps
+            // the browser's email check and works everywhere a text input does.
+            name: 'email',
+            title: __('Email', 'craftforms'),
+            description: __('An email address, checked by the browser when the form is sent.', 'craftforms'),
+            icon: EMAIL_ICON,
+            keywords: [__('email', 'craftforms'), __('e-mail', 'craftforms'), __('mail', 'craftforms'), __('address', 'craftforms')],
+            attributes: { type: 'email', label: __('Email', 'craftforms'), autoComplete: 'email' },
+            scope: ['inserter', 'transform'],
+            isActive: (attrs) => attrs.type === 'email',
+        },
         {
             name: 'phone',
             title: __('Phone', 'craftforms'),

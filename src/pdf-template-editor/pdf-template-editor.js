@@ -1,4 +1,5 @@
 import { registerPlugin } from '@wordpress/plugins';
+import registerTemplateCheck from '../shared/check/template-check';
 import { PluginDocumentSettingPanel } from '@wordpress/edit-post';
 import { pdfFont, pdfFontOptions, pdfFontCssUrl } from './pdf-fonts';
 import { SelectControl, TextControl, TextareaControl, Notice, Button, Flex, FlexItem } from '@wordpress/components';
@@ -495,6 +496,9 @@ domReady(() => {
     });
 
     // Auto-show the starter picker on an empty PDF template.
+    // Check form (2.6.1): top bar icon + sidebar.
+    registerTemplateCheck('pdf');
+
     registerPlugin('craftforms-pdf-starter-picker', {
         render: PdfStarterModal,
         icon: null,
