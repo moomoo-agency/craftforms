@@ -11,7 +11,7 @@ import apiFetch from '@wordpress/api-fetch';
 import HideTitle from '../email-template-editor/hide-title';
 import { showLockedFeatures } from '../shared/locked-features';
 import LockedProBlocksNotice from './LockedProBlocksNotice';
-import FormCheckNotices from './form-check/FormCheckNotices';
+import registerFormCheck from './form-check/form-check-sidebar';
 import FieldRenameNotices from './form-check/FieldRenameNotices';
 import ActionItem from '../blocks/form/components/ActionItem';
 import ActionsLibraryModal from '../blocks/form/components/ActionsLibraryModal';
@@ -824,10 +824,8 @@ domReady(() => {
         render: LockedProBlocksNotice,
         icon: null
     });
-    registerPlugin('craftforms-form-check', {
-        render: FormCheckNotices,
-        icon: null
-    });
+    // Check form (2.6.1): top bar icon + sidebar, replaces the 2.5.6 notices.
+    registerFormCheck();
     registerPlugin('craftforms-field-rename', {
         render: FieldRenameNotices,
         icon: null

@@ -1,4 +1,5 @@
 import { registerPlugin } from '@wordpress/plugins';
+import registerTemplateCheck from '../shared/check/template-check';
 import { PluginDocumentSettingPanel } from '@wordpress/edit-post';
 import { TextControl, TextareaControl, SelectControl, BaseControl, ColorPalette, Notice, Button } from '@wordpress/components';
 import { useSelect, useDispatch } from '@wordpress/data';
@@ -600,6 +601,9 @@ domReady(() => {
         render: EmailTemplateEditor,
         icon: null
     });
+
+    // Check form (2.6.1): top bar icon + sidebar.
+    registerTemplateCheck('email');
 
     registerPlugin('craftforms-email-starter-picker', {
         render: EmailTemplateVariationPicker,

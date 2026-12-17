@@ -1,0 +1,143 @@
+/* Check form (2.6.1): results list and the top bar icon's dot. Gutenberg's own
+   colours and spacing, so it reads as part of the editor. */
+
+.cf-check__header {
+    padding: 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.cf-check__status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e1e1e;
+}
+
+.cf-check__status .components-spinner {
+    margin: 0;
+}
+
+.cf-check__status--ok {
+    color: #008a20;
+}
+
+.cf-check__status--ok svg {
+    fill: currentColor;
+}
+
+.cf-check__status--problem {
+    color: #cc1818;
+}
+
+.cf-check__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #757575;
+}
+
+.cf-check__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cf-check__item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin: 0 0 16px;
+}
+
+.cf-check__item:last-child {
+    margin-bottom: 0;
+}
+
+.cf-check__icon {
+    flex: 0 0 20px;
+    margin-top: 1px;
+}
+
+.cf-check__item--problem .cf-check__icon {
+    fill: #cc1818;
+}
+
+.cf-check__item--check .cf-check__icon {
+    fill: #b26200;
+}
+
+.cf-check__item--tip .cf-check__icon {
+    fill: #757575;
+}
+
+.cf-check__body {
+    min-width: 0;
+}
+
+.cf-check__message {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.cf-check__action.components-button {
+    margin-top: 6px;
+}
+
+.cf-check__area--problem > .components-panel__body-title .components-panel__body-toggle {
+    color: #cc1818;
+}
+
+/* The top bar icon: a small red dot when the last check found a problem. */
+.cf-check-icon {
+    position: relative;
+    display: inline-flex;
+}
+
+.cf-check-icon__dot {
+    position: absolute;
+    top: 0;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cc1818;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+.is-pressed .cf-check-icon__dot,
+.cf-flow-check-btn.is-pressed .cf-check-icon__dot {
+    box-shadow: 0 0 0 2px #1e1e1e;
+}
+
+/* Flow editor: the Check flow dialog. */
+.cf-flow-check-modal {
+    width: min(560px, 92vw);
+}
+
+.cf-flow-check-modal .components-modal__content {
+    padding: 0 0 16px;
+}
+
+.cf-flow-check-modal .cf-check__header {
+    padding: 12px 24px 16px;
+}
+
+.cf-flow-check-modal .components-panel__body {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.cf-check__action.components-button.is-link {
+    padding: 0;
+    height: auto;
+}
+
+.cf-flow-check-modal .components-modal__content {
+    overflow-x: hidden;
+}

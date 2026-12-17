@@ -7,9 +7,9 @@ import { lintFormula } from '../../blocks/shared/utils/formula-lint';
  * Form check (2.5.6): settings that name a field or smart variable the form
  * doesn't have. Each one fails without an error: a price formula reading a
  * renamed field gives 0 and the form is sent without payment, a Value Presets
- * button fills nothing, a Field Conditions rule never matches. The form editor
- * shows what this finds as editor notices when the form opens and after each
- * save (FormCheckNotices.js).
+ * button fills nothing, a Field Conditions rule never matches. Since 2.6.1 the
+ * form editor shows what this finds in the Check form sidebar
+ * (form-check-sidebar.js), when the user asks; no notices.
  *
  * Pure: blocks + form meta in, problems out. Advisory only: nothing is blocked.
  * See kb/craftforms/features/FORM_CHECK.md.
