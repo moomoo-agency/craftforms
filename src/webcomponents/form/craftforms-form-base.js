@@ -69,6 +69,18 @@ const loadFormSteps = () => formStepsLoading || (formStepsLoading = import(
     throw e;
 }));
 
+// The Email field's typo suggestion (2.6.3), loaded only by forms that use it.
+const loadEmailTypo = () => import(
+    /* webpackChunkName: "craftforms-email-typo" */ '../shared/email-typo'
+);
+
+// Answers to a submit that mean the form can't be sent now (Form_Availability): the
+// form is replaced by the message.
+const AVAILABILITY_ERRORS = ['form_before', 'form_closed', 'form_full', 'form_already'];
+
+// setTimeout can't wait longer than this (about 24.8 days).
+const MAX_TIMER_MS = 2147483000;
+
 // prefix whitelabel: class name
 
 /**
@@ -373,6 +385,12 @@ export class CraftFormsFormBase extends HTMLElement {
 
         this._connectExtraListeners();
 
+        // Form schedule and places left (2.6.3).
+        this._setupAvailability();
+        if (form && form.querySelector('[data-cf-email-suggest]')) {
+            loadEmailTypo().then((m) => m.attachEmailSuggest(form), () => {});
+        }
+
         // Generic protocol: any web component can fire craftforms-meta-update to inject
         // arbitrary variables into the resolved pool.
         // Supports { key, value } for a single var or { vars: { key: value, … } } for multiple.
@@ -405,7 +423,71 @@ export class CraftFormsFormBase extends HTMLElement {
         this.onReadyCb();
     }
 
+    /**
+     * Form schedule (2.6.3, Form_Availability): a page kept by a page cache still shows
+     * the form at the right time. data-opens / data-closes are UTC; before the opening
+     * the form is hidden behind its message, after the closing it is replaced by it.
+     * data-entries-left gives {{form.entries_left}} and _entries_left.
+     */
+    _setupAvailability() {
+        const left = this.dataset.entriesLeft;
+        if (left !== undefined && left !== '' && !isNaN(Number(left))) {
+            this._injectExternalMeta('_entries_left', Number(left), false);
+        }
+        clearTimeout(this._availabilityTimer);
+        const opens = Date.parse(this.dataset.opens || '');
+        const closes = Date.parse(this.dataset.closes || '');
+        const now = Date.now();
+        if (!isNaN(closes) && now >= closes) {
+            this._showAvailabilityNotice(this.dataset.msgClosed || '', 'closed');
+            return;
+        }
+        if (!isNaN(opens) && now < opens) {
+            this._showAvailabilityNotice(this.dataset.msgBefore || '', 'before');
+            if (opens - now < MAX_TIMER_MS) {
+                this._availabilityTimer = setTimeout(() => this._setupAvailability(), opens - now + 500);
+            }
+            return;
+        }
+        this._hideAvailabilityNotice();
+        if (!isNaN(closes) && closes - now < MAX_TIMER_MS) {
+            this._availabilityTimer = setTimeout(() => this._setupAvailability(), closes - now + 500);
+        }
+    }
+
+    /** The form's place shows a message instead (closed, not open yet, full, already sent). */
+    _showAvailabilityNotice(message, state) {
+        const form = this.querySelector('form');
+        let notice = this.querySelector(':scope > .cf-availability-notice');
+        if (!notice) {
+            notice = document.createElement('div');
+            notice.setAttribute('role', 'status');
+            const p = document.createElement('p');
+            notice.appendChild(p);
+            this.insertBefore(notice, this.firstChild);
+        }
+        notice.className = `cf-availability-notice cf-availability-notice--${state}`;
+        notice.firstChild.textContent = message;
+        if (form) form.hidden = true;
+        // The server's own notice beside a held form (see Form_Availability::render_block).
+        const held = this.previousElementSibling;
+        if (held && held.matches('.cf-availability-notice[data-cf-held]')) held.remove();
+        this.hidden = false;
+    }
+
+    _hideAvailabilityNotice() {
+        const notice = this.querySelector(':scope > .cf-availability-notice');
+        const held = this.previousElementSibling;
+        if (held && held.matches('.cf-availability-notice[data-cf-held]')) held.remove();
+        if (!notice && !this.hidden) return;
+        notice?.remove();
+        const form = this.querySelector('form');
+        if (form) form.hidden = false;
+        this.hidden = false;
+    }
+
     disconnectedCallback() {
+        clearTimeout(this._availabilityTimer);
         document.removeEventListener(
             `${EVENT_PREFIX}.frontend.api.ready`,
             this.onReadyCb,
@@ -2813,7 +2895,18 @@ export class CraftFormsFormBase extends HTMLElement {
 
         // Specific error types (booking unavailability, stock) bypass the custom fail message
         const errorType = pathOr(null, ['data', 'errorType'], resp) || pathOr(null, ['errorType'], resp);
-        const isSpecificError = !isNil(errorType) && ['booking_unavailable', 'out_of_stock', 'account_exists'].includes(errorType);
+        const isSpecificError = !isNil(errorType) && ['booking_unavailable', 'out_of_stock', 'account_exists', 'field_check'].includes(errorType);
+
+        // Closed, full or already sent (2.6.3): the form gives way to the message.
+        if (!success && AVAILABILITY_ERRORS.includes(errorType)) {
+            clearTimeout(this._availabilityTimer);
+            this._showAvailabilityNotice(isEmpty(errorMsg) ? 'Error' : String(errorMsg), errorType.replace('form_', ''));
+            this._pushAnalytics(false, resp);
+            this._dispatchEvent('onfail', { data: resp, uid: this.uid });
+            this._dispatchEvent('response', { data: resp, uid: this.uid });
+            this._setSubmitBtnProcessingState(false);
+            return;
+        }
 
         // Errors the server found on a field (an account that already exists): shown on
         // that field like the browser's own, until its value changes.

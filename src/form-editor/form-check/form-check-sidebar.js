@@ -56,6 +56,7 @@ function collectLive() {
         submitActions: Array.isArray(meta.submitActions) ? meta.submitActions : [],
         flowId: parseInt(meta.flowId, 10) || 0,
         payment: payment ? payment.attributes : null,
+        availability: meta.availability && typeof meta.availability === 'object' ? meta.availability : {},
     };
 }
 

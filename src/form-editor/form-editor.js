@@ -29,6 +29,7 @@ import { describeAfterSubmit, afterSubmitFacts } from '../shared/after-submit';
 import './form-editor.css';
 import FULL_WIDTH_BUTTON_STYLE from '../shared/full-width-button-style';
 import { getRoleChoices } from '../blocks/shared/components/RoleRulesEditor';
+import AvailabilitySettings from './AvailabilitySettings';
 
 /** The After Submission rule in words (shared/after-submit.js), kept next to its settings. */
 function AfterSubmitSummary({ formMeta }) {
@@ -523,6 +524,19 @@ const FormEditor = () => {
                     onChange={(value) => updateFormMeta('access', value)}
                 />
             </PluginDocumentSettingPanel>}
+
+            <PluginDocumentSettingPanel
+                name="craftforms-form-availability"
+                title={__('Availability', 'craftforms')}
+                className="craftforms-form-availability-panel"
+                initialOpen={false}
+            >
+                <AvailabilitySettings
+                    postId={postId}
+                    availability={formMeta.availability || {}}
+                    onChange={(value) => updateFormMeta('availability', value)}
+                />
+            </PluginDocumentSettingPanel>
 
             <PluginDocumentSettingPanel
                 name="craftforms-form-after-submit"

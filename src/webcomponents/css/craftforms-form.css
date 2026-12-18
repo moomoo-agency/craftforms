@@ -2233,6 +2233,33 @@ craftforms-form .cf-option-unavailable[data-cf-unavailable]::after {
     background: color-mix(in srgb, currentColor 6%, transparent);
 }
 
+/* Form schedule and entry limit (2.6.2): the message in place of the form. */
+.cf-availability-notice {
+    margin: 0 0 1em;
+    padding: 0.8em 1em;
+    border-left: 3px solid currentColor;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.cf-availability-notice > p {
+    margin: 0;
+}
+
+/* Email field typo suggestion (2.6.2). */
+.cf-email-suggest {
+    margin: 0.35em 0 0;
+    font-size: 0.9em;
+}
+.cf-email-suggest__fix {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 /* ========================================
    Public form tokens (FORM_STYLES.md, phase 1)
    ========================================

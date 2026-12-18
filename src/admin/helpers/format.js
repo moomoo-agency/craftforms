@@ -7,6 +7,22 @@
  * (window.craftformsFormat, printed before each admin script).
  */
 
+/**
+ * A field label as plain text. Labels are rich text in the editor, so a stored
+ * displayName can hold markup such as <strong>; React would show the tags.
+ * DOMParser reads the text only (it runs no scripts and loads nothing).
+ */
+export const plainLabel = (label) => {
+    const raw = String(label ?? '');
+    if (!/[<&]/.test(raw)) {
+        return raw.trim();
+    }
+    const text = typeof DOMParser !== 'undefined'
+        ? new DOMParser().parseFromString(raw, 'text/html').body.textContent || ''
+        : raw.replace(/<[^>]*>/g, '');
+    return text.replace(/\s+/g, ' ').trim();
+};
+
 const wpDate = () => (typeof window !== 'undefined' ? window.wp?.date : undefined);
 
 const formatSettings = () => (typeof window !== 'undefined' && window.craftformsFormat) || {};
