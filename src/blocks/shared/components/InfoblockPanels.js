@@ -23,6 +23,8 @@ const FORM_TAGS = [
     { value: '{{form.due_now}}',        label: __('Due now (deposit or full price)', 'craftforms'), category: 'price' },
     { value: '{{form.deposit}}',        label: __('Deposit', 'craftforms'),        category: 'price' },
     { value: '{{form.balance}}',        label: __('Balance due later', 'craftforms'), category: 'price' },
+    // 2.6.3: a form with a maximum number of entries (Availability panel).
+    { value: '{{form.entries_left}}',   label: __('Places left', 'craftforms'),     category: 'form' },
 ];
 
 // Resolved once, server-side, when the page renders (Merge_Tags::apply() over the whole
@@ -33,6 +35,7 @@ const WP_DYNAMIC_TAGS = getServerTokenGroups(['post', 'term', 'custom_fields', '
 
 const CATEGORY_LABELS = {
     price: __('Price', 'craftforms'),
+    form: __('Form', 'craftforms'),
     field: __('Fields', 'craftforms'),
     error: __('Errors', 'craftforms'),
     woocommerce: __('WooCommerce', 'craftforms'),

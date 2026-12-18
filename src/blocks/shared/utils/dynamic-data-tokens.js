@@ -111,6 +111,8 @@ export const SERVER_TOKEN_GROUPS = {
             { label: 'Delivered file name', value: '{{file.name}}', hint: 'Resolves once a Deliver File action has run earlier in this form\'s action list.' },
             // 2.5.3: the answers as a link back to the form (Prefill_Link).
             { label: 'Prefill link', value: '{{form.prefill_link}}', hint: 'The page the form was sent from, with every answer filled in again.' },
+            // 2.6.3: Form_Availability, on a form with a maximum number of entries.
+            { label: 'Places left', value: '{{form.entries_left}}', hint: 'How many entries the form still takes after this one (Availability → Maximum entries).' },
             { label: 'Prefill query', value: '{{form.prefill_query}}', hint: 'Only the answers (?width=400&…), to put after any address: https://shop.example/product/awning/{{form.prefill_query}}' },
             // Request a Quote (2.5.3): published by the quote step where a form asks for quotes.
             { label: 'Quote number', value: '{{quote.number}}', hint: 'Where the form asks for a quote. Premium only.', premium: true },
@@ -360,6 +362,7 @@ export const CUSTOM_NAMESPACE_OPTIONS = {
  */
 export const SYSTEM_EXPRESSION_VARS = [
     { label: '_booking_capacity', value: '_booking_capacity', hint: 'Remaining capacity for a booking/appointment resource' },
+    { label: '_entries_left', value: '_entries_left', hint: 'Places left on a form with a maximum number of entries' },
     { label: '_catalog_stock', value: '_catalog_stock', hint: 'Stock for a plain Catalog resource' },
     { label: 'wc_stock', value: 'wc_stock', hint: 'Stock for a WooCommerce-connected product' },
     { label: 'wc_sku', value: 'wc_sku', hint: 'SKU for a WooCommerce-connected product' },

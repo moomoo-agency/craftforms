@@ -144,6 +144,25 @@
     "phoneOnly": {
       "type": "string",
       "default": ""
+    },
+    "uniqueValue": {
+      "type": "boolean",
+      "default": false
+    },
+    "uniqueFor": {
+      "type": "string",
+      "default": "always"
+    },
+    "uniqueMessage": {
+      "role": "content",
+      "type": "string"
+    },
+    "emailDomainCheck": {
+      "type": "boolean"
+    },
+    "emailSuggest": {
+      "type": "boolean",
+      "default": true
     }
   },
   "example": {},

@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import sanitizeFieldName from '../../../helpers/sanitizeFieldName';
 import ValidationMessagesPanel from './ValidationMessagesPanel';
 import PhoneSettingsPanel from './PhoneSettingsPanel';
+import EntryRulesPanel from './EntryRulesPanel';
 import { fieldLabelWithPicker as fieldLabelWithPickerBase } from './DynamicDataPicker';
 import ExpressionFieldLabel from './ExpressionFieldLabel';
 import DynamicValidationPanel from './DynamicValidationPanel';
@@ -247,6 +248,8 @@ const TextInputFieldPanels = ({ attributes, setAttributes }) => {
                     />
                 )}
             </PanelBody>
+
+            <EntryRulesPanel attributes={attributes} setAttributes={setAttributes} />
 
             <DynamicValidationPanel attributes={attributes}>
                 <p style={{ fontSize: 12, color: 'var(--cf-text-subtle, #646970)', marginBottom: 12 }}>

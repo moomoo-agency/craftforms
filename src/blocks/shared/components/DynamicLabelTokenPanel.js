@@ -23,6 +23,7 @@ const FORM_TAGS = [
     { value: '{{form.due_now}}', label: __('Due now (deposit or full price)', 'craftforms'), category: 'form' },
     { value: '{{form.deposit}}', label: __('Deposit', 'craftforms'), category: 'form' },
     { value: '{{form.balance}}', label: __('Balance due later', 'craftforms'), category: 'form' },
+    { value: '{{form.entries_left}}', label: __('Places left', 'craftforms'), category: 'form' },
 ];
 
 const WP_DYNAMIC_DATA_GROUPS = getServerTokenGroups(['post', 'term', 'custom_fields', 'site', 'user', 'date']);

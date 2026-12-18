@@ -22,6 +22,7 @@ import { shortUrl } from '../../helpers/columns';
 import StatusBadge from '../StatusBadge';
 import { AdminExtensionSlot, getAdminExtensions } from '../../extensions';
 import TablePagination from '../TablePagination';
+import { plainLabel } from '../../helpers/format';
 
 // lang
 const { __, _n, sprintf } = wp.i18n;
@@ -1024,7 +1025,7 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
 
                                     if (typeof fieldData === 'object' && fieldData !== null && !Array.isArray(fieldData)) {
                                         // New format: structured object
-                                        displayName = fieldData.displayName || getProperFieldLabel(fieldName);
+                                        displayName = plainLabel(fieldData.displayName) || getProperFieldLabel(fieldName);
                                         displayValue = fieldData.displayValue ?? '';
                                     } else {
                                         // Old format: string or primitive value

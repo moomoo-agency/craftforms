@@ -42,7 +42,7 @@ registerBlockType(blockMetadata.name, {
             description: __('An email address, checked by the browser when the form is sent.', 'craftforms'),
             icon: EMAIL_ICON,
             keywords: [__('email', 'craftforms'), __('e-mail', 'craftforms'), __('mail', 'craftforms'), __('address', 'craftforms')],
-            attributes: { type: 'email', label: __('Email', 'craftforms'), autoComplete: 'email' },
+            attributes: { type: 'email', label: __('Email', 'craftforms'), autoComplete: 'email', emailDomainCheck: true },
             scope: ['inserter', 'transform'],
             isActive: (attrs) => attrs.type === 'email',
         },
