@@ -51,6 +51,30 @@
     outline-offset: 2px;
 }
 
+/* Width setting (25 / 50 / 75 / 100 %), as the core Button block. A share of the
+   form's width; in a constrained layout, of the content column the fields sit in. */
+.wp-block-craftforms-submit-button.has-custom-width {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+.wp-block-craftforms-submit-button.cf-button-width-25 { --cf-button-width: 0.25; }
+.wp-block-craftforms-submit-button.cf-button-width-50 { --cf-button-width: 0.5; }
+.wp-block-craftforms-submit-button.cf-button-width-75 { --cf-button-width: 0.75; }
+.wp-block-craftforms-submit-button.cf-button-width-100 { --cf-button-width: 1; }
+.wp-block-craftforms-submit-button.has-custom-width {
+    width: calc(100% * var(--cf-button-width, 1));
+}
+.is-layout-constrained > .wp-block-craftforms-submit-button.has-custom-width {
+    width: calc(min(100%, var(--wp--style--global--content-size, 100%)) * var(--cf-button-width, 1));
+}
+
+@media (max-width: 600px) {
+    .wp-block-craftforms-submit-button.has-custom-width,
+    .is-layout-constrained > .wp-block-craftforms-submit-button.has-custom-width {
+        width: 100%;
+    }
+}
+
 /* Disabled state */
 .wp-block-craftforms-submit-button:disabled {
     opacity: 0.6;

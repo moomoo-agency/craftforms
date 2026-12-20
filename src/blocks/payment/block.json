@@ -83,6 +83,14 @@
 			"type": "number",
 			"default": 1
 		},
+		"intervalField": {
+			"type": "string",
+			"default": ""
+		},
+		"intervalMap": {
+			"type": "object",
+			"default": {}
+		},
 		"paymentsLimit": {
 			"type": "number",
 			"default": 0

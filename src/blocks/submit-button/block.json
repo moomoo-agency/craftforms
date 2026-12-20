@@ -10,6 +10,10 @@
       "role": "content",
       "type": "string",
       "default": "Submit"
+    },
+    "width": {
+      "type": "number",
+      "enum": [25, 50, 75, 100]
     }
   },
   "usesContext": ["craftforms/formClassName"],

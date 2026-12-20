@@ -71,16 +71,17 @@
 
     /* ── 2. Field layout ──────────────────────────────────────────────────── */
 
-    .wp-block-craftforms-text-input-field,
-    .wp-block-craftforms-textarea-field,
-    .wp-block-craftforms-select-field,
-    .wp-block-craftforms-radio-field,
-    .wp-block-craftforms-checkboxes-field,
-    .wp-block-craftforms-booking-datepicker-field,
-    .wp-block-craftforms-file-field,
-    .wp-block-craftforms-range-slider-field,
-    .wp-block-craftforms-color-picker-field,
-    .wp-block-craftforms-repeater-field {
+    /* cf-own-gap: the field's own Block spacing wins (Form_Styles::mark_own_gap). */
+    .wp-block-craftforms-text-input-field:not(.cf-own-gap),
+    .wp-block-craftforms-textarea-field:not(.cf-own-gap),
+    .wp-block-craftforms-select-field:not(.cf-own-gap),
+    .wp-block-craftforms-radio-field:not(.cf-own-gap),
+    .wp-block-craftforms-checkboxes-field:not(.cf-own-gap),
+    .wp-block-craftforms-booking-datepicker-field:not(.cf-own-gap),
+    .wp-block-craftforms-file-field:not(.cf-own-gap),
+    .wp-block-craftforms-range-slider-field:not(.cf-own-gap),
+    .wp-block-craftforms-color-picker-field:not(.cf-own-gap),
+    .wp-block-craftforms-repeater-field:not(.cf-own-gap) {
         gap: var(--cf-field-gap);
     }
 

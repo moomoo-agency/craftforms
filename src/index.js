@@ -2,6 +2,8 @@
 import './blocks/shared/pro-title-filter';
 // Before any block registers: adds the cfShowIf attribute to every block type.
 import './blocks/shared/show-if-block';
+// Blocks with their own Block spacing keep it against the form's Spacing.
+import './blocks/shared/own-gap';
 import './blocks/form';
 import './blocks/select';
 import './blocks/select-field';
