@@ -5,6 +5,9 @@ import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import blockMetadata from './block.json';
 import { ReInitButton, SubmitButtonPanels, translateBlockMetadata } from '../shared';
 
+// Width setting: same class as the PHP render (Submit_Button_Block::width_class()).
+const widthClass = (width) => ([25, 50, 75, 100].includes(width) ? `has-custom-width cf-button-width-${width}` : '');
+
 registerBlockType(blockMetadata.name, {
     ...translateBlockMetadata(blockMetadata),
     icon: {
@@ -13,7 +16,8 @@ registerBlockType(blockMetadata.name, {
     edit({ attributes, setAttributes, context }) {
         // Mirrors the PHP render: the Unstyled skin hands the button to the theme.
         const isInherit = (context?.['craftforms/formClassName'] || '').includes('is-style-inherit');
-        const blockProps = useBlockProps(isInherit ? { className: 'wp-element-button' } : {});
+        const classes = [isInherit ? 'wp-element-button' : '', widthClass(attributes.width)].filter(Boolean).join(' ');
+        const blockProps = useBlockProps(classes ? { className: classes } : {});
         return (
             <>
                 <InspectorControls>

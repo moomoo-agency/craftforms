@@ -2,9 +2,11 @@
  * Format a card-option price for the block editor preview.
  *
  * Mirrors the frontend template built by PHP `format_option_price()`:
- * `+{{form.currency}}<formatted-number>`. The `{{form.currency}}` merge tag is left
- * unresolved on purpose — like other dynamic-tag elements, it is shown literally in
- * the editor and only resolved to the currency symbol on the frontend.
+ * `+{{form.currency}}<formatted-number>`. The frontend fills `{{form.currency}}` with
+ * the symbol of the form's currency (the site currency; the WooCommerce currency on a
+ * product page). The visitor never typed that tag, so the editor shows the site
+ * currency's symbol too, worked out the same way (`Intl`, as the web component's
+ * `_priceData()`). Only without a currency (old editor data) is the tag kept.
  *
  * The number is formatted per the site `craftforms_number_format` setting, exposed to
  * the editor via `window.craftformsBlocksData.numberFormat`. This is a direct port of
@@ -12,13 +14,36 @@
  * produces output identical to PHP `format_option_price()`.
  *
  * @param {number|string} price Raw option price.
- * @return {string} e.g. `+{{form.currency}}1,234.50`
+ * @return {string} e.g. `+$1,234.50`
  */
 export function formatCardPrice(price) {
     const format = window.craftformsBlocksData?.numberFormat || 'dot_comma';
     const n = parseFloat(price);
     const num = isNaN(n) ? '0.00' : formatNumber(n, format);
-    return `+{{form.currency}}${num}`;
+    return `+${currencySymbol(window.craftformsBlocksData?.currency)}${num}`;
+}
+
+/**
+ * The symbol the frontend puts in `{{form.currency}}` for a currency code ("USD" → "$").
+ * The tag itself when there is no code, the code when the browser doesn't know it.
+ *
+ * @param {string} code ISO 4217 code.
+ * @return {string}
+ */
+export function currencySymbol(code) {
+    if (!code) {
+        return '{{form.currency}}';
+    }
+    try {
+        return new Intl.NumberFormat('en', {
+            style: 'currency',
+            currency: code,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+        }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? code;
+    } catch (e) {
+        return code;
+    }
 }
 
 function formatNumber(n, format) {

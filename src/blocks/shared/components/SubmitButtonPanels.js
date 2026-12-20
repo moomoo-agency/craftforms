@@ -1,4 +1,4 @@
-import { PanelBody, TextControl } from '@wordpress/components';
+import { PanelBody, SelectControl, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 /**
@@ -15,6 +15,20 @@ const SubmitButtonPanels = ({ attributes, setAttributes }) => {
                 value={attributes.label || ''}
                 onChange={(value) => setAttributes({ label: value })}
                 help={__('The text displayed on the submit button', 'craftforms')}
+            />
+            <SelectControl
+                label={__('Width', 'craftforms')}
+                value={attributes.width ? String(attributes.width) : ''}
+                options={[
+                    { label: __('Auto (fits the text)', 'craftforms'), value: '' },
+                    { label: '25%', value: '25' },
+                    { label: '50%', value: '50' },
+                    { label: '75%', value: '75' },
+                    { label: '100%', value: '100' },
+                ]}
+                onChange={(value) => setAttributes({ width: value ? Number(value) : undefined })}
+                help={__('Of the form\'s width. On phones the button always takes the full width.', 'craftforms')}
+                __nextHasNoMarginBottom
             />
         </PanelBody>
     );

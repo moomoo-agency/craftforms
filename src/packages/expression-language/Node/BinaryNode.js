@@ -12,6 +12,27 @@ var _range = require("expression-language/lib/lib/range");
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// PHP's is_numeric(): digits with an optional sign, decimal point and exponent, and
+// whitespace around them ("0.75", " 12", "1e3", ".5"). Hex and "" are not numeric.
+const NUMERIC_TEXT = /^\s*[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?\s*$/i;
+
+/**
+ * "+" as the server works it out (Symfony BinaryNode, vendor-prefixed): text that is not
+ * a number on either side joins the two, otherwise both are added as numbers. A select
+ * or radio value is text ("0.75"), so plain JS turned `inches + fraction` into "620.75"
+ * where the server got 62.75, and the order was refused as a price mismatch.
+ */
+function plus(left, right) {
+  if (Array.isArray(left) || Array.isArray(right) || (left !== null && typeof left === 'object') || (right !== null && typeof right === 'object')) {
+    return left + right;
+  }
+  const isText = v => typeof v === 'string' && !NUMERIC_TEXT.test(v);
+  if (isText(left) || isText(right)) {
+    return (left == null ? '' : String(left)) + (right == null ? '' : String(right));
+  }
+  return Number(left ?? 0) + Number(right ?? 0);
+}
+
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
 class BinaryNode extends _Node.default {
@@ -128,7 +149,7 @@ class BinaryNode extends _Node.default {
           return right.indexOf(left) >= 0;
 
         case '+':
-          return left + right;
+          return plus(left, right);
 
         case '-':
           return left - right;
