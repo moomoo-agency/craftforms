@@ -4,6 +4,7 @@ import './blocks/shared/pro-title-filter';
 import './blocks/shared/show-if-block';
 // Blocks with their own Block spacing keep it against the form's Spacing.
 import './blocks/shared/own-gap';
+import './blocks/shared/form-language';
 import './blocks/form';
 import './blocks/select';
 import './blocks/select-field';

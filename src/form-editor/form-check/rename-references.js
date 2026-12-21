@@ -323,6 +323,11 @@ export function planRename({ blocks, meta, from, to, section = false }) {
                 patch.receiptQuantity = to;
                 add('payment');
             }
+            // Period per choice (2.6.4): the field whose choice picks the billing period.
+            if (attrs.intervalField && attrs.intervalField === from) {
+                patch.intervalField = to;
+                add('payment');
+            }
         }
         if (b.name === 'craftforms/step' && Array.isArray(attrs.rules)) {
             let n = 0;
