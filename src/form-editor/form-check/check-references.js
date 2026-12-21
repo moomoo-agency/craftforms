@@ -219,6 +219,54 @@ export function checkFormReferences({ blocks, meta, site = {} }) {
         }
     }
 
+    // 3b. Period per choice (2.6.4): the field whose choice picks the billing period,
+    // and the choices the period map names. A missing field or a choice no longer
+    // on the field silently bills on the block's own period.
+    const intervalField = payment && typeof payment.attributes?.intervalField === 'string'
+        ? payment.attributes.intervalField : '';
+    if (intervalField && !isSystem(intervalField)) {
+        const periodField = all.find(b => b?.attributes?.name === intervalField && b.name !== 'craftforms/section');
+        if (!periodField) {
+            problems.push({
+                id: 'payment-period-field',
+                clientId: payment.clientId,
+                message: sprintf(
+                    /* translators: %s: quoted field name */
+                    __('The Payment block takes the billing period from %s, which this form doesn’t have, so every customer is billed on the block’s own period. Choose the field again in the Payment block (Billing → Period comes from a field).', 'craftforms'),
+                    quoteList([intervalField])
+                ),
+            });
+        } else {
+            const a = periodField.attributes || {};
+            const choices = new Set((Array.isArray(a.options) ? a.options : [])
+                .map(o => String(o?.value ?? o?.label ?? '')));
+            if (a.optionsSource === 'catalog' && Array.isArray(a.catalogItems)) {
+                a.catalogItems.forEach(id => choices.add(String(id)));
+            }
+            const map = payment.attributes?.intervalMap;
+            const stale = map && typeof map === 'object' && !Array.isArray(map)
+                ? Object.keys(map).filter(k => !choices.has(k))
+                : [];
+            if (stale.length) {
+                problems.push({
+                    id: 'payment-period-choices',
+                    clientId: payment.clientId,
+                    message: sprintf(
+                        /* translators: 1: quoted choice values, 2: field label or name */
+                        _n(
+                            'The Payment block sets a billing period for the choice %1$s, but the field “%2$s” no longer has it (its value was changed or the choice was removed). Customers who pick the new choice are billed on the block’s own period. Set the period again in the Payment block (Billing → Period comes from a field).',
+                            'The Payment block sets billing periods for the choices %1$s, but the field “%2$s” no longer has them (their values were changed or the choices were removed). Customers who pick the new choices are billed on the block’s own period. Set the periods again in the Payment block (Billing → Period comes from a field).',
+                            stale.length,
+                            'craftforms'
+                        ),
+                        quoteList(stale),
+                        a.label || intervalField
+                    ),
+                });
+            }
+        }
+    }
+
     // 4. Value Presets buttons: they fill fields.
     all.filter(b => b.name === 'craftforms/value-presets').forEach(b => {
         const missing = missingFields(

@@ -37,6 +37,10 @@
 		"disableValidState": {
 			"type": "boolean",
 			"default": false
+		},
+		"language": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"providesContext": {
