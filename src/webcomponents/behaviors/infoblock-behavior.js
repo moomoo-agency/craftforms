@@ -955,10 +955,19 @@ export class InfoblockBehavior {
 
         this._removeItems();
 
-        // If there are element children, clear and append them (existing behavior)
+        // If there are element children, clear and append them with the text between them.
+        // Text that sits beside elements is kept: a dynamic label renders as
+        // "Finish: {{field.x}}<span>*</span>", and appending only the elements lost the words.
+        // Whitespace-only text with a line break is template formatting and stays out, as before.
         if (el.children.length > 0) {
             el = this._clearItem(el);
-            [...el.children].forEach((child) => {
+            [...el.childNodes].forEach((child) => {
+                if (child.nodeType === 3 && !child.nodeValue.trim() && /[\r\n]/.test(child.nodeValue)) {
+                    return;
+                }
+                if (child.nodeType !== 1 && child.nodeType !== 3) {
+                    return;
+                }
                 this._addItem(child);
                 targetEl.appendChild(child);
             });
