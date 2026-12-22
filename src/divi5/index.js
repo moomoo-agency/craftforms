@@ -31,7 +31,7 @@ const GROUP_SLUGS = {
 	button: 'designButton',
 };
 
-const KEYS = ['form', 'catalog_item', 'cf_style', ...(data.settings || []).map((s) => s.key)];
+const KEYS = ['form', 'catalog_item', 'language', 'cf_style', ...(data.settings || []).map((s) => s.key)];
 
 const options = (map) => Object.fromEntries(Object.entries(map || {}).map(([value, label]) => [value, { label }]));
 
@@ -74,6 +74,9 @@ const buildMetadata = () => {
 	advanced.form = item('form', 'contentForm', 10, i18n.form || 'Form', { name: 'divi/select', props: { options: options(data.forms) } });
 	if (data.items) {
 		advanced.catalog_item = item('catalog_item', 'contentForm', 20, i18n.catalogItem || 'Catalog Item', { name: 'divi/select', props: { options: options(data.items) } });
+	}
+	if (data.languages) {
+		advanced.language = item('language', 'contentForm', 30, i18n.language || 'Form language', { name: 'divi/select', props: { options: options(data.languages) } }, { description: i18n.languageHelp || '' });
 	}
 	advanced.cf_style = item('cf_style', 'designLook', 10, i18n.style || 'Style', { name: 'divi/select', props: { options: options(data.styles) } }, { description: i18n.styleHelp || '' });
 	(data.settings || []).forEach((setting, index) => {
