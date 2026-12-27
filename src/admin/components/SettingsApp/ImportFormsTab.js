@@ -153,7 +153,7 @@ function ImportFormsTab() {
             if ( ! forms.length && isEntriesFile( data ) ) {
                 throw new Error( __( 'This is an entries export. Choose the forms export here, and this file under “Entries file”.', 'craftforms' ) );
             }
-            if ( ! forms.length ) throw new Error( __( 'No forms in this file. Use the plugin\'s own form export: Fluent Forms → Tools → Export Forms, Gravity Forms → Import/Export → Export Forms, or WPForms → Tools → Export.', 'craftforms' ) );
+            if ( ! forms.length ) throw new Error( __( 'No forms in this file. Use the plugin\'s own form export: Fluent Forms → Tools → Export Forms, Gravity Forms → Import/Export → Export Forms, WPForms → Tools → Export, or WS Form → Forms → Export.', 'craftforms' ) );
             setFileForms( forms );
             setError( '' );
         } ).catch( ( err ) => setError( err.message ) );
@@ -262,7 +262,7 @@ function ImportFormsTab() {
             <div className="craftforms-settings-section">
                 <h2 className="craftforms-settings-section__title">{ __( 'From an export file', 'craftforms' ) }</h2>
                 <div className="craftforms-settings-section__body">
-                    <p>{ __( 'Moving from another site? Export the forms there and choose the file here: Fluent Forms → Tools → Export Forms, Gravity Forms → Import/Export → Export Forms, or WPForms → Tools → Export. For Fluent Forms entries, add its entries export too.', 'craftforms' ) }</p>
+                    <p>{ __( 'Moving from another site? Export the forms there and choose the file here: Fluent Forms → Tools → Export Forms, Gravity Forms → Import/Export → Export Forms, WPForms → Tools → Export, or WS Form → Forms → Export. For Fluent Forms entries, add its entries export too.', 'craftforms' ) }</p>
                     <p>
                         <label>{ __( 'Forms file', 'craftforms' ) } <input type="file" accept=".json,application/json" onChange={ onFormsFile } /></label>
                         { ' ' }

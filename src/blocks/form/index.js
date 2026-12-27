@@ -8,6 +8,13 @@ import blockMetadata from './block.json';
 import { ReInitButton, translateBlockMetadata } from '../shared';
 import { GeneralFormPanel, DebugModeToggle, StyleSettingsPanel } from './components';
 
+// The editor canvas holds a real <form>: a click on its submit button (or Enter in a field,
+// which clicks that button) started the browser's own check, so the focus and the block
+// selection jumped to the first empty field and the fields turned red. (2.6.7)
+const preventEditorSubmit = (event) => {
+    if (event.target.closest?.('button, input')?.type === 'submit') event.preventDefault();
+};
+
 registerBlockType(blockMetadata.name, {
     ...translateBlockMetadata(blockMetadata),
     edit: ({ attributes, setAttributes, clientId, className }) => {
@@ -155,7 +162,11 @@ registerBlockType(blockMetadata.name, {
                     {...(craftformsKey ? { 'data-craftforms-key': craftformsKey } : {})}
                     {...(attributes.debug ? { 'data-debug': '' } : {})}
                 >
-                    <form {...blockProps} />
+                    <form
+                        {...blockProps}
+                        onClickCapture={preventEditorSubmit}
+                        onSubmit={(event) => event.preventDefault()}
+                    />
                 </craftforms-form>
             </>
         );

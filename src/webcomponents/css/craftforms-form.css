@@ -352,6 +352,16 @@ craftforms-form:not([data-cf-no-valid-state]) .wp-block-craftforms-form {
 :where(craftforms-form) .wp-block-columns.is-not-stacked-on-mobile > .wp-block-column[style*="flex-basis"] {
     flex-grow: 0;
 }
+/* A narrow form stacks its Columns whatever the window width (data-cf-narrow, set by
+   craftforms-form-base.js under 480px of form width). Core's own rules use !important
+   (nowrap from 782px, a column's width as an inline flex-basis), so these must too.
+   "Stack on mobile" turned off keeps the row. (2.6.7) */
+craftforms-form[data-cf-narrow] .wp-block-columns:not(.is-not-stacked-on-mobile) {
+    flex-wrap: wrap !important;
+}
+craftforms-form[data-cf-narrow] .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
+    flex-basis: 100% !important;
+}
 :where(craftforms-form) .wp-block-columns.are-vertically-aligned-top    { align-items: flex-start; }
 :where(craftforms-form) .wp-block-columns.are-vertically-aligned-center { align-items: center; }
 :where(craftforms-form) .wp-block-columns.are-vertically-aligned-bottom { align-items: flex-end; }
@@ -1614,6 +1624,14 @@ craftforms-form .craftforms-submit-block-notice {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0 0.4em;
+}
+/* A label without help is a direct child of the field's flex layout, where core resets
+   its margin (.is-layout-flex > *). Inside the row it is not, so a theme's label margin
+   came back (WooCommerce block themes: .woocommerce-page label { margin-bottom: .7em })
+   and a field with help sat lower than its neighbour (2.6.7). Two classes: beats the
+   theme's "class + element" rule. */
+.cf-label-row > .wp-block-craftforms-label {
+    margin: 0;
 }
 
 .cf-help-toggle,

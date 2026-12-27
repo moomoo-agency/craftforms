@@ -491,11 +491,15 @@ registerBlockType(blockMetadata.name, {
                 __cfMinMsg: {
                     type: 'string',
                     source: 'attribute',
+                    // Without a selector WordPress reads the parser's <body>, not the wrapper, and finds nothing.
+                    selector: '[data-validate-minselected-message]',
                     attribute: 'data-validate-minselected-message',
                 },
                 __cfMaxMsg: {
                     type: 'string',
                     source: 'attribute',
+                    // Without a selector WordPress reads the parser's <body>, not the wrapper, and finds nothing.
+                    selector: '[data-validate-maxselected-message]',
                     attribute: 'data-validate-maxselected-message',
                 },
             },

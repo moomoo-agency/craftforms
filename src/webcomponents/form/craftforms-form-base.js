@@ -343,6 +343,8 @@ export class CraftFormsFormBase extends HTMLElement {
             cfMarkStyleTokens(form);
         }
 
+        this._observeWidth();
+
         // Mark a control as touched on a real (user-made) change. The valid/invalid
         // styling keys off :user-valid / :user-invalid, but Chrome never sets that
         // flag for number-spinner clicks (only for typed edits), so a value picked
@@ -486,8 +488,30 @@ export class CraftFormsFormBase extends HTMLElement {
         this.hidden = false;
     }
 
+    /**
+     * data-cf-narrow while the form is narrower than NARROW_FORM_WIDTH. Core stacks
+     * Columns only when the whole window is under 782px, so two columns kept their row
+     * in a narrow place on a wide screen (a product page's summary column on a tablet)
+     * and the fields got squeezed. craftforms-form.css stacks Columns inside a narrow
+     * form, except those with "Stack on mobile" turned off (2.6.7). An observer, not a
+     * CSS container query: a query container contains layout, which would change
+     * position: fixed overlays inside the form.
+     */
+    _observeWidth() {
+        if (this._widthObserver || typeof ResizeObserver === 'undefined') return;
+        const NARROW_FORM_WIDTH = 480;
+        this._widthObserver = new ResizeObserver((entries) => {
+            const width = entries[0]?.contentRect?.width || 0;
+            if (width <= 0) return; // hidden: keep the last state
+            this.toggleAttribute('data-cf-narrow', width < NARROW_FORM_WIDTH);
+        });
+        this._widthObserver.observe(this);
+    }
+
     disconnectedCallback() {
         clearTimeout(this._availabilityTimer);
+        this._widthObserver?.disconnect();
+        this._widthObserver = null;
         document.removeEventListener(
             `${EVENT_PREFIX}.frontend.api.ready`,
             this.onReadyCb,
