@@ -1,5 +1,5 @@
 /**
- * Settings → Form styles (includes/class-form-styles.php, docs/form-styles.md).
+ * Settings → Form styles (includes/class-form-styles.php, kb/craftforms/docs/form-styles.md).
  *
  * One mapping for every form: each public token takes a CSS value or one of the site's
  * own variables. Automatic (new setups): forms follow the detected theme or framework,

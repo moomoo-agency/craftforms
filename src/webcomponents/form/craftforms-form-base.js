@@ -102,7 +102,7 @@ export function localizedNumber(v, fmt = 'dot_comma') {
 }
 
 /**
- * Form styles (docs/form-styles-css-variables.md). The submit button on its default style
+ * Form styles (kb/craftforms/docs/form-styles-css-variables.md). The submit button on its default style
  * carries no class and looks like the theme's buttons, and a theme's bare `label { color }`
  * beats the stylesheet's zero-specificity label rule. So the button and label variables
  * get rules of their own (craftforms-form.css), switched on per variable by this marker:
