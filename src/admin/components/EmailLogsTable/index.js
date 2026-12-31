@@ -421,11 +421,11 @@ function EmailLogsTable({onTotalItemsChange}) {
                             <div className="craftforms-admin__meta-item column">
                                 <div>
                                     <span>{__('To:', 'craftforms')}</span>
-                                    <span>{selectedLog.sendto}</span>
+                                    <span>{selectedLog.sendto || (selectedLog.private ? __('Not kept', 'craftforms') : '')}</span>
                                 </div>
                                 <div>
                                     <span>{__('Subject:', 'craftforms')}</span>
-                                    <span>{selectedLog.subject}</span>
+                                    <span>{selectedLog.private ? __('Not kept', 'craftforms') : selectedLog.subject}</span>
                                 </div>
                             </div>
                             <div className="craftforms-admin__meta-item column">
@@ -443,7 +443,7 @@ function EmailLogsTable({onTotalItemsChange}) {
                         </div>
                     </DetailsSection>
 
-                    {selectedLog.id && (
+                    {selectedLog.id && !selectedLog.private && (
                         <ResendEmail
                             key={selectedLog.id}
                             log={selectedLog}
@@ -454,7 +454,9 @@ function EmailLogsTable({onTotalItemsChange}) {
                     {/* Email Content */}
                     <div className="craftforms-email-log-modal__content">
                         <h3>{__('Email Content', 'craftforms')}</h3>
-                        {(!selectedLog.content_type || selectedLog.content_type === 'text/plain') ? (
+                        {selectedLog.private ? (
+                            <p>🔒 {__('This form uses the encrypted inbox, so the log doesn’t keep the subject, the content or an address the visitor gave.', 'craftforms')}</p>
+                        ) : (!selectedLog.content_type || selectedLog.content_type === 'text/plain') ? (
                             <pre className="craftforms-email-log-modal__plain-text">
                                 {selectedLog.html}
                             </pre>

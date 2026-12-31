@@ -35,7 +35,7 @@ const columns = [
             const sendto = data.row.original.sendto || '';
             return (
                 <div className="craftforms-admin-table__cell-truncate" title={sendto}>
-                    {sendto}
+                    {sendto || (data.row.original.private && <span className="craftforms-admin-table__cell-meta">{__('Not kept', 'craftforms')}</span>)}
                 </div>
             );
         },
@@ -45,6 +45,9 @@ const columns = [
         id: 'subject',
         cell: (data) => {
             const subject = data.row.original.subject || '';
+            if (data.row.original.private) {
+                return <span>🔒 {__('Private form', 'craftforms')}</span>;
+            }
             return (
                 <div className="craftforms-admin-table__cell-truncate" title={subject}>
                     {subject || <span className="craftforms-admin-table__cell-meta">{__('(no subject)', 'craftforms')}</span>}

@@ -26,6 +26,11 @@ function readFormMeta() {
 const PROBLEMS = new Set(['formula', 'formula-syntax', 'payment-no-price', 'payment-condition']);
 const PAYMENT = new Set(['payment-no-price', 'payment-condition']);
 
+function localAction(p) {
+    if (p.fix) return { type: 'fix', label: __('Use the option prices', 'craftforms'), fix: p.fix };
+    return p.clientId ? { type: 'select', label: __('Select block', 'craftforms') } : null;
+}
+
 function localChecks() {
     return checkFormReferences({
         blocks: wpSelect('core/block-editor').getBlocks(),
@@ -33,11 +38,11 @@ function localChecks() {
         site: window.craftformsFormCheck || {},
     }).map((p) => ({
         id: `local-${p.id}`,
-        level: PROBLEMS.has(p.id) ? 'problem' : 'check',
+        level: PROBLEMS.has(p.id) || p.id.startsWith('formula-choice-') ? 'problem' : 'check',
         area: PAYMENT.has(p.id) ? 'payment' : 'form',
         message: p.message,
         clientId: p.clientId,
-        action: p.clientId ? { type: 'select', label: __('Select block', 'craftforms') } : null,
+        action: localAction(p),
     }));
 }
 
@@ -60,10 +65,21 @@ function collectLive() {
     };
 }
 
-/** A tag's letter case in one Submit Action (the form open here). */
+/** A fix in the form open here: the price formula, or a tag's letter case in one Submit Action. */
 function fixLocal(fix) {
-    if (fix.where !== 'action') return false;
     const meta = readFormMeta();
+    if (fix.where === 'formula') {
+        // Changed since the check ran: the fix was worked out for another formula.
+        if ((meta.formula || '').trim() !== fix.from) return false;
+        const transformations = Array.isArray(meta.transformations) ? meta.transformations : [];
+        wpDispatch('core/editor').editPost({ meta: { _craftforms_form_meta: {
+            ...meta,
+            formula: fix.to,
+            transformations: fix.newVar ? [...transformations, fix.newVar] : transformations,
+        } } });
+        return true;
+    }
+    if (fix.where !== 'action') return false;
     const actions = Array.isArray(meta.submitActions) ? meta.submitActions : [];
     let changed = false;
     const next = actions.map((a, i) => {

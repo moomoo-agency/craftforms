@@ -158,7 +158,8 @@ registerBlockType(blockMetadata.name, {
                     </ReInitButton>
                 </InspectorControls>
                 <craftforms-form
-                    {...(['wide', 'full'].includes(attributes.align) ? { className: 'align' + attributes.align } : {})}
+                    {/* `class`, not className: React 18 writes className on a custom element as "classname". */
+                    ...(['wide', 'full'].includes(attributes.align) ? { class: 'align' + attributes.align } : {})}
                     {...(craftformsKey ? { 'data-craftforms-key': craftformsKey } : {})}
                     {...(attributes.debug ? { 'data-debug': '' } : {})}
                 >

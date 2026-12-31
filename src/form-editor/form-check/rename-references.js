@@ -271,7 +271,8 @@ export function planRename({ blocks, meta, from, to, section = false }) {
     });
     if (linksChanged) { nextMeta.fieldLinks = nextLinks; metaChanged = true; add('fieldLinks', linksChanged); }
 
-    // Submit Actions: {{tags}}, field mappings ({formField}), "Run only if" ({field, value}).
+    // Submit Actions: {{tags}}, field mappings ({formField}; an integration's
+    // {target, source, value}), "Run only if" ({field, value}).
     const actions = Array.isArray(formMeta.submitActions) ? formMeta.submitActions : [];
     let actionsChanged = 0;
     const nextActions = actions.map((a) => {
@@ -281,6 +282,8 @@ export function planRename({ blocks, meta, from, to, section = false }) {
             (s) => renameInTemplate(s, from, to),
             (o) => {
                 if (o.formField === from) return { ...o, formField: to };
+                // An integration's row: {target, source: field|static|template, value} (2.6.9).
+                if (typeof o.target === 'string' && (o.source || 'field') === 'field' && o.value === from) return { ...o, value: to };
                 const keys = Object.keys(o);
                 if (o.field === from && keys.every(k => k === 'field' || k === 'value')) return { ...o, field: to };
                 return o;

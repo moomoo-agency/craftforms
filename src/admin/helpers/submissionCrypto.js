@@ -259,3 +259,60 @@ export function openedItem(item, data) {
         opened: true,
     };
 }
+
+/* ---- Search and CSV of opened answers: the server can't read them, so the browser does it ---- */
+
+const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+/** Whether every word of `search` is somewhere in the answers. */
+export function answersMatch(data, search) {
+    const words = fold(search).split(/\s+/).filter(Boolean);
+    const text = fold(Object.entries(data)
+        .filter(([key]) => !key.startsWith('_'))
+        .map(([, value]) => stripTags(stringifyValue(value)))
+        .join('\n'));
+    return words.length > 0 && words.every((word) => text.includes(word));
+}
+
+/**
+ * The answers as CSV columns, as build_export_row() makes them on the server.
+ * @param {Object}   data
+ * @param {Object}   labels      Column names of old plain fields: { name: 'Name', … }.
+ * @param {Function} consentText (consent) => what is added to a consent answer as proof.
+ */
+export function exportFields(data, labels = {}, consentText = () => '') {
+    const fields = {};
+    for (const [key, field] of Object.entries(data)) {
+        if (key.startsWith('_') || key === 'email') continue;
+        const structured = field && typeof field === 'object' && !Array.isArray(field) && 'displayName' in field;
+        if (structured && field.displayName === '') continue;
+        let label = structured ? String(field.displayName) : (labels[key] || key);
+        let value = stringifyValue(structured && !('displayValue' in field) ? field.value : field);
+        if (structured && field.consent?.text_plain) value += consentText(field.consent);
+        if (value === '') continue;
+        if (Object.prototype.hasOwnProperty.call(fields, label)) label = `${label} (${key})`;
+        fields[label] = value;
+    }
+    return { fields, email: stringifyValue(data.email) };
+}
+
+/** One cell: never a formula for the spreadsheet (as csv_safe() on the server), quoted when needed. */
+export function csvCell(value) {
+    let text = value === null || value === undefined ? '' : String(value);
+    const number = /^\s*[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?\s*$/i.test(text);
+    if (!number && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+    return /[",\s\\]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+/** @param {{meta: Array, fields: Object}[]} rows */
+export function buildCsv(headers, rows) {
+    const labels = [...new Set(rows.flatMap((row) => Object.keys(row.fields)))];
+    const lines = [
+        [...headers, ...labels],
+        ...rows.map((row) => [...row.meta, ...labels.map((label) => (
+            Object.prototype.hasOwnProperty.call(row.fields, label) ? row.fields[label] : ''
+        ))]),
+    ];
+    // The BOM tells Excel the encoding.
+    return `\uFEFF${lines.map((line) => line.map(csvCell).join(',')).join('\n')}\n`;
+}

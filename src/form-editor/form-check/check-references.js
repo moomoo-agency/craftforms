@@ -2,6 +2,7 @@ import { tokenize } from 'expression-language';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { WC_SMART_VARS } from '../../blocks/shared/utils/wc-tags';
 import { lintFormula } from '../../blocks/shared/utils/formula-lint';
+import { textChoicesAsNumbers } from './choice-in-formula';
 
 /**
  * Form check (2.5.6): settings that name a field or smart variable the form
@@ -138,7 +139,7 @@ function conditionReads(rule) {
  * @param {Object}   [args.site]  From the server (window.craftformsFormCheck):
  *                                itemVars: smart variable names of the catalog items that use this form,
  *                                items: how many catalog items use it.
- * @returns {{id: string, message: string, clientId?: string}[]}
+ * @returns {{id: string, message: string, clientId?: string, fix?: Object}[]}
  */
 export function checkFormReferences({ blocks, meta, site = {} }) {
     const all = flat(blocks);
@@ -188,6 +189,24 @@ export function checkFormReferences({ blocks, meta, site = {} }) {
             message: __('Check the price formula in the Pricing panel:', 'craftforms') + ' ' + lint.join(' '),
         });
     }
+
+    // 1c. A Radio or Dropdown field used as a number while its choices are texts
+    // ("quota" with the choices "anual" and "mensual"): no price on the page, and the
+    // server refuses the form (2.6.9).
+    textChoicesAsNumbers({ formula, blocks: all, taken: smartVars, transformations }).forEach(({ name, sample, fix }) => {
+        problems.push({
+            id: `formula-choice-${name}`,
+            fix,
+            message: sprintf(
+                /* translators: 1: quoted field name, 2: quoted choice value, e.g. “yearly” */
+                __('The price formula uses %1$s as a number, but the choices of this field are texts, such as %2$s. The price can’t be worked out and the form can’t be sent.', 'craftforms'),
+                quoteList([name]),
+                quoteList([sample])
+            ) + ' ' + (fix
+                ? __('The prices of the options reach the formula through a smart variable.', 'craftforms')
+                : __('Give the options a price and use “Build price from options” in the Pricing panel, or compare the choice in the formula.', 'craftforms')),
+        });
+    });
 
     // 2. A Payment block with nothing to charge.
     const payment = all.find(b => b.name === 'craftforms/payment');

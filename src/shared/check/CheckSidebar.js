@@ -116,7 +116,7 @@ export function registerCheckSidebar(cfg) {
             const fix = action.fix;
             setBusy(result.id);
             try {
-                const isOpenDoc = fix.where === 'template' ? Number(fix.post_id) === Number(postId) : fix.where === 'action';
+                const isOpenDoc = fix.where === 'template' ? Number(fix.post_id) === Number(postId) : ['action', 'formula'].includes(fix.where);
                 if (isOpenDoc) {
                     if (!cfg.fixLocal || !cfg.fixLocal(fix)) throw new Error(__('This can’t be changed here. Change it by hand.', 'craftforms'));
                     createSuccessNotice(__('Changed. Save to keep it.', 'craftforms'), { type: 'snackbar' });

@@ -276,7 +276,7 @@ export const submissionsAPI = {
      * @param {string} params.status - Filter by status ('read', 'unread', 'any')
      * @returns {Promise<{data: Array, total: number, totalPages: number}>}
      */
-    async getSubmissions({ page = 1, per_page = 10, status = 'any', formId = 0, view = 'full', fields = [], search = '', order = 'desc', filters = [], sort = '' } = {}) {
+    async getSubmissions({ page = 1, per_page = 10, status = 'any', formId = 0, view = 'full', fields = [], search = '', order = 'desc', filters = [], sort = '', sealed = '' } = {}) {
         const queryParams = {
             page: page.toString(),
             per_page: per_page.toString(),
@@ -306,6 +306,11 @@ export const submissionsAPI = {
         }
         if (formId && sort) {
             queryParams.sort = sort;
+        }
+
+        // 'only': the encrypted inbox, for the browser to search.
+        if (sealed) {
+            queryParams.sealed = sealed;
         }
 
         const response = await apiRequest('submissions', queryParams);
@@ -402,7 +407,7 @@ export const submissionsAPI = {
      * @param {string[]} [params.statuses] - Statuses to include (unread/read/abandoned; defaults to unread+read)
      * @returns {Promise<{blob: Blob, filename: string}>}
      */
-    async exportSubmissions({ date_from, date_to, statuses, formId = 0, search = '', filters = [], sort = '', order = 'desc' } = {}) {
+    async exportSubmissions({ date_from, date_to, statuses, formId = 0, search = '', filters = [], sort = '', order = 'desc', sealed = '', format = '' } = {}) {
         const params = {};
         if (formId && filters.length) params.filters = JSON.stringify(filters);
         if (formId && sort) params.sort = sort;
@@ -413,7 +418,12 @@ export const submissionsAPI = {
         if (formId) params.form_id = formId.toString();
         if (search) params.search = search;
 
+        if (sealed) params.sealed = sealed;
+        if (format) params.format = format;
+
         const response = await apiRequest('submissions/export', params);
+        // { headers, rows, filename }: the browser opens encrypted answers and writes the file.
+        if (format === 'json') return response.json();
         const blob = await response.blob();
 
         const disposition = response.headers.get('Content-Disposition') || '';

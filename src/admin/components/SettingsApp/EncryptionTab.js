@@ -53,7 +53,7 @@ function AtRest({ state, onState }) {
             <h2 className="craftforms-settings-section__title">{__('Encrypt stored submissions', 'craftforms')}</h2>
             <div className="craftforms-settings-section__body">
                 <p className="field-hint">
-                    {__('Stores the answers of new submissions encrypted with a key in wp-config.php. A copy of the database (a backup, a staging site, a leak) can’t be read without the key. You read and export submissions as before. Searching by an answer doesn’t find encrypted submissions.', 'craftforms')}
+                    {__('Stores the answers of new submissions encrypted with a key in wp-config.php. A copy of the database (a backup, a staging site, a leak) can’t be read without the key. You read, search and export submissions as before. Emails in Email Logs are encrypted too.', 'craftforms')}
                 </p>
 
                 {!s.available && (
@@ -126,6 +126,10 @@ function Inbox({ state, onState }) {
     const [confirm, setConfirm] = useState('');
     const [keyCopy, setKeyCopy] = useState(null);
     const [understood, setUnderstood] = useState(false);
+    const [people, setPeople] = useState((inbox.people || []).join(', '));
+
+    // Making or removing a key changes the list on the server.
+    useEffect(() => { setPeople((inbox.people || []).join(', ')); }, [(inbox.people || []).join()]);
 
     const setEnabled = async (enabled) => {
         setBusy(true);
@@ -135,6 +139,32 @@ function Inbox({ state, onState }) {
             onState(await call('settings/encryption/inbox', 'POST', { enabled }));
             setUnderstood(false);
             reset();
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const savePeople = async () => {
+        setBusy(true);
+        setError('');
+        setNotice('');
+        try {
+            onState(await call('settings/encryption/inbox-people', 'POST', { people }));
+            setNotice(__('Saved. Everyone on the old and the new list gets an email about it.', 'craftforms'));
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const clearEmailLogs = async () => {
+        setBusy(true);
+        setError('');
+        try {
+            onState(await call('settings/encryption/clear-email-logs', 'POST'));
         } catch (err) {
             setError(err.message);
         } finally {
@@ -284,7 +314,7 @@ function Inbox({ state, onState }) {
                     {__('Answers are encrypted with a key that only your passphrase opens. This site stores them but can’t read them, and neither can your host or anyone with a copy of the database. You unlock the inbox in your browser on the Submissions screen.', 'craftforms')}
                 </p>
                 <p className="field-hint">
-                    {__('Good for sensitive enquiries: health, legal, HR, reports. Search, export, flows that run later and the Enquiries inbox can’t read encrypted answers. Emails sent when the form is sent still contain them, so leave answers out of those emails. Uploaded files are not encrypted.', 'craftforms')}
+                    {__('Good for sensitive enquiries: health, legal, HR, reports. Search and export work after you unlock the inbox. Flows that run later and the Enquiries inbox can’t read encrypted answers. Emails sent when the form is sent still contain them, so leave answers out of those emails. Uploaded files are not encrypted.', 'craftforms')}
                 </p>
 
                 {!inbox.available && (
@@ -372,10 +402,31 @@ function Inbox({ state, onState }) {
                             ) : (
                                 <span className="field-hint">{__('None yet. In a form, open the Save Submission action and tick “Encrypt with the inbox key”.', 'craftforms')}</span>
                             )}
-                            {!inbox.canCreate && inbox.forms !== undefined && (
-                                <span className="field-hint">{__('Without an active PRO licence, new submissions are stored without the inbox key. Encrypted ones still open.', 'craftforms')}</span>
+                            {inbox.unprotected > 0 && (
+                                <div className="notice notice-error inline"><p>{__('CraftForms PRO has no active licence, so new submissions from these forms are stored without the inbox key. Encrypted ones still open. Renew the licence, or unpublish the forms until then.', 'craftforms')}</p></div>
                             )}
                         </div>
+
+                        <div className="craftforms-form-field">
+                            <label htmlFor="cf-inbox-people">{__('Who to tell about changes', 'craftforms')}</label>
+                            <input id="cf-inbox-people" type="text" value={people} onChange={(e) => setPeople(e.target.value)} />
+                            <span className="field-hint">{__('Email addresses, with commas between them. Add everyone who has the passphrase. They get an email when the key is added or removed, the passphrase changes, the inbox is switched off, a form stops using it, or this list changes.', 'craftforms')}</span>
+                            <button type="button" className="craftforms-admin-btn craftforms-admin-btn--outlined craftforms-admin-btn--sm" style={{ alignSelf: 'flex-start' }} onClick={savePeople} disabled={busy || people.trim() === (inbox.people || []).join(', ')}>{__('Save addresses', 'craftforms')}</button>
+                        </div>
+
+                        {inbox.emailLogs > 0 && (
+                            <div className="craftforms-form-field">
+                                <div className="notice notice-warning inline"><p>
+                                    {sprintf(
+                                        /* translators: %d: number of emails */
+                                        _n('Email Logs still hold the content of %d email about an encrypted submission, from before CraftForms 2.6.9. Anyone who can open Email Logs can read it.', 'Email Logs still hold the content of %d emails about encrypted submissions, from before CraftForms 2.6.9. Anyone who can open Email Logs can read them.', inbox.emailLogs, 'craftforms'),
+                                        inbox.emailLogs
+                                    )}
+                                </p></div>
+                                <button type="button" className="craftforms-admin-btn craftforms-admin-btn--outlined" onClick={clearEmailLogs} disabled={busy}>{__('Remove their content', 'craftforms')}</button>
+                                <span className="field-hint">{__('The entries stay in the list with their date and status. This can’t be undone.', 'craftforms')}</span>
+                            </div>
+                        )}
 
                         {mode === 'change' && (
                             <>

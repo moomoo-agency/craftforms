@@ -113,25 +113,51 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
     const fieldNames = formFields.fields.map((f) => f.name);
 
     // Fetch submissions from API
+    const fetchSeq = useRef(0);
     const fetchSubmissions = useCallback(async () => {
+        // A slow answer to an earlier search must not replace a newer one.
+        const seq = ++fetchSeq.current;
         setLoading(true);
         setError(null);
 
         try {
-            const response = await submissionsAPI.getSubmissions({
-                page: pagination.pageIndex + 1,
-                per_page: pagination.pageSize,
-                status: statusFilter,
-                formId,
-                view: 'list',
-                fields: formId ? fieldNames : [],
-                search,
-                order,
-                filters: formId ? fieldFilters : [],
-                sort: formId ? sortField : '',
+            const size = pagination.pageSize;
+            const query = { per_page: size, status: statusFilter, formId, view: 'list', fields: formId ? fieldNames : [], order };
+            const getPage = (page) => submissionsAPI.getSubmissions({
+                ...query, page, search, filters: formId ? fieldFilters : [], sort: formId ? sortField : '',
             });
+            let response;
+            // The server can't search encrypted answers: the browser does, and shows its
+            // matches before the server's. A "#123" search is by ID; filters by answer
+            // leave encrypted ones out.
+            if (search && !/^#\d+$/.test(search) && !(formId && fieldFilters.length)) {
+                const found = await inbox.searchSealed(
+                    search,
+                    JSON.stringify([statusFilter, formId, order, query.fields]),
+                    (page) => submissionsAPI.getSubmissions({ ...query, per_page: 100, page, sealed: 'only' }),
+                    query.fields
+                );
+                const start = pagination.pageIndex * size;
+                const own = found.slice(start, start + size);
+                // The server's rows continue after them, so they can start inside one of its pages.
+                const offset = Math.max(0, start - found.length);
+                const first = Math.floor(offset / size) + 1;
+                const skip = offset % size;
+                response = await getPage(first);
+                let rows = response.data.slice(skip);
+                if (skip && own.length + rows.length < size && first < response.totalPages) {
+                    rows = rows.concat((await getPage(first + 1)).data);
+                }
+                const total = response.total + found.length;
+                response = { data: [...own, ...rows].slice(0, size), total, totalPages: Math.ceil(total / size) };
+            } else {
+                inbox.forgetSearch();
+                response = await getPage(pagination.pageIndex + 1);
+            }
+            const rows = await inbox.openRows(response.data, formId ? fieldNames : []);
+            if (seq !== fetchSeq.current) return;
 
-            setSubmissions(await inbox.openRows(response.data, formId ? fieldNames : []));
+            setSubmissions(rows);
             setRowsView({ formId, fields: formFields.fields });
             setTotalItems(response.total);
             setTotalPages(response.totalPages);
@@ -141,12 +167,13 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
                 onTotalItemsChange(response.total);
             }
         } catch (err) {
+            if (seq !== fetchSeq.current) return;
             setError(err.message);
             console.error('Error fetching submissions:', err);
         } finally {
-            setLoading(false);
+            if (seq === fetchSeq.current) setLoading(false);
         }
-    }, [pagination.pageIndex, pagination.pageSize, statusFilter, formId, formFields, search, order, fieldFilters, sortField, inbox.openRows]);
+    }, [pagination.pageIndex, pagination.pageSize, statusFilter, formId, formFields, search, order, fieldFilters, sortField, inbox.openRows, inbox.searchSealed, inbox.forgetSearch]);
 
     // Typing pauses for 300ms before the list searches; ?s= follows.
     useEffect(() => {
@@ -278,6 +305,7 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
 
     // Re-fetch after deleting `count` rows, staying on the same page when possible.
     const refreshAfterDelete = (count) => {
+        inbox.forgetSearch();
         const newPageIndex = getPageIndexAfterDelete(
             pagination.pageIndex, totalItems, count, pagination.pageSize
         );
@@ -321,6 +349,7 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
         try {
             await Promise.all(ids.map(id => submissionsAPI.restoreSubmission(id)));
             setNotice(sprintf(_n('%d submission restored.', '%d submissions restored.', ids.length, 'craftforms'), ids.length));
+            inbox.forgetSearch();
             fetchSubmissions();
         } catch (err) {
             setNotice(sprintf(__('Could not restore: %s', 'craftforms'), err.message));
@@ -453,8 +482,12 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
         }
     };
 
+    // IP address and browser are not kept for the encrypted inbox.
+    const unknownMeta = selectedItem?.sealed ? __('Not kept', 'craftforms') : __('Unknown', 'craftforms');
+
     // The inbox was unlocked or locked: reload the rows, and the open submission.
     const afterUnlock = () => {
+        inbox.forgetSearch();
         fetchSubmissions();
         if (selectedItem?.id) {
             readItem({ ...selectedItem, data: undefined, status: 'read' }, selectedItemIndex);
@@ -956,11 +989,11 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
                                 <div className="craftforms-admin__meta-item">
                                     <div>
                                         <span>IP</span>
-                                        <span>{selectedItem && selectedItem.meta && selectedItem.meta.ip_address ? selectedItem.meta.ip_address : __('Unknown', 'craftforms')}</span>
+                                        <span>{selectedItem && selectedItem.meta && selectedItem.meta.ip_address ? selectedItem.meta.ip_address : unknownMeta}</span>
                                     </div>
                                     <div>
                                         <span>{__('User agent', 'craftforms')}</span>
-                                        <span>{selectedItem && selectedItem.meta && selectedItem.meta.user_agent ? selectedItem.meta.user_agent : __('Unknown', 'craftforms')}</span>
+                                        <span>{selectedItem && selectedItem.meta && selectedItem.meta.user_agent ? selectedItem.meta.user_agent : unknownMeta}</span>
                                     </div>
                                 </div>
                                 {selectedItem.meta?.last_step?.position > 0 && (
@@ -1012,7 +1045,7 @@ function FormSubmissionsTable({ onTotalItemsChange, onFiltersChange }) {
                             )}
                         </DetailsSection>
                         {selectedItem.locked && (
-                            <SealedInboxBar inbox={{ ...inbox, lockedCount: 1 }} onChange={afterUnlock} />
+                            <SealedInboxBar inbox={{ ...inbox, lockedCount: 1, unsearched: null }} onChange={afterUnlock} />
                         )}
                         {selectedItem && selectedItem.data
                             ? (

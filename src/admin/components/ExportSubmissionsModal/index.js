@@ -1,9 +1,10 @@
-import { useState } from '@wordpress/element';
+import { useState, useEffect } from '@wordpress/element';
 import Modal from '../Modal';
 import { submissionsAPI } from '../../services/api';
+import { parseEnvelope, unlockedKey, openEnvelope, answersMatch, exportFields, buildCsv } from '../../helpers/submissionCrypto';
 
 // lang
-const { __, sprintf } = wp.i18n;
+const { __, _n, sprintf } = wp.i18n;
 
 // Literal labels (not derived) so the strings are extractable for translation.
 const STATUS_OPTIONS = [
@@ -11,6 +12,65 @@ const STATUS_OPTIONS = [
     { key: 'read', label: __('Read', 'craftforms') },
     { key: 'abandoned', label: __('Abandoned', 'craftforms') },
 ];
+
+const EMAIL_COLUMN = 4; // In the export's own columns (export_items()).
+
+const legacyLabels = () => ({
+    name: __('Name', 'craftforms'),
+    message: __('Message', 'craftforms'),
+    subject: __('Subject', 'craftforms'),
+});
+
+const consentText = (consent) => `: "${consent.text_plain}" (${sprintf(
+    /* translators: 1: short wording version id, 2: language code, e.g. en_GB */
+    __('wording version %1$s, %2$s', 'craftforms'),
+    consent.version || '',
+    consent.locale || ''
+)})`;
+
+/**
+ * The CSV with the answers of the encrypted inbox: the server sends them encrypted,
+ * this browser opens them and writes the file. The server doesn't search them, so with
+ * a search they come in a request of their own.
+ * @returns {Promise<{blob: Blob, filename: string, failed: number}>}
+ */
+async function exportWithSealed(params) {
+    const main = await submissionsAPI.exportSubmissions({ ...params, format: 'json' });
+    // "#123" is a search by ID, which the server does for encrypted ones too.
+    const byText = params.search && !/^#\d+$/.test(params.search);
+    const extra = byText ? await submissionsAPI.exportSubmissions({ ...params, search: '', sealed: 'only', format: 'json' }) : null;
+
+    let failed = 0;
+    const openRows = async (rows, search) => {
+        const out = [];
+        for (const row of rows) {
+            if (!row.sealed) { out.push(row); continue; }
+            try {
+                const data = await openEnvelope(row.sealed, await unlockedKey(parseEnvelope(row.sealed)?.kid));
+                if (search && !answersMatch(data, search)) continue;
+                const { fields, email } = exportFields(data, legacyLabels(), consentText);
+                const meta = [...row.meta];
+                meta[EMAIL_COLUMN] = email;
+                out.push({ meta, fields });
+            } catch (e) {
+                // Another key: the row stays, without answers. A search can't tell, so it's left out.
+                failed++;
+                if (!search) out.push(row);
+            }
+        }
+        return out;
+    };
+
+    const rows = [
+        ...(extra ? await openRows(extra.rows, params.search) : []),
+        ...await openRows(main.rows, ''),
+    ];
+    return {
+        blob: new Blob([buildCsv(main.headers, rows)], { type: 'text/csv;charset=utf-8' }),
+        filename: main.filename,
+        failed,
+    };
+}
 
 /**
  * `filters` is what the Submissions table shows ({ formId, formTitle, status,
@@ -26,6 +86,19 @@ export default function ExportSubmissionsModal({ onClose, filters = {} }) {
     const [statuses, setStatuses] = useState(() => (status === 'any' ? ['unread', 'read', 'abandoned'] : [status]));
     const [exporting, setExporting] = useState(false);
     const [error, setError] = useState('');
+    // Encrypted submissions among these: { count, unlocked }.
+    const [sealed, setSealed] = useState({ count: 0, unlocked: false });
+
+    useEffect(() => {
+        // Filters by answer leave encrypted submissions out.
+        if (fieldFilters.length) return;
+        submissionsAPI.getSubmissions({ per_page: 1, status, formId, view: 'list', sealed: 'only' })
+            .then(async ({ data, total }) => {
+                const env = parseEnvelope(data?.[0]?.sealed);
+                if (env) setSealed({ count: total, unlocked: !!(await unlockedKey(env.kid)) });
+            })
+            .catch(() => {}); // The export works without the hint.
+    }, []);
 
     const rangeInvalid = mode === 'range' && dateFrom && dateTo && dateFrom > dateTo;
 
@@ -51,7 +124,9 @@ export default function ExportSubmissionsModal({ onClose, filters = {} }) {
                 ? { date_from: dateFrom || undefined, date_to: dateTo || undefined, ...shown }
                 : shown;
 
-            const { blob, filename } = await submissionsAPI.exportSubmissions(params);
+            const { blob, filename, failed = 0 } = sealed.unlocked
+                ? await exportWithSealed(params)
+                : await submissionsAPI.exportSubmissions(params);
 
             // Trigger a browser download from the returned blob.
             const url = window.URL.createObjectURL(blob);
@@ -63,6 +138,15 @@ export default function ExportSubmissionsModal({ onClose, filters = {} }) {
             document.body.removeChild(link);
             window.URL.revokeObjectURL(url);
 
+            if (failed > 0) {
+                setError(sprintf(
+                    /* translators: %d: number of submissions */
+                    _n('The file is saved, but %d encrypted submission could not be opened: it was encrypted with another inbox key, or the inbox is locked again.', 'The file is saved, but %d encrypted submissions could not be opened: they were encrypted with another inbox key, or the inbox is locked again.', failed, 'craftforms'),
+                    failed
+                ));
+                setExporting(false);
+                return;
+            }
             onClose();
         } catch (err) {
             console.error('Error exporting submissions:', err);
@@ -166,6 +250,17 @@ export default function ExportSubmissionsModal({ onClose, filters = {} }) {
                     ))}
                 </div>
             </div>
+
+            {sealed.count > 0 && (
+                <p className="craftforms-admin-field-hint">
+                    {'🔒 '}
+                    {sealed.unlocked
+                        ? __('Encrypted submissions are opened in this browser and included. The file itself is not encrypted: keep it in a safe place.', 'craftforms')
+                        : (search
+                            ? __('Encrypted submissions are not searched while the inbox is locked. To include them, close this window and unlock the inbox above the list.', 'craftforms')
+                            : __('The answers of encrypted submissions will be empty. To include them, close this window and unlock the inbox above the list.', 'craftforms'))}
+                </p>
+            )}
 
             {error && (
                 <p className="craftforms-admin-error">{error}</p>
